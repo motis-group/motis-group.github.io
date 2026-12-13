@@ -13,12 +13,11 @@ export default function Capabilities() {
     <Page active="Capabilities">
       <PageHead label="Capabilities" heading="What I build, and what each one fixes." lede="Six capabilities, each stated as the problem it removes. The tools are listed last because they are the cheapest part." />
 
-      <Band n="01" label="Six capabilities">
+      <Band label="Six capabilities">
         <div className="rows">
-          {CAPABILITIES.map((c, i) => (
+          {CAPABILITIES.map((c) => (
             <div key={c.id} id={c.id} className="row">
               <div>
-                <Label n={`0${i + 1}`}>{c.id}</Label>
                 <h2 className="title">{c.name}</h2>
                 <Plate name={`capability-${c.id}`} shape="tile" />
               </div>
@@ -47,7 +46,7 @@ export default function Capabilities() {
         </div>
       </Band>
 
-      <Band n="02" label="Where AI stops">
+      <Band label="Where AI stops">
         <div className="stack">
           <h2 className="headline">Six problems a model does not solve for you.</h2>
           <p className="lede">Each was there before the agents arrived. An agent makes it show sooner, to more people.</p>
@@ -62,7 +61,7 @@ export default function Capabilities() {
         </div>
       </Band>
 
-      <Band n="03" label="Where the care goes">
+      <Band label="Where the care goes">
         <div className="stack">
           <h2 className="headline">Care in proportion to the damage a mistake can do.</h2>
           <ol className="steps">
@@ -76,7 +75,7 @@ export default function Capabilities() {
         </div>
       </Band>
 
-      <Band n="04" label="Delivery">
+      <Band label="Delivery">
         <div className="rows">
           <div className="row">
             <h2 className="title">A read</h2>
@@ -105,7 +104,7 @@ export default function Capabilities() {
         </div>
       </Band>
 
-      <Band n="05" label="Stack">
+      <Band label="Stack">
         <p className="stackline">{STACK}</p>
       </Band>
 

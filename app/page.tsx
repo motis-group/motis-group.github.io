@@ -26,19 +26,12 @@ export default function Home() {
       <section className="hero">
         {plate('hero') ? <Plate name="hero" shape="hero" eager /> : <Mesh />}
         <div className="wrap">
-          <Label n="01">Independent systems studio · Melbourne, Australia</Label>
+          <Label>Independent systems studio · Melbourne, Australia</Label>
           <h1 className="display">Systems for operations where a wrong number costs something.</h1>
           <div className="hero-copy">
             <p className="lede">
               Motis designs, builds and integrates the data platforms, automations and AI workflows that complex operations run on. Each one is proved against a figure somebody has signed before it is handed over.
             </p>
-            <div className="tags">
-              {['Systems architecture', 'Automation', 'Applied AI', 'Data engineering'].map((t) => (
-                <span key={t} className="tag">
-                  {t}
-                </span>
-              ))}
-            </div>
             <div className="actions">
               <Go href="/work/">Explore the work</Go>
               <Go href="/contact/" ghost>
@@ -69,7 +62,7 @@ export default function Home() {
         </div>
       </Band>
 
-      <Band n="02" label="Capabilities">
+      <Band label="Capabilities">
         <div className="stack">
           <h2 className="headline">Six things I build, and the problem each one removes.</h2>
           <div className="cells three">
@@ -83,7 +76,7 @@ export default function Home() {
         </div>
       </Band>
 
-      <Band n="03" label="Selected work">
+      <Band label="Selected work">
         <div className="stack">
           <h2 className="headline">Built inside operations that were already running.</h2>
           <div className="cells">
@@ -113,7 +106,7 @@ export default function Home() {
         </div>
       </Band>
 
-      <Band n="04" label="Approach">
+      <Band label="Approach">
         <div className="stack">
           <h2 className="headline">Understand the system. Find the leverage. Build it. Prove it.</h2>
           <ol className="steps">
@@ -130,7 +123,7 @@ export default function Home() {
         </div>
       </Band>
 
-      <Band n="05" label="Why now">
+      <Band label="Why now">
         <div className="split">
           <h2 className="headline">AI writes the code now. The scarce work moved to either side of it.</h2>
           <div className="prose">

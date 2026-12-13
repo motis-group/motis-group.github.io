@@ -45,7 +45,7 @@ export default function Studio() {
 
       <Plate name="studio" />
 
-      <Band n="01" label="Principal">
+      <Band label="Principal">
         <div className="split">
           <h2 className="headline">Mechanical engineer first, then seven years in data.</h2>
           <div className="prose">
@@ -55,7 +55,7 @@ export default function Studio() {
         </div>
       </Band>
 
-      <Band n="02" label="Philosophy">
+      <Band label="Philosophy">
         <div className="split">
           <h2 className="headline">Somewhere in the operation, a person is the system.</h2>
           <div className="prose">
@@ -66,7 +66,7 @@ export default function Studio() {
         </div>
       </Band>
 
-      <Band n="03" label="Method">
+      <Band label="Method">
         <div className="stack">
           <h2 className="headline">Ten stages. Code is the seventh.</h2>
           <ol className="steps">
@@ -80,7 +80,7 @@ export default function Studio() {
         </div>
       </Band>
 
-      <Band n="04" label="Principles">
+      <Band label="Principles">
         <div className="cells">
           {PRINCIPLES.map(([name, body]) => (
             <div key={name} className="cell">
@@ -91,7 +91,7 @@ export default function Studio() {
         </div>
       </Band>
 
-      <Band n="05" label="Where the work went">
+      <Band label="Where the work went">
         <div className="split">
           <h2 className="headline">Typing the code used to hide what the job was.</h2>
           <div className="prose">

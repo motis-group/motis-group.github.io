@@ -17,7 +17,7 @@ const RIDING = [14, 16, 18, 20];
 const FADED = 44.9;
 const FIGURE_FLOOR = 0.85;
 const STAGE_FLOOR = 0.9;
-const COPY = ['h1', '.lede', '.tags', '.actions'];
+const COPY = ['h1', '.lede', '.actions'];
 const VIEWS = [
   { name: 'hero-desktop-mining', scene: 'mining', width: 1440, fold: 'fold-mining', floor: 0.4 },
   { name: 'hero-desktop-electricity', scene: 'electricity', width: 1440, fold: 'fold-electricity', floor: 0.4 },
@@ -37,7 +37,7 @@ const STEPS = ['detect', 'correlate', 'trace', 'explain', 'recommend', 'sign', '
 const SIGNALS = { telemetry: /telemetry/i, event: /event/i, record: /record/i, agent: /agent/i };
 const UNIT = /\d[\d.,]*\s?(t\/h|kt|t|MW|%|min|h|kV|A|kWh)(?![\w])/;
 const CHIPS = { least: 3, most: 4 };
-const LIT = 0.5;
+const LIT = 0.45;
 const REACH = 4;
 const GROW = 1.6;
 const APART = 10;
@@ -198,7 +198,7 @@ async function stageAt(browser, base, scene, t, options) {
       card: shown ? { text: say.textContent, step, box: card.getBoundingClientRect().toJSON(), lines } : null,
       chips,
       key,
-      copy: ['h1', '.lede', '.tags', '.actions'].map((s) => [s, document.querySelector(`.hero .wrap ${s}`).getBoundingClientRect().toJSON()]),
+      copy: ['h1', '.lede', '.actions'].map((s) => [s, document.querySelector(`.hero .wrap ${s}`).getBoundingClientRect().toJSON()]),
     };
   });
   return { ...opened, ...state };

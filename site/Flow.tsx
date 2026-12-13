@@ -19,12 +19,12 @@ function Lane({ name, nodes }: { name: string; nodes: FlowNode[] }) {
   );
 }
 
-export default function Flow({ item, fig }: { item: Case; fig: string }) {
+export default function Flow({ item }: { item: Case }) {
   return (
     <figure className="fig">
       <figcaption>
         <span className="label">
-          <b>Fig. {fig}</b> · Process, before and after
+          Process, before and after
         </span>
         <span className="label">{item.sector}</span>
       </figcaption>
