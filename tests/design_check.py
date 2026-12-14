@@ -24,6 +24,8 @@ def failures():
                 found.append(f'{name} shows {src}: images are files in public/images/')
         if len(re.findall(r'<h1', html)) > 1:
             found.append(f'{name} has more than one h1')
+        if re.search(r'class="label"><b>\d+(?:<!-- -->)? / |<b>Fig\. ', html):
+            found.append(f'{name} numbers a label or figure that is not a step')
     for css in OUT.rglob('*.css'):
         if REMOTE_ASSET.search(css.read_text()):
             found.append(f'{css.relative_to(OUT)} loads a remote asset')

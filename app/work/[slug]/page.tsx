@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: { params: Params }) {
   return { title: `${item.title} | Motis`, description: item.summary };
 }
 
-function Part({ n, name, paragraphs }: { n: string; name: string; paragraphs: string[] }) {
+function Part({ name, paragraphs }: { name: string; paragraphs: string[] }) {
   return (
     <div className="row">
-      <Label n={n}>{name}</Label>
+      <Label>{name}</Label>
       <div className="prose">
         {paragraphs.map((p) => (
           <p key={p}>{p}</p>
@@ -42,7 +42,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
     <Page active="Work">
       <section className="band">
         <div className="wrap stack">
-          <Label n={`0${index + 1}`}>
+          <Label>
             <a href="/work/">Work</a> · {item.sector}
           </Label>
           <h1 className="headline" style={{ maxWidth: '18ch', fontSize: 'clamp(2.2rem, 5.6vw, 4.6rem)' }}>
@@ -82,18 +82,18 @@ export default async function CaseStudy({ params }: { params: Params }) {
 
       <Band>
         <div className="rows">
-          <Part n="01" name="Context" paragraphs={item.context} />
-          <Part n="02" name="Problem" paragraphs={item.problem} />
-          <Part n="03" name="Architecture" paragraphs={item.architecture} />
+          <Part name="Context" paragraphs={item.context} />
+          <Part name="Problem" paragraphs={item.problem} />
+          <Part name="Architecture" paragraphs={item.architecture} />
         </div>
         <div style={{ margin: 'clamp(28px, 4vw, 56px) 0' }}>
-          <Flow item={item} fig={`0${index + 1}`} />
+          <Flow item={item} />
         </div>
         <div className="rows">
-          <Part n="04" name="Implementation" paragraphs={item.implementation} />
-          <Part n="05" name="Outcome" paragraphs={item.outcome} />
+          <Part name="Implementation" paragraphs={item.implementation} />
+          <Part name="Outcome" paragraphs={item.outcome} />
           <div className="row">
-            <Label n="06">Technical details</Label>
+            <Label>Technical details</Label>
             <dl className="spec">
               {item.technical.map(([k, v]) => (
                 <div key={k}>

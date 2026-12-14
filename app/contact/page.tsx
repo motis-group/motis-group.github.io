@@ -17,7 +17,7 @@ export default function Contact() {
     <Page active="Contact">
       <PageHead label="Contact" heading="Let’s get to the actual problem." lede="Write to me directly. I read and answer every enquiry myself, and I will tell you whether I can help." />
 
-      <Band n="01" label="Write">
+      <Band label="Write">
         <div className="split">
           <div className="stack">
             <h2 className="headline">hello@motis.group</h2>
@@ -37,7 +37,7 @@ export default function Contact() {
         </div>
       </Band>
 
-      <Band n="02" label="Two ways in">
+      <Band label="Two ways in">
         <div className="cells">
           <div className="cell">
             <h3 className="title">Small enough to look at directly</h3>

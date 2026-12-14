@@ -31,12 +31,11 @@ export default function Industries() {
     <Page active="Industries">
       <PageHead label="Industries" heading="Operations with physical consequences." lede="I trained as a mechanical engineer before data, so the work starts from the asset and the operation. I list a sector here only when there is a case to show for it." />
 
-      <Band n="01" label="Sectors with delivered work">
+      <Band label="Sectors with delivered work">
         <div className="rows">
-          {SECTORS.map((sector, i) => (
+          {SECTORS.map((sector) => (
             <div key={sector} id={sector.toLowerCase()} className="row">
               <div>
-                <Label n={`0${i + 1}`}>Sector</Label>
                 <h2 className="title">{sector}</h2>
                 <Plate name={`sector-${sector.toLowerCase()}`} shape="tile" />
               </div>
@@ -59,7 +58,7 @@ export default function Industries() {
         </div>
       </Band>
 
-      <Band n="02" label="Focus">
+      <Band label="Focus">
         <div className="split">
           <div className="stack">
             <h2 className="headline">Electricity distribution is where I’m concentrating.</h2>
@@ -73,7 +72,7 @@ export default function Industries() {
         </div>
       </Band>
 
-      <Band n="03" label="Other sectors">
+      <Band label="Other sectors">
         <div className="prose">
           <p>The method carries to any operation with legacy systems, manual checks and an expensive mistake: construction, logistics, agriculture, financial operations. If yours is one of those, the first conversation is a read of your system, and I will say plainly if it is outside what I have done before.</p>
         </div>

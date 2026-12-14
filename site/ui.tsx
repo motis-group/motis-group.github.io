@@ -13,13 +13,8 @@ const MENU = [
   { href: '/contact/', label: 'Contact' },
 ];
 
-export function Label({ n, children }: { n?: string; children: React.ReactNode }) {
-  return (
-    <p className="label">
-      {n ? <b>{n} / </b> : null}
-      {children}
-    </p>
-  );
+export function Label({ children }: { children: React.ReactNode }) {
+  return <p className="label">{children}</p>;
 }
 
 export function Go({ href, ghost, children }: { href: string; ghost?: boolean; children: React.ReactNode }) {
@@ -30,22 +25,22 @@ export function Go({ href, ghost, children }: { href: string; ghost?: boolean; c
   );
 }
 
-export function Band({ n, label, children }: { n?: string; label?: string; children: React.ReactNode }) {
+export function Band({ label, children }: { label?: string; children: React.ReactNode }) {
   return (
     <section className="band">
       <div className="wrap">
-        {label ? <Label n={n}>{label}</Label> : null}
+        {label ? <Label>{label}</Label> : null}
         {children}
       </div>
     </section>
   );
 }
 
-export function PageHead({ n, label, heading, lede }: { n?: string; label: string; heading: React.ReactNode; lede?: React.ReactNode }) {
+export function PageHead({ label, heading, lede }: { label: string; heading: React.ReactNode; lede?: React.ReactNode }) {
   return (
     <section className="band">
       <div className="wrap stack">
-        <Label n={n}>{label}</Label>
+        <Label>{label}</Label>
         <h1 className="display">{heading}</h1>
         {lede ? <p className="lede">{lede}</p> : null}
       </div>
