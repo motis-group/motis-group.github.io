@@ -6,7 +6,7 @@ import { CASES } from '@root/site/work';
 
 const TITLE = 'Stygian Consulting: systems for businesses that make and move physical things';
 const DESCRIPTION =
-  'Stygian Consulting is a one-engineer studio in Melbourne. I find where work gets carried by hand between your quotes, orders, stock and accounts, then build the system that carries it for you.';
+  'Stygian Consulting is a one-engineer studio in Melbourne. I find the work that your people retype between quotes, orders, stock and accounts, then build the system that does it for them.';
 
 export const metadata = {
   title: TITLE,
@@ -21,7 +21,7 @@ const STEPS = [
   'You get the system and the instructions to run it without me.',
 ];
 
-const PROOF = ['Runs in your accounts. I hold none of your data.', 'Checked against a figure you’ve signed before handover.', 'No retainer. You own it.'];
+const PROOF = ['Runs in your accounts. I hold none of your data.', 'Checked against a figure you trust before I hand it over.', 'No retainer. You own it.'];
 
 const find = (slug: string) => CASES.find((c) => c.slug === slug)!;
 const SMALL = find('store-data-model');
@@ -37,7 +37,7 @@ export default function Home() {
           {plate('hero') ? <Plate name="hero" eager /> : <Mesh />}
           <div className="hero-copy">
             <p className="lede">
-              Stygian Consulting is a one-engineer studio in Melbourne for businesses that make and move physical things. I find where work gets carried by hand between your quotes, orders, stock and accounts, then build the system that carries it for you.
+              Stygian Consulting is a one-engineer studio in Melbourne for businesses that make and move physical things. I find the work that your people retype between quotes, orders, stock and accounts, then build the system that does it for them.
             </p>
             <div className="actions">
               <Go href="/work/">Explore the work</Go>

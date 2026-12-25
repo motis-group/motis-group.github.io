@@ -41,7 +41,7 @@ export default function Contact() {
         <div className="cells">
           <div className="cell">
             <h3 className="title">You run a small business</h3>
-            <p>Give me read-only access for twenty minutes and I’ll tell you what I found, whether or not there’s a job in it.</p>
+            <p>For a small business, the first look is free. Give me read-only access for twenty minutes and I’ll tell you what I found, whether or not there’s a job in it.</p>
           </div>
           <div className="cell">
             <h3 className="title">You’re larger, or regulated</h3>

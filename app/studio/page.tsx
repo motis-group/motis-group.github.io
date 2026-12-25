@@ -7,7 +7,7 @@ export const metadata = {
 
 const STAGES = [
   ['Look', 'I follow one order or one number through the business, from the person who types it in to the person who relies on it. I write down who does what, and which system people actually trust.'],
-  ['Find the cause', 'I keep asking why until I get to the decision or the habit behind the problem. The fix might be one manual step that somebody does five hundred times a year.'],
+  ['Find the cause', 'I keep asking why until I get to the decision or the habit behind the problem. It might be one manual step that somebody does five hundred times a year.'],
   ['Build', 'I make the smallest change that works, in the tools you already use. Then I check it against a figure that somebody has already signed.'],
   ['Hand over', 'I write the instructions and record the walkthroughs for whoever runs it next. Your team runs it from there.'],
 ];

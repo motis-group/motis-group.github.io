@@ -241,6 +241,6 @@ export const SYMPTOMS: Symptom[] = [
 ];
 
 export const LEAVES = SYMPTOMS.flatMap((symptom) => [
-  { symptom, trigger: symptom.trigger, ...symptom.seen, ask: 'Give me read-only access for twenty minutes and I can usually tell you what’s going on. If you have a deadline, tell me and I’ll work to it. If your company has a process for giving people access, I’ll follow it.' },
-  { symptom, trigger: symptom.trigger, ...symptom.unseen, ask: 'Give me read-only access for twenty minutes and I can usually tell you what’s going on. There’s no rush. I’ll tell you what I found whether or not there’s a job in it.' },
+  { symptom, trigger: symptom.trigger, ...symptom.seen, ask: 'For a small business, the first look is free. Give me read-only access for twenty minutes and I can usually tell you what’s going on. If you’re larger or regulated, I start with a paid discovery at a fixed price. If you have a deadline, tell me and I’ll work to it. If your company has a process for giving people access, I’ll follow it.' },
+  { symptom, trigger: symptom.trigger, ...symptom.unseen, ask: 'For a small business, the first look is free. Give me read-only access for twenty minutes and I can usually tell you what’s going on. If you’re larger or regulated, I start with a paid discovery at a fixed price. There’s no rush. I’ll tell you what I found whether or not there’s a job in it.' },
 ]);

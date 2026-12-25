@@ -9,7 +9,7 @@ export const metadata = {
 const PROBLEM: Record<(typeof SECTORS)[number], string[]> = {
   Mining: [
     'A mine runs to a plan, and every morning somebody has to explain the gap between the plan and what happened. Sites that were bought at different times record things on different systems, so the same metric name can mean two or three different things.',
-    'I work on getting the right number to them in the morning, and on testing that a change in one system doesn’t make a report wrong.',
+    'I work on getting the right number to the site each morning, and on testing that a change in one system doesn’t make a report wrong.',
   ],
   Automotive: [
     'A distributor reports to a regulator, to the manufacturer and to its own finance team, all from the same sales and vehicle data. When a new standard or a new ERP comes in, all three sets of numbers can change at once.',
