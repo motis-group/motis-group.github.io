@@ -354,7 +354,7 @@ export const CASES: Case[] = [
     ],
     architecture: [
       'She enters the shift once, and the invoice is made from it. The rate depends on the day, so the app knows about evenings, weekends and public holidays.',
-      'For the shift note, she puts down the basics of what happened and an AI model writes it up properly. In an early version the model also wrote the date, and it put 2024 on shifts from 2026. Now the date and the hours come from the shift record, and the app strips out any date that the model writes.',
+      'For the shift note, she puts down the basics of what happened and an AI model writes it up properly.',
     ],
     implementation: [
       'It’s a web app that works on a phone. She picks a service, and it fills in the title and category from the government’s list. Shifts that repeat are added up to ninety days ahead.',
