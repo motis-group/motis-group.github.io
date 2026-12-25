@@ -17,7 +17,7 @@ const PROBLEM: Record<(typeof SECTORS)[number], string[]> = {
   ],
   Retail: [
     'Product, price and stock data is entered by many hands over many years. The platform team that depends on it queues behind whoever holds the access or the memory.',
-    'The work is one model that every product conforms to, builds that run from what is committed, and a check that reports drift before a customer sees it.',
+    'The work is one template that every product follows, changes that anyone on the team can test, and a check that reports what no longer fits before a customer sees it.',
   ],
   Manufacturing: [
     'A made-to-order manufacturer prices every job differently, and the pricing rules live with the estimator. The quote is then typed again as an order, and again as an invoice.',
@@ -56,7 +56,7 @@ export default function Industries() {
 
       <Band label="Other sectors">
         <div className="prose">
-          <p>The method carries to any operation with legacy systems, manual checks and an expensive mistake: trades, wholesale, construction, logistics, agriculture, financial operations. If yours is one of those, the first conversation is a read of your system, and I will say plainly if it is outside what I have done before.</p>
+          <p>The method carries to any operation with legacy systems, manual checks and an expensive mistake: trades, wholesale, construction, logistics, agriculture, financial operations. If yours is one of those, the first conversation is about how your system runs, and I will say plainly if it is outside what I have done before.</p>
           <p>
             <a href="/industries/electricity-distribution/">Electricity distribution</a> has its own page.
           </p>

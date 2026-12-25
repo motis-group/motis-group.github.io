@@ -78,7 +78,7 @@ export default function Capabilities() {
       <Band label="Delivery">
         <div className="rows">
           <div className="row">
-            <h2 className="title">A read</h2>
+            <h2 className="title">A first look</h2>
             <div className="prose">
               <p>For a small operation, twenty minutes with read-only access, and I say what I found whether or not there is a job in it. For a large or regulated one, a paid discovery against a named system, fixed price and fixed length, ending in a written finding.</p>
             </div>
@@ -86,7 +86,7 @@ export default function Capabilities() {
           <div className="row">
             <h2 className="title">A fixed-price build</h2>
             <div className="prose">
-              <p>Scoped from what the read turned up and quoted before anything starts. If it runs harder than I estimated, that is mine to wear. Anything I find outside the scope I stop and quote separately.</p>
+              <p>Scoped from what I found and quoted before anything starts. If it runs harder than I estimated, that is mine to wear. Anything I find outside the scope I stop and quote separately.</p>
             </div>
           </div>
           <div className="row">

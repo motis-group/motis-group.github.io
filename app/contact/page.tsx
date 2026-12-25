@@ -2,11 +2,11 @@ import { Band, Go, Label, MAIL, Page, PageHead } from '@root/site/ui';
 
 export const metadata = {
   title: 'Contact | Motis',
-  description: 'Describe the system and the problem. I reply myself, and I will tell you whether I can help.',
+  description: 'Tell me the job that gets typed twice, or the number nobody trusts. I reply myself, and I will tell you whether I can help.',
 };
 
 const SEND = [
-  'What the system is, and who depends on it',
+  'The job, and who depends on it',
   'What goes wrong, or what somebody checks by hand',
   'Who would find out if it was wrong for a week',
   'Any date already attached to it: an audit, a go-live, a person leaving',
@@ -37,7 +37,7 @@ export default function Contact() {
         </div>
       </Band>
 
-      <Band label="Two ways in">
+      <Band label="Three ways in">
         <div className="cells">
           <div className="cell">
             <h3 className="title">Small enough to look at directly</h3>

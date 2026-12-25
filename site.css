@@ -482,6 +482,10 @@ a.cell:hover .title {
   margin-top: clamp(28px, 3vw, 44px);
 }
 
+.line {
+  display: block;
+}
+
 .spec div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);

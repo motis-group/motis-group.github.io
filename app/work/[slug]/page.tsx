@@ -1,6 +1,7 @@
 import Flow from '@root/site/Flow';
 import Plate from '@root/site/Plate';
 import { Band, Close, Label, Page } from '@root/site/ui';
+import { CAPABILITIES } from '@root/site/capabilities';
 import { CASES } from '@root/site/work';
 
 type Params = Promise<{ slug: string }>;
@@ -54,7 +55,13 @@ export default async function CaseStudy({ params }: { params: Params }) {
             </div>
             <div>
               <dt className="label">Capabilities</dt>
-              <dd>{item.capabilities.join(', ')}</dd>
+              <dd>
+                {CAPABILITIES.filter((c) => item.capabilities.includes(c.label)).map((c) => (
+                  <a key={c.id} className="line" href={`/capabilities/#${c.id}`}>
+                    {c.name}
+                  </a>
+                ))}
+              </dd>
             </div>
             <div>
               <dt className="label">Status</dt>
@@ -79,16 +86,16 @@ export default async function CaseStudy({ params }: { params: Params }) {
 
       <Band>
         <div className="rows">
-          <Part name="Context" paragraphs={item.context} />
-          <Part name="Problem" paragraphs={item.problem} />
-          <Part name="Architecture" paragraphs={item.architecture} />
+          <Part name="The business" paragraphs={item.context} />
+          <Part name="The problem" paragraphs={item.problem} />
+          <Part name="What I designed" paragraphs={item.architecture} />
         </div>
         <div className="between">
           <Flow item={item} />
         </div>
         <div className="rows">
-          <Part name="Implementation" paragraphs={item.implementation} />
-          <Part name="Outcome" paragraphs={item.outcome} />
+          <Part name="What I built" paragraphs={item.implementation} />
+          <Part name="What changed" paragraphs={item.outcome} />
           <div className="row">
             <Label>Technical details</Label>
             <dl className="spec">
@@ -113,7 +120,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
         </div>
       </Band>
 
-      <Close heading="Is this the shape of your problem?" />
+      <Close heading="Does this sound like yours?" />
     </Page>
   );
 }

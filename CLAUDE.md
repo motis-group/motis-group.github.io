@@ -26,8 +26,8 @@ Pages: `/` (hero, the glass manufacturer's case, capabilities, three cases, the
 approach, why now, three promises), `/capabilities/` (five capabilities, each
 named for its symptom with the technical name beneath, from `site/capabilities.ts`, what
 a model does not solve, delivery terms, stack), `/work/` and `/work/<slug>/`
-(context, problem, architecture, a before-and-after flow, implementation,
-outcome, technical details), `/industries/`, `/studio/` (principal, philosophy,
+(the business, the problem, what I designed, a before-and-after flow, what I
+built, what changed, technical details), `/industries/`, `/studio/` (principal, philosophy,
 the ten-stage method, the eight-step diagram, principles), and `/contact/`. `/start/` is a
 three-question quiz that routes to twelve destination pages; the leaf copy
 lives in `site/leaves.ts`, and `site/LeafProse.tsx` inserts personalised

@@ -33,6 +33,8 @@ def positioning():
         found.append('home mentions electricity distribution')
     if next(iter(re.findall(r'href="/work/([a-z-]+)/"', home)), '') != 'quote-to-order':
         found.append('the first case on home is not quote-to-order')
+    if next(iter(re.findall(r'class="cell" href="/work/([a-z-]+)/"', built('/work/'))), '') != 'quote-to-order':
+        found.append('the first case on work is not quote-to-order')
     if re.findall(r'href="/capabilities/#([a-z]+)"><h3', home) != SYMPTOMS:
         found.append(f'home does not list the capabilities {SYMPTOMS}')
     rows = re.findall(r'<div id="([a-z]+)" class="row">', capabilities)
@@ -58,6 +60,10 @@ def failures():
     for page in pages:
         html = page.read_text()
         name = page.relative_to(OUT)
+        if re.search('[—⊹]', re.sub(r'<script.*?</script>', '', html, flags=re.S)):
+            found.append(f'{name} prints an em dash or a stray mark')
+        if name.parts[0] == 'work' and len(name.parts) == 3 and not re.search(r'<dt class="label">Capabilities</dt><dd>(?:(?!</dd>).)*href="/capabilities/#', html):
+            found.append(f'{name} does not link its capabilities')
         if REMOTE_ASSET.search(html):
             found.append(f'{name} loads a remote asset')
         for src in re.findall(r'<img[^>]*src="([^"]*)"', html):

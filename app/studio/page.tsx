@@ -4,7 +4,7 @@ import type { FlowNode } from '@root/site/work';
 
 export const metadata = {
   title: 'Studio | Motis',
-  description: 'Motis is an independent systems engineering studio in Melbourne, run by William Marzella, its founder and principal engineer. How the studio works, and what it will not do.',
+  description: 'A studio of one principal engineer in Melbourne, working with businesses that make and move physical things. Run by William Marzella. How the studio works, and what it will not do.',
 };
 
 const LOOP = [

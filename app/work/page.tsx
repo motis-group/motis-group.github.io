@@ -4,13 +4,13 @@ import { CASES } from '@root/site/work';
 
 export const metadata = {
   title: 'Work | Motis',
-  description: 'Six anonymised case studies in mining, automotive, retail and manufacturing: the problem, the architecture, what was built, and what stayed behind.',
+  description: 'Six anonymised case studies in mining, automotive, retail and manufacturing: what was wrong, what I built, and what stayed behind.',
 };
 
 export default function Work() {
   return (
     <Page active="Work">
-      <PageHead heading="What stayed behind." lede="Six engagements. Clients are not named. Each case gives the context, the problem, the architecture, what was built and what it changed. Where I have a measured figure it is shown, and where I don’t I say what was handed over." />
+      <PageHead heading="What stayed behind." lede="Six engagements. Clients are not named. Each case says what was wrong, what I built and what it changed. Where I have a measured figure it is shown, and where I don’t I say what was handed over." />
       <Band>
         <div className="cells">
           {CASES.map((c) => (
