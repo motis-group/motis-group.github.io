@@ -1,181 +1,246 @@
-export interface Leaf {
-  trigger: string;
-  sub: string;
-  title: string;
-  kicker: string;
-  headline: string;
-  paragraphs: string[];
+export type Sub = 'exposed' | 'outside' | 'quiet' | 'caught';
+
+export interface Problem {
+  name: string;
+  check: string[];
+  fix: string[];
+  proof: { slug: string; text: string };
 }
 
-export const LEAVES: Leaf[] = [
+export interface Symptom {
+  trigger: string;
+  option: string;
+  problem?: keyof typeof PROBLEMS;
+  seen: { sub: Sub; paragraphs: string[] };
+  unseen: { sub: Sub; paragraphs: string[] };
+  check?: string[];
+  fix?: string[];
+  proof?: Problem['proof'];
+}
+
+export const PROBLEMS = {
+  person: {
+    name: 'Only one person knows how it’s done.',
+    check: [
+      'For a week, write down every question that people ask the person who knows. If that person has already left, write down every time somebody has to guess.',
+      'Those are the rules that nobody ever wrote down.',
+    ],
+    fix: [
+      'I’d go through that list with you and turn the rules into code, starting with the ones that affect your customers. Then the job gets done the same way, whoever is in that day.',
+    ],
+    proof: { slug: 'fixture-builds', text: 'I did this for a data team that had to wait for one engineer every time they wanted to test a change.' },
+  },
+  copies: {
+    name: 'You get two answers to the same question.',
+    check: [
+      'Take two lists that should be the same, such as last month’s orders and last month’s invoices. Count how many don’t match.',
+      'Then ask sales and finance what counts as an order, and when. If they tell you different things, sort that out first, because connecting the systems won’t settle it.',
+    ],
+    fix: [
+      'I’d get the people who disagree into one room, and we’d write down what each number means. Then we’d pick one place where each thing gets entered. I’d connect your other systems so that they copy it from there, and you’d get a list of anything that still doesn’t match.',
+    ],
+    proof: { slug: 'quote-to-order', text: 'At Alfab, somebody used to type each quote again as an order. Now the app makes the order from the quote.' },
+  },
+  unchecked: {
+    name: 'Nobody checks until somebody complains.',
+    check: [
+      'Take the last mistake and find out how long it had been there before anybody noticed.',
+      'If it broke that day and the cause was obvious, your own people can fix it and you don’t need me. If it had been wrong for months, nobody was checking it.',
+    ],
+    fix: [
+      'I’d pick the few numbers that would hurt you most if they were wrong. For each one, I’d build a check that compares it with a figure you already trust, and tells one of your people when the two are different.',
+    ],
+    proof: { slug: 'regulatory-test-suite', text: 'A car distributor had to report a figure to the regulator, and the only check on it was one analyst’s spreadsheet. I turned each of the analyst’s rules into a test that the support team can run.' },
+  },
+  unowned: {
+    name: 'It’s nobody’s job to look after it.',
+    check: [
+      'List the reports and the software that you pay for. Next to each one, write who looks after it and when somebody last used it.',
+      'Start with the ones where you can’t fill in a name.',
+    ],
+    fix: [
+      'I’d go through the usage history and show you what each thing costs. You’d turn off whatever nobody uses, and put one person’s name next to everything you keep. I’d also set up a warning, so that person hears about it when the cost starts to climb.',
+    ],
+    proof: { slug: 'compute-attribution', text: 'A national car distributor was working out how much more computing power to buy. When I looked, 81% of the extra use came from scheduled jobs running into each other, so they changed the schedules and didn’t have to upgrade.' },
+  },
+  outgrown: {
+    name: 'The business changed and the system didn’t.',
+    check: [
+      'Ask people to show you the spreadsheets that they keep for themselves. For each one, ask what it does that the main system can’t.',
+      'Then ask when that started. It’s often around the time that you added a product, a site or a new way of charging.',
+    ],
+    fix: [
+      'I’d sit with the people who keep those spreadsheets and list what the system is missing. Some of it may only need a setting changed. For the rest, I’d build the missing part, so that nobody has to keep a copy on the side.',
+    ],
+    proof: { slug: 'downstream-tests', text: 'A mining company was adding quarterly figures to its accounts, and its weekly report was only built for monthly ones. A test caught it, so we updated the report before anything went out wrong.' },
+  },
+} satisfies Record<string, Problem>;
+
+export const SYMPTOMS: Symptom[] = [
   {
-    "trigger": "agent",
-    "sub": "exposed",
-    "title": "An agent is answering customers or a regulator",
-    "kicker": "An agent is answering now",
-    "headline": "An AI agent is answering questions about your numbers, and some of the answers go to people outside the business.",
-    "paragraphs": [
-      "The agent’s queries run without errors, so nothing looks wrong. But it doesn’t know which of five similar tables is the real one, or what you leave out of a figure and why, or that two of your teams use the same word for different things. So some of its answers are wrong, and they look the same as the right ones.",
-      "If a dashboard is wrong, it’s wrong the same way every day until somebody notices. An agent writes a new query for each question, so even a careful person might only see a given mistake once.",
-      "Sooner or later a customer or a regulator will ask how you know the answer is right. You need a set of questions that you already know the answers to, taken from figures that somebody has signed. You run them every time something changes, and then you can show how many the agent got right.",
-      "I’d start with the numbers that go outside. Each one needs a single definition, written where the agent can read it, and an owner, and a signed figure to test against. The rest can wait.",
-      "Give me read-only access for twenty minutes and I can usually tell you what’s going on. If you’ve already got a deadline, tell me and I’ll work to it. If your company has a process for giving people access, I’ll follow it. I’ve done that before."
-    ]
+    trigger: 'someone-left',
+    option: 'Someone has left, or is about to',
+    problem: 'person',
+    seen: {
+      sub: 'exposed',
+      paragraphs: [
+        'They knew which supplier always invoices late, and which figure looks wrong every March but is fine. Nobody wrote that down, so whoever has the job now is working it out as they go.',
+        'They’ll get most of it right. A customer or an auditor could be the one who finds the rest.',
+        'If the person hasn’t left yet, sit down with them this week, while you can still ask.',
+      ],
+    },
+    unseen: {
+      sub: 'quiet',
+      paragraphs: [
+        'They knew which supplier always invoices late, and which figure looks wrong every March but is fine. Nobody wrote that down, so whoever has the job now is working it out as they go.',
+        'So far that has cost you time, and customers haven’t noticed.',
+        'If the person hasn’t left yet, sit down with them this week, while you can still ask.',
+      ],
+    },
   },
   {
-    "trigger": "agent",
-    "sub": "quiet",
-    "title": "An agent is answering, and nobody has tested it",
-    "kicker": "An agent is answering now",
-    "headline": "An AI agent is answering questions about your numbers, and nobody can say how often it’s right.",
-    "paragraphs": [
-      "People like it because they don’t have to wait for the data team any more. They get an answer in a minute, and they can ask the next question while they’re still thinking about it. You’d want to keep that.",
-      "But nobody has tested it against answers that you already know. Each person decides for themselves whether a number looks right, and the people who are furthest from the data have the least chance of telling.",
-      "It’s a small fix. Pick the handful of numbers that you run the business on. For each one, write the definition where the agent can read it, including how it adds up across days and sites, and find one figure for a closed month that its owner has signed. Then test the agent on those every time something changes.",
-      "You can start this afternoon without me. Take the number that people argue about most, ask the agent for last month’s figure in three different ways, and compare what it says with the report that finance signed.",
-      "Give me read-only access for twenty minutes and I can usually tell you what’s going on. There’s no rush on this one. I’ll tell you what I found whether or not there’s a job in it."
-    ]
+    trigger: 'its-you',
+    option: 'Everything has to go past me',
+    problem: 'person',
+    seen: {
+      sub: 'exposed',
+      paragraphs: [
+        'That person is you. You may have tried handing the job over, and it half worked, because nobody else knew which supplier always invoices late, or which figure looks wrong every March but is fine.',
+        'If you were sick for a week, a mistake could go straight out to a customer or an auditor.',
+      ],
+    },
+    unseen: {
+      sub: 'quiet',
+      paragraphs: [
+        'That person is you. You may have tried handing the job over, and it half worked, because nobody else knew which supplier always invoices late, or which figure looks wrong every March but is fine.',
+        'Customers don’t see any of this, so it’s easy to put off. But the business can only take on as much work as you have time to check.',
+      ],
+    },
   },
   {
-    "trigger": "costs",
-    "sub": "exposed",
-    "title": "The bill keeps growing, and somebody is asking about it",
-    "kicker": "The bills keep growing",
-    "headline": "The bill keeps growing, and now somebody is asking about it.",
-    "paragraphs": [
-      "The invoice got big enough for somebody in finance to notice. Now they want to know what you’re paying for, and “the platform needs it” won’t be enough of an answer.",
-      "The platform usually has the answer in its own history. You can see what each job costs, which reports people still open, and which ones rebuild every hour even though nobody has looked at them since March.",
-      "I put that together quickly, for a fixed price. You get what each job costs, what you can delete today and what needs fixing. You also get a check that warns you if the bill starts to creep up again.",
-      "Give me read-only access to the query history for twenty minutes, and I can usually tell you where the money is going and what it costs you each month. I’ll tell you what I found whether or not there’s a job in it."
-    ]
+    trigger: 'two-answers',
+    option: 'Our numbers don’t match, or we type things in twice',
+    problem: 'copies',
+    seen: {
+      sub: 'exposed',
+      paragraphs: [
+        'Somebody types an order into one system and then types it again into another. Then somebody changes one and forgets the other.',
+        'Or sales and finance both report last month’s orders and get different totals, because sales counts an order when it’s placed and finance counts it when it’s paid. Either way, a customer gets the wrong invoice, or an auditor asks you which figure is right.',
+      ],
+    },
+    unseen: {
+      sub: 'quiet',
+      paragraphs: [
+        'Somebody types an order into one system and then types it again into another. Then somebody changes one and forgets the other.',
+        'Or sales and finance both report last month’s orders and get different totals, because sales counts an order when it’s placed and finance counts it when it’s paid. Either way, one of your people has to work out which is right before the meeting, and do it again next month.',
+      ],
+    },
   },
   {
-    "trigger": "costs",
-    "sub": "quiet",
-    "title": "The bill keeps growing, and only you are watching it",
-    "kicker": "The bills keep growing",
-    "headline": "The bill keeps growing, and nobody can say why.",
-    "paragraphs": [
-      "The bill for a data platform rarely jumps. Somebody copies a query into a dashboard and sets it to refresh every hour, the data underneath it doubles, and eighteen months later somebody asks about it in a budget meeting.",
-      "Nobody owns it, either. The engineers who wrote the queries are working on something else now, and finance only sees the total.",
-      "You can find out, though. The platform keeps a history of every query. It shows what each job costs, which ones nobody uses, and which ones read a whole table to find a few rows. Most of the money usually goes on a handful of them.",
-      "Fixing it once is easy, but it comes back. So I also leave you with a check that flags an expensive query early, while it’s still only one query.",
-      "Give me read-only access to the query history for twenty minutes, and I can usually tell you where the money is going and what it costs you each month. I’ll tell you what I found whether or not there’s a job in it."
-    ]
+    trigger: 'it-broke',
+    option: 'A mistake got out, or nearly did',
+    problem: 'unchecked',
+    seen: {
+      sub: 'outside',
+      paragraphs: [
+        'When a customer or an auditor finds a mistake before you do, they ask how you’ll stop it happening again.',
+        'That’s hard to answer if the only check is somebody looking it over before it goes out.',
+      ],
+    },
+    unseen: {
+      sub: 'caught',
+      paragraphs: [
+        'One of your own people spotted it this time, because they happened to be looking. Next time they might be on leave.',
+        'It’s easy to put off, because no customer saw it. But you already know where the problem is, so this is a cheap time to fix it.',
+      ],
+    },
   },
   {
-    "trigger": "it-broke",
-    "sub": "caught",
-    "title": "You caught it before anyone else did",
-    "kicker": "You got caught out",
-    "headline": "Something went wrong and you found it yourselves.",
-    "paragraphs": [
-      "A number was wrong, or two systems disagreed, and somebody spotted it before it got to a customer.",
-      "They spotted it because they were paying attention that day. Next time they might be on leave, or looking at something else.",
-      "It’s cheap to fix now, but it can be hard to get anyone to agree to it, because nothing visibly broke. It helps that you already know where the problem is.",
-      "Give me read-only access for twenty minutes and I can usually tell you what’s going on. There’s no rush on this one. I’ll tell you what I found whether or not there’s a job in it."
-    ]
+    trigger: 'agent',
+    option: 'We’ve started getting answers from an AI agent',
+    problem: 'unchecked',
+    seen: {
+      sub: 'exposed',
+      paragraphs: [
+        'People like the agent because they get an answer in a minute. But when it gets one wrong, the answer looks the same as a right one.',
+        'It might have used an old table, or not known that sales and finance count an order differently. If that answer goes outside the business, a customer or an auditor could be the one who finds out.',
+      ],
+    },
+    unseen: {
+      sub: 'quiet',
+      paragraphs: [
+        'People like the agent because they get an answer in a minute. But when it gets one wrong, the answer looks the same as a right one.',
+        'It might have used an old table, or not known that sales and finance count an order differently. The person who asked usually can’t tell.',
+      ],
+    },
+    check: [
+      'Take the number that people argue about most. Ask the agent for last month’s figure in three different ways, and compare the answers with the report that finance signed off.',
+      'You can do that this afternoon without me.',
+    ],
+    fix: [
+      'I’d write down what each of your main numbers means, somewhere the agent can read it. Then I’d put together a set of questions that you already know the answers to, and test the agent on them every time something changes. You’d be able to say how many it gets right.',
+    ],
+    proof: { slug: 'downstream-tests', text: 'I haven’t tested an AI agent for a client yet. I have built this kind of test for reports, and at a mining company one caught a problem before the weekly report went out.' },
   },
   {
-    "trigger": "it-broke",
-    "sub": "outside",
-    "title": "Someone outside found it first",
-    "kicker": "You got caught out",
-    "headline": "A customer or a regulator found it before you did.",
-    "paragraphs": [
-      "The wrong number is bad enough. Then they ask how you’ll stop it happening again, and you have nothing to show them, because the only check was somebody looking at it.",
-      "Find out how long it had been wrong before anybody saw it. If it broke that day and the cause was obvious, it’s a technical fault, your own people can fix it and you don’t need me.",
-      "If it had been wrong for months, or if something like it has happened before, then the way the work gets done has probably changed and the system hasn’t kept up. It will keep happening until somebody sits down and compares the two.",
-      "A regulator will want to see something. You’d need to show them the check, what it looks at and what happens when it fails.",
-      "Give me read-only access for twenty minutes and I can usually tell you what’s going on. If you’ve already got a deadline, tell me and I’ll work to it. If your company has a process for giving people access, I’ll follow it. I’ve done that before."
-    ]
+    trigger: 'costs',
+    option: 'The software bills keep growing',
+    problem: 'unowned',
+    seen: {
+      sub: 'exposed',
+      paragraphs: [
+        'Somebody builds a report, sets it to refresh every hour and moves on to another job. A year later it’s still running and you’re still paying for it. Finance only sees the total.',
+        'If nobody is watching what it costs, check whether anybody is watching the numbers in it, because a customer or an auditor would notice those.',
+      ],
+    },
+    unseen: {
+      sub: 'quiet',
+      paragraphs: [
+        'Somebody builds a report, sets it to refresh every hour and moves on to another job. A year later it’s still running and you’re still paying for it. Finance only sees the total.',
+        'You can find out where the money goes, because most of these systems keep a history of what ran and when.',
+      ],
+    },
   },
   {
-    "trigger": "its-you",
-    "sub": "exposed",
-    "title": "You are the check, and customers see what you miss",
-    "kicker": "It is slowing you down",
-    "headline": "You’re the last check, and anything you miss goes to a customer or a regulator.",
-    "paragraphs": [
-      "In a lot of businesses one person catches the mistakes before they go out. Nobody gave them the job. They ended up with it, and in your business that person is you.",
-      "You’ve tried handing it over and it half worked. The person you gave it to didn’t know that one supplier always invoices late, or that one figure looks wrong every March and is fine. You only know because you were there.",
-      "So if you’re sick for a week, something wrong could go out.",
-      "I’d write down what you know and turn it into checks that send an alert when a number is wrong. I’d start with whatever goes to customers or the regulator.",
-      "Give me read-only access for twenty minutes and I can usually tell you what’s going on. If you’ve already got a deadline, tell me and I’ll work to it. If your company has a process for giving people access, I’ll follow it. I’ve done that before."
-    ]
+    trigger: 'side-spreadsheets',
+    option: 'People keep their own spreadsheets on the side',
+    problem: 'outgrown',
+    seen: {
+      sub: 'exposed',
+      paragraphs: [
+        'The system was set up for the way you used to work. Since then you’ve added products, sites or prices that it has no place for, so people track those in spreadsheets of their own.',
+        'Nobody else can see what’s in those spreadsheets. If one of them has a mistake in it, a customer or an auditor could find it before you do.',
+      ],
+    },
+    unseen: {
+      sub: 'quiet',
+      paragraphs: [
+        'The system was set up for the way you used to work. Since then you’ve added products, sites or prices that it has no place for, so people track those in spreadsheets of their own.',
+        'It works while those people are around to keep them up to date. But nobody else can see what’s in them, and the main system is missing part of the picture.',
+      ],
+    },
   },
   {
-    "trigger": "its-you",
-    "sub": "quiet",
-    "title": "You are the check, and there’s only one of you",
-    "kicker": "It is slowing you down",
-    "headline": "You’re the last check, and it’s costing you time rather than customers.",
-    "paragraphs": [
-      "Everything goes past you before it goes out. You’ve tried handing it over and it half worked, because the other person didn’t know that one supplier always invoices late, or that one figure looks odd every March and is fine. You only know because you were there.",
-      "Customers don’t see any of this, so there’s never a good reason to deal with it now. But you can’t hand the job on, so the business can’t take on more work than you’ve got hours for.",
-      "You may have gone looking for somebody more careful. That won’t help if the rules were never written down, because they’d have to guess at them.",
-      "I’d write them down with you, and then turn them into checks that run without either of us.",
-      "Give me read-only access for twenty minutes and I can usually tell you what’s going on. There’s no rush on this one. I’ll tell you what I found whether or not there’s a job in it."
-    ]
+    trigger: 'not-sure',
+    option: 'Nothing yet, I’m just having a look',
+    seen: {
+      sub: 'exposed',
+      paragraphs: [
+        'These are the five problems I look for. You can check for all of them without me.',
+        'A customer or an auditor would notice a mistake before you did, so it’s worth doing before one of them finds something.',
+      ],
+    },
+    unseen: {
+      sub: 'quiet',
+      paragraphs: [
+        'These are the five problems I look for. You can check for all of them without me.',
+        'If no customer or auditor would notice a mistake, I don’t think you should pay me for this yet. Write to me if the person who knows all the rules hands in their notice, or a customer finds a mistake before you do.',
+      ],
+    },
   },
-  {
-    "trigger": "not-sure",
-    "sub": "exposed",
-    "title": "You’re only looking, but someone outside would notice",
-    "kicker": "Just having a look",
-    "headline": "You’re just having a look, but a customer or a regulator would find out if the numbers were wrong.",
-    "paragraphs": [
-      "If somebody outside would notice, then a mistake would cost you something, and it’s worth working out roughly how much. You may not have had one yet.",
-      "Nothing is making you do it now, so it stays on the list. In the end something turns up with a date on it, like an acquisition, an audit, a renewal, or a contract that asks for numbers you can’t produce.",
-      "It’s cheaper to do it before then. You can take your time, and you don’t have to explain yourself to anybody while you’re fixing it.",
-      "Give me read-only access for twenty minutes and I can usually tell you what’s going on. If you’ve already got a deadline, tell me and I’ll work to it. If your company has a process for giving people access, I’ll follow it. I’ve done that before."
-    ]
-  },
-  {
-    "trigger": "not-sure",
-    "sub": "quiet",
-    "title": "You don’t trust the numbers",
-    "kicker": "Just having a look",
-    "headline": "You don’t quite believe your own reporting.",
-    "paragraphs": [
-      "Two reports disagree by a bit. Somebody sorts it out quietly before the meeting, and nobody is sure which one was right. It’s been like that for so long that it feels normal.",
-      "You said nobody outside would notice, so I don’t think you should pay me for this yet. You probably have more urgent things to do first.",
-      "You can do the first part yourself, though. This is how I look at a system that I’ve never seen before. It takes about twenty minutes.",
-      "Start with whatever claims to be the complete list, like the register, the master sheet or the report with “all” in its name.",
-      "Take two systems that describe the same thing and count how many places they disagree.",
-      "Look for names with new, v2, final, current or copy in them. If something has two of those, check whether anybody owns it.",
-      "Find the field that’s meant to classify every record, and count how many are blank.",
-      "Find the spreadsheet that somebody keeps on the side. It usually shows you what the system is missing.",
-      "For each of those, ask who would notice if it was wrong for a week.",
-      "Call me if the person who knows all the rules hands in their notice, or a customer or an auditor finds a mistake before you do, or a contract asks for numbers that you can’t produce."
-    ]
-  },
-  {
-    "trigger": "someone-left",
-    "sub": "exposed",
-    "title": "They’ve gone, and customers see the mistakes",
-    "kicker": "Someone is leaving",
-    "headline": "The person who knew how it all worked has gone, and now customers or a regulator are seeing the mistakes.",
-    "paragraphs": [
-      "The systems still work and the data is still there. But nobody wrote down the exceptions that they knew about.",
-      "Whoever has the job now is working those rules out as they go. They get most of them right. The ones they get wrong turn up later, when a customer or a regulator finds them.",
-      "So I’d put checks on whatever goes outside first, and tidy up the rest afterwards.",
-      "If the person is still working out their notice, tell me now. It’s much easier to write the rules down while you can still ask them.",
-      "Give me read-only access for twenty minutes and I can usually tell you what’s going on. If you’ve already got a deadline, tell me and I’ll work to it. If your company has a process for giving people access, I’ll follow it. I’ve done that before."
-    ]
-  },
-  {
-    "trigger": "someone-left",
-    "sub": "quiet",
-    "title": "They’ve gone, and it’s costing you time",
-    "kicker": "Someone is leaving",
-    "headline": "The person who knew how it all worked has gone, and so far it’s only cost you time.",
-    "paragraphs": [
-      "The systems still work and the data is still there. But nobody wrote down the exceptions that they knew about.",
-      "Whoever has the job now works those rules out again each time. They get most of them right, and as far as you know a customer hasn’t seen the others yet.",
-      "There’s no deadline, so it’s easy to put off. If you leave it, a customer or an auditor will probably end up setting the deadline for you.",
-      "If the person is still working out their notice, tell me now. It’s much easier to write the rules down while you can still ask them.",
-      "Give me read-only access for twenty minutes and I can usually tell you what’s going on. There’s no rush on this one. I’ll tell you what I found whether or not there’s a job in it."
-    ]
-  }
 ];
+
+export const LEAVES = SYMPTOMS.flatMap((symptom) => [
+  { symptom, trigger: symptom.trigger, ...symptom.seen, ask: 'Give me read-only access for twenty minutes and I can usually tell you what’s going on. If you have a deadline, tell me and I’ll work to it. If your company has a process for giving people access, I’ll follow it.' },
+  { symptom, trigger: symptom.trigger, ...symptom.unseen, ask: 'Give me read-only access for twenty minutes and I can usually tell you what’s going on. There’s no rush. I’ll tell you what I found whether or not there’s a job in it.' },
+]);
