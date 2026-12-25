@@ -10,5 +10,5 @@ export function generateStaticParams() {
 }
 
 export default function Redirect() {
-  return <Moved to="/start/" name="three questions, so you land on the right page" />;
+  return <Moved to="/start/" name="three questions that take you to the right page" />;
 }

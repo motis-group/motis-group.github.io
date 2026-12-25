@@ -4,13 +4,13 @@ import { CASES } from '@root/site/work';
 
 export const metadata = {
   title: 'Work | Stygian Consulting',
-  description: 'Six anonymised case studies in mining, automotive, retail and manufacturing: what was wrong, what I built, and what stayed behind.',
+  description: 'Case studies from manufacturing, retail, automotive, mining and a few other places. What was wrong, what I built and what changed.',
 };
 
 export default function Work() {
   return (
     <Page active="Work">
-      <PageHead heading="What stayed behind." lede="Six engagements. Clients are not named. Each case says what was wrong, what I built and what it changed. Where I have a measured figure it is shown, and where I don’t I say what was handed over." />
+      <PageHead heading="Work I’ve done." lede="I’ve left the clients’ names out. Each case says what was wrong, what I built and what changed. Where a figure is an estimate, I say “about”." />
       <Band>
         <div className="cells">
           {CASES.map((c) => (
@@ -25,7 +25,7 @@ export default function Work() {
           ))}
         </div>
       </Band>
-      <Close heading="Recognise one of these?" />
+      <Close heading="Does one of these sound familiar?" />
     </Page>
   );
 }

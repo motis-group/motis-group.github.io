@@ -88,7 +88,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
         <div className="rows">
           <Part name="The business" paragraphs={item.context} />
           <Part name="The problem" paragraphs={item.problem} />
-          <Part name="What I designed" paragraphs={item.architecture} />
+          {item.architecture ? <Part name="What I designed" paragraphs={item.architecture} /> : null}
         </div>
         <div className="between">
           <Flow item={item} />
@@ -120,7 +120,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
         </div>
       </Band>
 
-      <Close heading="Does this sound like yours?" />
+      <Close heading="Do you have a problem like this one?" />
     </Page>
   );
 }

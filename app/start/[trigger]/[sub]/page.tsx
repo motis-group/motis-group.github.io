@@ -36,7 +36,7 @@ export default async function Leaf({ params }: { params: Params }) {
       </Band>
       <section className="band">
         <div className="wrap stack">
-          <h2 className="headline">If this is where you are, write to me.</h2>
+          <h2 className="headline">If this sounds like you, write to me.</h2>
           <div className="actions">
             <Go href={MAIL}>hello@motis.group</Go>
           </div>
