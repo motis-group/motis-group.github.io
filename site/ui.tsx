@@ -97,7 +97,6 @@ export function Page({ active, home, children }: { active?: string; home?: boole
             </nav>
             <nav className="sys" aria-label="Elsewhere">
               <a href={MAIL}>hello@motis.group</a>
-              <a href="https://blog.motis.group">Articles</a>
               <a href="https://github.com/motis-group">GitHub</a>
             </nav>
           </div>
