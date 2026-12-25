@@ -30,13 +30,13 @@ export const CASES: Case[] = [
   {
     slug: 'quote-to-order',
     sector: 'Manufacturing',
-    client: 'Glass, door and window manufacturer',
+    client: 'Alfab, a glass, door and window manufacturer',
     title: 'A quote drawn, priced and turned into an order in one place',
-    summary: 'A manufacturer prices glass by its shape and finish. The pricing rules now live in software that draws the piece, prices it, prints the quote and raises the order.',
+    summary: 'Alfab prices glass by its shape and finish. The pricing rules now live in software that draws the piece, prices it, prints the quote and raises the order.',
     tags: ['Workflow automation', 'API integration', 'Web application'],
     capabilities: ['Workflow automation', 'API integration'],
     status: 'In use, extended in small increments',
-    context: ['A manufacturer makes glass, doors and windows to order. Every job is a different shape, and the price depends on the shape and on what is done to it.'],
+    context: ['Alfab makes glass, doors and windows to order. Every job is a different shape, and the price depends on the shape and on what is done to it.'],
     problem: [
       'A price depends on height, width and perimeter, on glass thickness and colour, and on finishing such as polished edges, ceramic bands and holes. A quote then has to become an order without anybody typing it a second time.',
     ],
@@ -48,7 +48,7 @@ export const CASES: Case[] = [
       'I built a browser application where the piece is drawn as a polygon and its height, width and perimeter are measured from the drawing. Thickness, colour and finishing options feed the price.',
       'It prints the customer quote, converts an accepted quote into an order, and imports customers from the accounting system.',
     ],
-    outcome: ['The pricing rules are written down in one place and applied the same way on every quote. The manufacturer keeps extending it a few hours at a time.'],
+    outcome: ['The pricing rules are written down in one place and applied the same way on every quote. Alfab keeps extending it a few hours at a time.'],
     technical: [
       ['Stack', 'React, TypeScript, Tailwind CSS'],
       ['Integration', 'Customer import from the accounting system'],

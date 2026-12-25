@@ -55,7 +55,7 @@ export default function Home() {
             <h2 className="headline">{lead.title}</h2>
           </div>
           <div className="stack">
-            <p className="lede">I built software where the piece of glass is drawn on screen, priced from the drawing, and carried through to a printed quote and an order.</p>
+            <p className="lede">I built software for Alfab where the piece of glass is drawn on screen, priced from the drawing, and carried through to a printed quote and an order.</p>
             <p>
               <a href={`/work/${lead.slug}/`}>Read the case</a>
             </p>

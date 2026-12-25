@@ -69,7 +69,7 @@ export default function Studio() {
         <div className="split">
           <h2 className="headline">Mechanical engineer first, then seven years in data.</h2>
           <div className="prose">
-            <p>I trained as a mechanical engineer and moved into data in 2019, partly through sales engineering. I’ve spent the years since building and running data platforms, three of them in the United States. Recent work includes quoting and ordering software for a made-to-order glass and window manufacturer, regulatory compliance reporting for an automotive distributor and operational data in mining.</p>
+            <p>I trained as a mechanical engineer and moved into data in 2019, partly through sales engineering. I’ve spent the years since building and running data platforms, three of them in the United States. Recent work includes quoting and ordering software for Alfab, a made-to-order glass and window manufacturer, regulatory compliance reporting for an automotive distributor and operational data in mining.</p>
             <p>The sales engineering counts for more each year. The job there was to hear what somebody needed before they could specify it, then build the thing that matched. That is most of what is left of engineering work once a model writes the code.</p>
           </div>
         </div>
