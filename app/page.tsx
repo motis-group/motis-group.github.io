@@ -131,7 +131,7 @@ export default function Home() {
             <p>I can get an AI model to write a query or an integration in a few minutes. It has no way of knowing which of your two systems is right, or which number your board goes by.</p>
             <p>So I spend most of a job talking to the people who do the work, and then checking what I built against figures that they already trust. I use the models for the code in between.</p>
             <p>
-              <a href="/capabilities/#ai">What AI won’t fix for you</a>
+              <a href="/capabilities/#use-ai">Can’t you just use AI for this?</a>
             </p>
           </div>
         </div>

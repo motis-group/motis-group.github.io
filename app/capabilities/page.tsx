@@ -1,4 +1,4 @@
-import { CAPABILITIES, RINGS, STACK, UNSOLVED } from '@root/site/capabilities';
+import { CAPABILITIES, RINGS, STACK } from '@root/site/capabilities';
 import { Band, Close, Page, PageHead } from '@root/site/ui';
 import { casesFor } from '@root/site/work';
 
@@ -46,17 +46,15 @@ export default function Capabilities() {
         </div>
       </Band>
 
-      <Band label="Limits of AI">
+      <Band>
         <div className="stack">
-          <h2 className="headline">Six problems that AI won’t fix for you.</h2>
-          <p className="lede">Most of these were there before AI agents came along, but more people run into them once an agent is answering questions.</p>
-          <div className="cells">
-            {UNSOLVED.map(([title, body]) => (
-              <div key={title} className="cell">
-                <h3 className="title">{title}</h3>
-                <p>{body}</p>
-              </div>
-            ))}
+          <h2 id="use-ai" className="headline">Can’t you just use AI for this?</h2>
+          <div className="prose">
+            <p>Sometimes you can, and I’ll tell you when. But AI only knows what your business has written down or put in a system. If sales and finance mean different things by “order”, or only one person knows why a figure looks wrong every March, the AI will still give you an answer. It will look right, and you won’t know that it isn’t.</p>
+            <p>I’d sort that out first. Then AI has something reliable to work from.</p>
+            <p>
+              <a href="/start/">Answer three questions</a> to see which problem you have.
+            </p>
           </div>
         </div>
       </Band>

@@ -30,8 +30,8 @@ evaluation is offered with no client case, and `/capabilities/` says so.
 
 Pages: `/` (hero, the glass manufacturer's case, capabilities, three cases, the
 approach, why now, three promises), `/capabilities/` (five capabilities, each
-named for its symptom with the technical name beneath, from `site/capabilities.ts`, what
-a model does not solve, delivery terms, stack), `/work/` and `/work/<slug>/`
+named for its symptom with the technical name beneath, from `site/capabilities.ts`, whether
+AI could do the job instead, delivery terms, stack), `/work/` and `/work/<slug>/`
 (the business, the problem, what I designed, a before-and-after flow, what I
 built, what changed, technical details), `/industries/`, `/studio/` (principal, philosophy,
 the ten-stage method, the eight-step diagram, principles), and `/contact/`. `/start/` is a

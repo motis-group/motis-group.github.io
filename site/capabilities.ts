@@ -75,21 +75,6 @@ export const CAPABILITIES: Capability[] = [
 
 export const STACK = 'Python · SQL · AWS · Snowflake · Microsoft Fabric · dbt · Airflow · Terraform · PostgreSQL · APIs · LLMs';
 
-export const UNSOLVED: [string, string][] = [
-  [
-    'One word, three meanings',
-    'Two sites can use the same name for a metric and mean different things by it, because they record it on different systems. An agent reading the warehouse can see the name, but it can’t see what anybody agreed it meant.',
-  ],
-  [
-    'Nobody knows how often the agent is right',
-    'A wrong dashboard is wrong the same way every day, so sooner or later somebody notices. An agent writes a new query for each question, so its mistakes turn up in a different place each time.',
-  ],
-  ['A rate added up like a total', 'Ask for a utilisation rate over a week, and an agent that hasn’t been told how rates work may add the seven daily rates together.'],
-  ['The rule lives in one person', 'Somebody knows which readings look wrong but are fine, and why. That isn’t in the data, so a model can’t learn it from the data.'],
-  ['Nobody has signed the number', 'If a figure goes to a board or a regulator, somebody has to answer for it, and an AI model can’t.'],
-  ['Queries that nobody budgeted for', 'It costs nothing to ask an agent a question, but every question runs queries that you pay for. People ask a lot more of them once it’s easy, and the bill only shows you a total.'],
-];
-
 export const RINGS: [string, string][] = [
   ['The core', 'The few numbers that you run the business on, and any number that you send outside it. Each one gets a single definition, an owner, tests, and a signed figure to check against.'],
   ['What teams rely on', 'The reports and metrics that are built from those numbers, using the same definitions. If one breaks, it gets fixed quickly.'],
