@@ -4,7 +4,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'out'
-ROUTES = 34
+ROUTES = 37
+PROBLEMS = 4
 REMOTE_ASSET = re.compile(r'''<(?:script|link|img|source|video|iframe)[^>]*(?:src|href)=["']https?://|url\(["']?https?://|@import\s+["']?https?://''')
 MOVED = {'about': '/studio/', 'projects': '/work/'}
 POSITION = 'businesses that make and move physical things'
@@ -91,8 +92,15 @@ def failures():
         if REMOTE_ASSET.search(css.read_text()):
             found.append(f'{css.relative_to(OUT)} loads a remote asset')
     start = (OUT / 'start/index.html').read_text() if (OUT / 'start/index.html').exists() else ''
-    if len(re.findall(r'type="radio"', start)) != 14 or 'Answer all three to continue' not in start:
-        found.append('start/ does not render 14 radio options and the disabled continue button')
+    if len(re.findall(r'type="radio"', start)) != 15 or 'Answer all three to continue' not in start:
+        found.append('start/ does not render 15 radio options and the disabled continue button')
+    answers = {p.parent.relative_to(OUT / 'start'): p.read_text() for p in (OUT / 'start').glob('*/*/index.html')}
+    named = {re.search(r'<h1[^>]*>(.*?)</h1>', html).group(1) for route, html in answers.items() if route.parts[0] != 'not-sure'}
+    if len(named) != PROBLEMS:
+        found.append(f'the quiz answers name {len(named)} problems, want {PROBLEMS}')
+    for route, html in answers.items():
+        if route.parts[0] == 'not-sure' and any(problem not in html for problem in named):
+            found.append(f'start/{route} does not list every problem')
     for old, new in MOVED.items():
         stub = (OUT / old / 'index.html').read_text() if (OUT / old / 'index.html').exists() else ''
         if f'url={new}' not in stub:
