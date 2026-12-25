@@ -2,11 +2,11 @@ import type { Case, FlowNode } from '@root/site/work';
 
 const KIND = { system: 'System', person: 'Person', check: 'Check', output: 'Output' };
 
-export function Lane({ name, nodes, apart }: { name: string; nodes: FlowNode[]; apart?: boolean }) {
+function Lane({ name, nodes }: { name: string; nodes: FlowNode[] }) {
   return (
     <div className="lane">
       <p className="label">{name}</p>
-      <div className={apart ? 'flow apart' : 'flow'}>
+      <div className="flow">
         {nodes.map((n, i) => (
           <div key={i} className={`node ${n.kind}`}>
             <span className="kind">{KIND[n.kind]}</span>

@@ -13,7 +13,7 @@ The `no-ai-slop` skill is the standard.
 Headings, the hero and capability names describe the symptom in words the
 reader would use on a bad day: retyping, one person remembering, numbers that
 don't agree. Technical terms (canonical model, lineage, telemetry, perimeter,
-deterministic) belong in body copy, case studies and `/studio/`. The offer
+deterministic) belong in body copy and case studies. The offer
 underneath: a read, then a fixed-price build handed over, no retainer.
 
 Claims need proof. `site/work.ts` holds the case studies, anonymised except for Alfab, and a
@@ -33,8 +33,8 @@ approach, why now, three promises), `/capabilities/` (five capabilities, each
 named for its symptom with the technical name beneath, from `site/capabilities.ts`, whether
 AI could do the job instead, where a job starts, delivery terms, stack), `/work/` and `/work/<slug>/`
 (the business, the problem, what I designed, a before-and-after flow, what I
-built, what changed, technical details), `/industries/`, `/studio/` (principal, philosophy,
-the ten-stage method, the eight-step diagram, principles), and `/contact/`. `/start/` is a
+built, what changed, technical details), `/industries/`, `/studio/` (who I am, what a client
+keeps if I'm not around, the four stages of a job, the five questions), and `/contact/`. `/start/` is a
 three-question quiz. Each symptom a visitor can pick leads to one of five
 problems (one person knows, two answers, nobody checks, nobody looks after it,
 the business outgrew the system), and "just having a look" lists all five. Symptoms and problems live in
