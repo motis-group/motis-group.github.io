@@ -1,4 +1,4 @@
-import { CAPABILITIES, RINGS, STACK, UNSOLVED } from '@root/site/capabilities';
+import { CAPABILITIES, STACK } from '@root/site/capabilities';
 import { Band, Close, Page, PageHead } from '@root/site/ui';
 import { casesFor } from '@root/site/work';
 
@@ -46,32 +46,27 @@ export default function Capabilities() {
         </div>
       </Band>
 
-      <Band label="Limits of AI">
+      <Band>
         <div className="stack">
-          <h2 className="headline">Six problems that AI won’t fix for you.</h2>
-          <p className="lede">Most of these were there before AI agents came along, but more people run into them once an agent is answering questions.</p>
-          <div className="cells">
-            {UNSOLVED.map(([title, body]) => (
-              <div key={title} className="cell">
-                <h3 className="title">{title}</h3>
-                <p>{body}</p>
-              </div>
-            ))}
+          <h2 id="use-ai" className="headline">Can’t you just use AI for this?</h2>
+          <div className="prose">
+            <p>Sometimes you can, and I’ll tell you when. But AI only knows what your business has written down or put in a system. If sales and finance mean different things by “order”, or only one person knows why a figure looks wrong every March, the AI will still give you an answer. It will look right, and you won’t know that it isn’t.</p>
+            <p>I’d sort that out first. Then AI has something reliable to work from.</p>
+            <p>
+              <a href="/start/">Answer three questions</a> to see which problem you have.
+            </p>
           </div>
         </div>
       </Band>
 
-      <Band label="Priorities">
+      <Band>
         <div className="stack">
-          <h2 className="headline">I’m most careful where a mistake would do the most damage.</h2>
-          <ol className="steps">
-            {RINGS.map(([title, body]) => (
-              <li key={title}>
-                <h3 className="title">{title}</h3>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ol>
+          <h2 className="headline">Do I have to fix everything at once?</h2>
+          <div className="prose">
+            <p>No. I’d start with the one or two places where a mistake costs you most, such as a quote, an invoice or a figure that goes to a regulator. We’d agree on what each number means and who looks after it, and I’d check it against a figure you already trust.</p>
+            <p>Your everyday reports come next, if you want them. They’d use the same numbers, so they’d agree with each other.</p>
+            <p>I’d leave the one-off questions to your own people. They can use the same numbers, but I don’t check what they do with them.</p>
+          </div>
         </div>
       </Band>
 
