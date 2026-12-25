@@ -74,9 +74,3 @@ export const CAPABILITIES: Capability[] = [
 ];
 
 export const STACK = 'Python · SQL · AWS · Snowflake · Microsoft Fabric · dbt · Airflow · Terraform · PostgreSQL · APIs · LLMs';
-
-export const RINGS: [string, string][] = [
-  ['The core', 'The few numbers that you run the business on, and any number that you send outside it. Each one gets a single definition, an owner, tests, and a signed figure to check against.'],
-  ['What teams rely on', 'The reports and metrics that are built from those numbers, using the same definitions. If one breaks, it gets fixed quickly.'],
-  ['Everything else', 'One-off questions, and whatever people build for themselves. They can start from the same numbers, but I don’t check the result.'],
-];

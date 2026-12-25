@@ -1,4 +1,4 @@
-import { CAPABILITIES, RINGS, STACK } from '@root/site/capabilities';
+import { CAPABILITIES, STACK } from '@root/site/capabilities';
 import { Band, Close, Page, PageHead } from '@root/site/ui';
 import { casesFor } from '@root/site/work';
 
@@ -59,17 +59,14 @@ export default function Capabilities() {
         </div>
       </Band>
 
-      <Band label="Priorities">
+      <Band>
         <div className="stack">
-          <h2 className="headline">I’m most careful where a mistake would do the most damage.</h2>
-          <ol className="steps">
-            {RINGS.map(([title, body]) => (
-              <li key={title}>
-                <h3 className="title">{title}</h3>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ol>
+          <h2 className="headline">Do I have to fix everything at once?</h2>
+          <div className="prose">
+            <p>No. I’d start with the one or two places where a mistake costs you most, such as a quote, an invoice or a figure that goes to a regulator. We’d agree on what each number means and who looks after it, and I’d check it against a figure you already trust.</p>
+            <p>Your everyday reports come next, if you want them. They’d use the same numbers, so they’d agree with each other.</p>
+            <p>I’d leave the one-off questions to your own people. They can use the same numbers, but I don’t check what they do with them.</p>
+          </div>
         </div>
       </Band>
 
