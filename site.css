@@ -310,12 +310,8 @@ ol {
   object-position: 50% 84%;
 }
 
-:is(.plate.work-compliance-history, .plate.work-shift-invoicing) img {
-  object-position: 50% 100%;
-}
-
-.plate.work-live-proof-of-concept img {
-  object-position: 50% 12%;
+:is(.plate.work-compliance-history, .plate.work-shift-invoicing, .plate.work-refund-feed, .plate.work-grade-rollup, .plate.work-compute-attribution) img {
+  object-position: 50% 14%;
 }
 
 :is(.head, .hero) .headline {

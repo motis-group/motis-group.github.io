@@ -56,8 +56,21 @@ def positioning():
     return found
 
 
+def in_colour(png):
+    palette = png.read_bytes().split(b'PLTE', 1)
+    if len(palette) == 1:
+        return True
+    size = int.from_bytes(palette[0][-4:], 'big')
+    return any(len(set(palette[1][i:i + 3])) > 1 for i in range(0, size, 3))
+
+
 def failures():
     found = []
+    shown = {p.stem: p for p in (ROOT / 'public/images').iterdir() if p.is_file() and p.stem not in {'logo', '.gitkeep'}}
+    kept = {p.stem for p in (ROOT / 'paintings').glob('*')}
+    if set(shown) != kept:
+        found.append(f'paintings/ and public/images/ differ: {sorted(set(shown) ^ kept)}')
+    found += [f'{p.name} is not black dots: run npm run stipple' for p in [*shown.values(), *(ROOT / 'public/images/cards').iterdir()] if p.suffix != '.png' or in_colour(p)]
     pages = sorted(p for p in OUT.rglob('index.html') if p.parts[len(OUT.parts)] not in {'404', '_not-found'})
     if len(pages) != ROUTES:
         found.append(f'{len(pages)} built routes, want {ROUTES}')
@@ -109,7 +122,7 @@ def failures():
     listed = set(re.findall(r"sector: '([A-Za-z]+)'", work))
     declared = set(re.findall(r"'([A-Za-z]+)'", re.search(r'SECTORS = \[([^\]]*)\]', work).group(1)))
     credited = set(re.findall(r"^  '?([a-z-]+)'?: '", (ROOT / 'site/Plate.tsx').read_text(), re.M))
-    pictures = {p.stem for p in (ROOT / 'public/images').glob('*.webp')}
+    pictures = {p.stem for p in (ROOT / 'paintings').glob('*')}
     if credited != pictures:
         found.append(f'paintings and credits do not match: {sorted(credited ^ pictures)}')
     if declared - listed:

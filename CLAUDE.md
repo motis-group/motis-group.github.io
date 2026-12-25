@@ -53,7 +53,7 @@ ground, black type, greys, and one red (`--point`) for step numbers, focus and
 hover. Headlines are huge, tight and bold, in sentence case, flush left. A page
 heading is two to five blunt words, and the copy under it stays small. The home
 hero and the case pages carry a full sentence at the smaller `.headline` size. Each page
-opens with one close, unframed crop of a public domain painting, and the full
+opens with one close, unframed crop of a public domain painting in black dots, and the full
 claim follows in the first line of copy. No boxes, icons, arrows, letter-spaced
 labels or motion. Helvetica Neue sets everything where the system has it, and
 self-hosted Archivo (`@fontsource-variable`) sets it elsewhere, so check a
@@ -143,13 +143,19 @@ The name and mark sit together in the header and footer (`Wordmark` in
 `site/ui.tsx`). `public/images/logo.png` is the same file the printed documents use.
 The web address, the email and the GitHub organisation keep the name motis.group.
 
-Images are optional and live in `public/images/`. `site/Plate.tsx` shows a file
+Images are optional. The paintings live in `paintings/`, and `npm run stipple`
+(`tools/stipple.mjs`) redraws each one as fine black dots in `public/images/`,
+which is what the site shows. The cards use the smaller drawings in
+`public/images/cards/`, because a full-size one shrunk to a card shows a grid. The design check fails on a painting in colour or one
+that has not been redrawn. A crowded scene turns to grey in dots, so crop to one
+or two strong shapes. `site/Plate.tsx` shows a file
 when one with the slot's name exists (`.avif`, `.webp`, `.jpg` or `.png`) and
 renders nothing when it does not. Slots: `hero`, `capabilities`, `industries`,
 `studio`, `contact` and `work-<slug>`. Each is a detail of a painting whose
 painter is long dead, from a Wikimedia Commons file marked public domain. A new
 one needs its title, painter and date in `CREDITS`, which prints as its caption.
-Crop to a hand, a face or a tool. Never present a picture as a client's site.
+The painting has to show what the page or the case is about, such as a scale for
+weighted grades, and it is cropped to a hand, a face or a tool. Never present a picture as a client's site.
 
 `tests/design_check.py` runs against `out/` after a build and enforces the
 route count, the no-remote-assets rule, that every image is a file in

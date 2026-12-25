@@ -15,7 +15,7 @@ export default function Work() {
         <div className="cells">
           {CASES.map((c) => (
             <a key={c.slug} className="cell" href={`/work/${c.slug}/`}>
-              <Plate name={`work-${c.slug}`} />
+              <Plate name={`work-${c.slug}`} card />
               <h2 className="title">{c.title}</h2>
               <p>{c.summary}</p>
               <Label>

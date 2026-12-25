@@ -92,7 +92,7 @@ export default function Home() {
           <div className="split">
             {NATIONAL.map((c) => (
               <a key={c.slug} className="cell" href={`/work/${c.slug}/`}>
-                <Plate name={`work-${c.slug}`} />
+                <Plate name={`work-${c.slug}`} card />
                 <h3 className="title">{c.title}</h3>
                 <p>{c.summary}</p>
                 <Label>{c.client}</Label>
