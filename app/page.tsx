@@ -24,6 +24,7 @@ const STEPS = [
 const PROOF = ['Runs in your accounts. I hold none of your data.', 'Checked against a figure you’ve signed before handover.', 'No retainer. You own it.'];
 
 const find = (slug: string) => CASES.find((c) => c.slug === slug)!;
+const SMALL = find('store-data-model');
 const NATIONAL = ['regulatory-test-suite', 'compute-attribution'].map(find);
 
 export default function Home() {
@@ -80,12 +81,12 @@ export default function Home() {
       <Band label="Selected work">
         <div className="stack">
           <h2 className="headline">What I’ve built for other businesses.</h2>
-          <a className="cell split" href={`/work/${lead.slug}/`}>
-            <Plate name={`work-${lead.slug}`} />
+          <a className="cell split" href={`/work/${SMALL.slug}/`}>
+            <Plate name={`work-${SMALL.slug}`} />
             <div>
-              <h3 className="title">{lead.title}</h3>
-              <p>{lead.summary}</p>
-              <Label>{lead.client}</Label>
+              <h3 className="title">{SMALL.title}</h3>
+              <p>{SMALL.summary}</p>
+              <Label>{SMALL.client}</Label>
             </div>
           </a>
           <p className="title">The same problems at national scale.</p>
@@ -129,7 +130,7 @@ export default function Home() {
           <div className="prose">
             <p>Knowing what it should do, and proving it does it, is the work.</p>
             <p>I can get an AI model to write a query or an integration in a few minutes. It has no way of knowing which of your two systems is right, or which number your board goes by.</p>
-            <p>So I spend most of a job talking to the people who do the work, and then checking what I built against figures that they already trust. I use the models for the code in between.</p>
+            <p>So I spend most of a job talking to the people who do the work, and then checking what I built. I use the models for the code in between.</p>
             <p>
               <a href="/capabilities/#use-ai">Can’t you just use AI for this?</a>
             </p>

@@ -28,7 +28,7 @@ const PROBLEM: Record<(typeof SECTORS)[number], string[]> = {
 export default function Industries() {
   return (
     <Page active="Industries">
-      <PageHead picture="industries" heading="Who I work with." lede="I trained as a mechanical engineer before I got into data. I work with businesses that make and move physical things, from a made-to-order workshop to a national distributor. I only list a sector here once I’ve done a job in it." />
+      <PageHead picture="industries" heading="Who I work with." lede="I work with businesses that make and move physical things, from a made-to-order workshop to a national distributor. I only list a sector here once I’ve done a job in it." />
 
       <Band label="Sectors with delivered work">
         <div className="rows">

@@ -428,10 +428,6 @@ a.cell:hover .title {
   letter-spacing: -0.035em;
 }
 
-.steps + .fig {
-  padding-top: clamp(24px, 3vw, 48px);
-}
-
 .lane {
   margin-top: 24px;
 }
@@ -464,10 +460,6 @@ a.cell:hover .title {
   width: var(--join);
   height: 3px;
   background: var(--ink);
-}
-
-.apart .node::before {
-  display: none;
 }
 
 .node .kind,

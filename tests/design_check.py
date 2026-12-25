@@ -9,6 +9,7 @@ PROBLEMS = 5
 REMOTE_ASSET = re.compile(r'''<(?:script|link|img|source|video|iframe)[^>]*(?:src|href)=["']https?://|url\(["']?https?://|@import\s+["']?https?://''')
 MOVED = {'about': '/studio/', 'projects': '/work/'}
 POSITION = 'businesses that make and move physical things'
+TOLD_ONCE = {'trained as a mechanical engineer': '/studio/', 'read-only access for twenty minutes': '/contact/', 'retainer': '/capabilities/'}
 TECHNICAL = re.compile(r'canonical|lineage|telemetry|perimeter|deterministic|scada', re.I)
 SYMPTOMS = ['automation', 'integration', 'data', 'ai', 'advisory']
 SECTOR_ORDER = ['manufacturing', 'retail', 'automotive', 'mining']
@@ -53,6 +54,19 @@ def positioning():
             found.append('electricity distribution belongs in the footer and not in the menu')
     if ELECTRICITY not in industries.split('<main')[-1].split('</main>')[0]:
         found.append('industries does not link to electricity distribution')
+    return found
+
+
+def repeats():
+    found = []
+    pages = {r: built(r).split('<main')[-1].split('</main>')[0].lower() for r in ('/studio/', '/contact/', '/capabilities/', '/industries/')}
+    for phrase, owner in TOLD_ONCE.items():
+        told = [r for r, text in pages.items() if phrase in text]
+        if told != [owner]:
+            found.append(f'"{phrase}" is told on {told}, want only {owner}')
+    cases = re.findall(r'href="/work/([a-z-]+)/"', built('/').split('<main')[-1].split('</main>')[0])
+    if len(cases) != len(set(cases)):
+        found.append(f'home shows a case twice: {cases}')
     return found
 
 
@@ -120,7 +134,7 @@ def failures():
             found.append(f'industries does not link to the {slug} case')
         if not re.search(rf'class="plate work-{slug}"', built(f'/work/{slug}/')):
             found.append(f'work/{slug}/ has no painting')
-    return found + positioning()
+    return found + positioning() + repeats()
 
 
 if __name__ == '__main__':
