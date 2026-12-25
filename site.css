@@ -310,6 +310,14 @@ ol {
   object-position: 50% 84%;
 }
 
+:is(.plate.work-compliance-history, .plate.work-shift-invoicing) img {
+  object-position: 50% 100%;
+}
+
+.plate.work-live-proof-of-concept img {
+  object-position: 50% 12%;
+}
+
 :is(.head, .hero) .headline {
   max-width: 20ch;
   margin-bottom: clamp(20px, 2.4vw, 36px);
