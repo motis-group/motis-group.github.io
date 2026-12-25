@@ -52,7 +52,7 @@ export const CAPABILITIES: Capability[] = [
     name: 'Work that waits on your one expert',
     label: 'Applied AI',
     short: 'A model drafts the work, and your expert approves it.',
-    solves: 'At a glass and window manufacturer, every price depended on rules that the estimator held. Work like that waits for the one or two people who can do it. Or you already have an AI agent answering the questions, and nobody can say how often it’s right.',
+    solves: 'At an automotive and marine window manufacturer, every quote and costing depended on back-of-the-napkin maths done on paper. Work like that waits for the one or two people who can do it. Or you already have an AI agent answering the questions, and nobody can say how often it’s right.',
     builds: [
       'An AI model with ordinary code on either side of it. The code gathers the information, the model drafts something, and a person approves anything that matters before the code acts on it',
       'Definitions written where the agent can read them, so that it uses the meanings your business has agreed on',

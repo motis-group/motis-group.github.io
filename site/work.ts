@@ -30,13 +30,13 @@ export const CASES: Case[] = [
   {
     slug: 'quote-to-order',
     sector: 'Manufacturing',
-    client: 'Glass, door and window manufacturer',
+    client: 'Alfab, an automotive and marine window manufacturer',
     title: 'A quote drawn, priced and turned into an order in one place',
-    summary: 'A manufacturer prices glass by its shape and finish. I built an app where they draw the piece, get the price, print the quote and turn it into an order.',
+    summary: 'Alfab prices glass by its shape and finish. I built an app where they draw the piece, get the price, print the quote and turn it into an order.',
     tags: ['Workflow automation', 'API integration', 'Web application'],
     capabilities: ['Workflow automation', 'API integration'],
     status: 'In use, extended in small increments',
-    context: ['A manufacturer makes glass, doors and windows to order. Every job is a different shape, so every job has to be priced separately.'],
+    context: ['Alfab makes automotive and marine windows to order. Every quote and costing used to be worked out on paper, back-of-the-napkin style. Every job is a different shape, so every job has to be priced separately.'],
     problem: [
       'The price depends on the height, width and perimeter, the thickness and colour of the glass, and finishing such as polished edges, ceramic bands and holes. Once the customer said yes, somebody had to type the quote again as an order.',
     ],
@@ -48,14 +48,14 @@ export const CASES: Case[] = [
       'It runs in the browser. You draw the piece as a polygon, and it measures the height, width and perimeter. Then you choose the thickness, the colour and the finishing, and it gives you the price.',
       'It prints the quote for the customer, and when they accept, it turns the quote into an order.',
     ],
-    outcome: ['The pricing rules are in one place now, and every quote uses them. The manufacturer still asks me to add to it, a few hours at a time.'],
+    outcome: ['The pricing rules are in one place now, and every quote uses them. Alfab still asks me to add to it, a few hours at a time.'],
     technical: [
       ['Stack', 'React, TypeScript, Tailwind CSS'],
       ['Integration', 'Customer import from the accounting system'],
       ['Scope', 'Drawing and pricing, printed quotes, multi-line quotes, quote-to-order'],
     ],
     before: [
-      { kind: 'person', label: 'Estimator', note: 'holds the pricing rules' },
+      { kind: 'person', label: 'Estimator', note: 'works out the price on paper' },
       { kind: 'output', label: 'Quote' },
       { kind: 'person', label: 'Re-entry', note: 'quote typed again as an order' },
       { kind: 'output', label: 'Order' },
