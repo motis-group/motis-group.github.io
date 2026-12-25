@@ -35,6 +35,9 @@ def positioning():
         found.append('the first case on home is not quote-to-order')
     if next(iter(re.findall(r'class="cell" href="/work/([a-z-]+)/"', built('/work/'))), '') != 'quote-to-order':
         found.append('the first case on work is not quote-to-order')
+    for place, text in {'home': home, 'work': built('/work/'), 'the quote-to-order case': built('/work/quote-to-order/')}.items():
+        if 'Alfab' not in text.split('<main')[-1]:
+            found.append(f'{place} does not name Alfab')
     if re.findall(r'href="/capabilities/#([a-z]+)"><h3', home) != SYMPTOMS:
         found.append(f'home does not list the capabilities {SYMPTOMS}')
     rows = re.findall(r'<div id="([a-z]+)" class="row">', capabilities)

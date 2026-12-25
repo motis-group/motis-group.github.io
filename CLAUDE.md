@@ -16,7 +16,7 @@ don't agree. Technical terms (canonical model, lineage, telemetry, perimeter,
 deterministic) belong in body copy, case studies and `/studio/`. The offer
 underneath: a read, then a fixed-price build handed over, no retainer.
 
-Claims need proof. `site/work.ts` holds the case studies, all anonymised, and a
+Claims need proof. `site/work.ts` holds the case studies, anonymised except for Alfab, and a
 figure appears only where a source gives it, and an estimate says "about". `SECTORS` lists the sectors that make
 or move things, each with a case behind it. Cases from any other sector are linked
 under "Other sectors" on `/industries/`. The design check enforces both. A case
