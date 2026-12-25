@@ -341,7 +341,7 @@ export const CASES: Case[] = [
     sector: 'Care',
     client: 'My sister, an NDIS support worker',
     title: 'Shifts logged on a phone and invoiced from the same record',
-    summary: 'My sister is an NDIS support worker who bills her own clients. She logs each shift on her phone, and the app works out the rate and makes the invoice.',
+    summary: 'My sister is an NDIS support worker who bills her own clients. She used to make each invoice in Word. Now she logs the shift on her phone, and the app works out the rate, writes up her notes and makes the invoice.',
     tags: ['Workflow automation', 'Applied AI', 'Web application'],
     capabilities: ['Workflow automation', 'Applied AI'],
     status: 'In use',
@@ -349,11 +349,12 @@ export const CASES: Case[] = [
       'My sister has to bill her clients for every shift. I built this for her. It handles clients who are funded through the NDIS and through the government’s Support at Home program, and the invoice has to name the service the way the program does.',
     ],
     problem: [
-      'Every shift on an invoice needs a date, the hours, the right rate for that day, a service from the government’s list, and a note about what was done. She had to put all of that together at the end of the month.',
+      'Every shift on an invoice needs a date, the hours, the right rate for that day, a service from the government’s list, and a note about what was done. She did it by hand. She looked up the shifts in her notes app, worked out the amounts herself and typed them into a Word template.',
+      'She also has to write a note about every shift, and the writing was the hardest part for her.',
     ],
     architecture: [
       'She enters the shift once, and the invoice is made from it. The rate depends on the day, so the app knows about evenings, weekends and public holidays.',
-      'There’s an AI model in it, and all it does is tidy up the wording of the shift note. In an early version it also wrote the date, and it put 2024 on shifts from 2026. Now the date and the hours come from the shift record, and the app strips out any date that the model writes.',
+      'For the shift note, she puts down the basics of what happened and an AI model writes it up properly. In an early version the model also wrote the date, and it put 2024 on shifts from 2026. Now the date and the hours come from the shift record, and the app strips out any date that the model writes.',
     ],
     implementation: [
       'It’s a web app that works on a phone. She picks a service, and it fills in the title and category from the government’s list. Shifts that repeat are added up to ninety days ahead.',
@@ -363,16 +364,17 @@ export const CASES: Case[] = [
     technical: [
       ['Stack', 'Next.js, TypeScript, PostgreSQL'],
       ['Integration', 'Gmail, for drafts, invoices and reminders'],
-      ['AI', 'Rewrites the shift note. It doesn’t set the dates, hours or rates'],
+      ['AI', 'Writes up the shift note from what she enters. It doesn’t set the dates, hours or rates'],
     ],
     before: [
-      { kind: 'person', label: 'Shift worked' },
-      { kind: 'person', label: 'Month end', note: 'dates, rates, services and notes put together' },
+      { kind: 'person', label: 'Notes app', note: 'shifts written down' },
+      { kind: 'person', label: 'Worked out by hand', note: 'hours, rates and shift notes' },
+      { kind: 'person', label: 'Word template', note: 'typed in' },
       { kind: 'output', label: 'Invoice' },
     ],
     after: [
       { kind: 'person', label: 'Shift logged', note: 'on a phone, with a note' },
-      { kind: 'system', label: 'Rate and service', note: 'looked up by the app' },
+      { kind: 'system', label: 'Rate and shift note', note: 'worked out and written up' },
       { kind: 'check', label: 'Every shift has a note' },
       { kind: 'output', label: 'Invoice', note: 'emailed or saved as a draft' },
     ],
@@ -421,7 +423,7 @@ export const CASES: Case[] = [
     capabilities: ['API integration'],
     status: 'Done as an employee',
     context: [
-      'Between 2021 and 2023 I worked for a company that sells integration software. I started in sales and moved into solutions engineering, which meant building trial versions with customers before they bought.',
+      'Between 2021 and 2023 I worked for a company that sells integration software. I started in sales development, became a solutions engineer and then a platform engineer. All of the technical work was before the sale. I built trial versions with customers, and worked through how their systems, their data and their security would fit together.',
     ],
     problem: ['This customer kept its accounts in a CRM on its own private servers, and its contracts in a separate system online. The account and contract details had to match in both.'],
     architecture: ['Changes had to go both ways, and if the two disagreed, the integration used the CRM’s version. The CRM stayed where it was. The customer’s firewall let in a short list of addresses, so that the integration could reach it.'],
