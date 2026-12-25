@@ -15,7 +15,6 @@ const STAGES = [
 const KEEP = [
   ['It runs in your accounts', 'Everything runs in accounts that you own, with access that you give me and can take away. I send you code, and I don’t hold any of your data.'],
   ['You get everything I made', 'You keep the system, the checks and the instructions for running it. Another engineer could pick it up from those.'],
-  ['There’s no monthly fee', 'I don’t charge a retainer, so you aren’t paying to keep me around, and there’s nothing in it for me if the problem drags on.'],
 ];
 
 const QUESTIONS = [
@@ -32,7 +31,7 @@ export default function Studio() {
       <PageHead
         picture="studio"
         heading="One principal engineer."
-        lede="I’m William Marzella, and Stygian Consulting is just me. I work with businesses that make and move physical things. If you hire the studio you get me, from the first conversation to the handover."
+        lede="I’m William Marzella, and I work with businesses that make and move physical things. If you hire Stygian Consulting you get me, from the first conversation to the handover."
       />
 
       <Band>
@@ -49,7 +48,7 @@ export default function Studio() {
         <div className="stack">
           <h2 className="headline">What if you’re not around?</h2>
           <p className="lede">It’s a fair question, because most of my work is fixing businesses that depend on one person. I build every job so that you don’t end up depending on me.</p>
-          <div className="cells">
+          <div className="split">
             {KEEP.map(([name, body]) => (
               <div key={name} className="cell">
                 <h3 className="title">{name}</h3>

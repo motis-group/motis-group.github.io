@@ -75,7 +75,7 @@ export default function Capabilities() {
           <div className="row">
             <h2 className="title">A first look</h2>
             <div className="prose">
-              <p>If you run a small operation, give me read-only access for twenty minutes and I’ll tell you what I found, whether or not there’s a job in it. If it’s large or regulated, I do a paid discovery on one named system, for a fixed price and a fixed length of time, and you get a written finding at the end.</p>
+              <p>I look at how your system runs before I quote anything. It’s free for a small business, and a fixed price for a large or regulated one. <a href="/contact/">How to start</a></p>
             </div>
           </div>
           <div className="row">
