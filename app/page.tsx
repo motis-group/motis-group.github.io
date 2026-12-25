@@ -55,7 +55,7 @@ export default function Home() {
             <h2 className="headline">{lead.title}</h2>
           </div>
           <div className="stack">
-            <p className="lede">I built software for Alfab where the piece of glass is drawn on screen, priced from the drawing, and carried through to a printed quote and an order.</p>
+            <p className="lede">I built them an app. They draw the piece of glass on screen, the app works out the price from the drawing, and it prints the quote and raises the order.</p>
             <p>
               <a href={`/work/${lead.slug}/`}>Read the case</a>
             </p>
@@ -79,7 +79,7 @@ export default function Home() {
 
       <Band label="Selected work">
         <div className="stack">
-          <h2 className="headline">Built inside operations that were already running.</h2>
+          <h2 className="headline">What I’ve built for other businesses.</h2>
           <a className="cell split" href={`/work/${lead.slug}/`}>
             <Plate name={`work-${lead.slug}`} />
             <div>
@@ -101,7 +101,7 @@ export default function Home() {
           </div>
           <div className="actions">
             <Go href="/work/" ghost>
-              All six case studies
+              All the case studies
             </Go>
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function Home() {
             ))}
           </ol>
           <p className="dim">
-            Code is the third step of four. <a href="/studio/">How the studio works</a>
+            I don’t write any code until step three. <a href="/studio/">How I work</a>
           </p>
         </div>
       </Band>
@@ -128,10 +128,10 @@ export default function Home() {
           <h2 className="headline">Software is cheap to write now.</h2>
           <div className="prose">
             <p>Knowing what it should do, and proving it does it, is the work.</p>
-            <p>A model can produce a pipeline, a query or an integration in minutes. It cannot tell you which number the board relies on, which of two systems is right, or what your people mean by a word.</p>
-            <p>So the engineering that still costs something happens before the code and after it: finding what the operation needs the system to do, and proving that what was built is right. That is the work I do, and I use the models for the part in between.</p>
+            <p>I can get an AI model to write a query or an integration in a few minutes. It has no way of knowing which of your two systems is right, or which number your board goes by.</p>
+            <p>So I spend most of a job talking to the people who do the work, and then checking what I built against figures that they already trust. I use the models for the code in between.</p>
             <p>
-              <a href="/capabilities/#ai">What a model does not solve</a>
+              <a href="/capabilities/#ai">What AI won’t fix for you</a>
             </p>
           </div>
         </div>

@@ -7,6 +7,9 @@ worldview belong on a separate personal site.
 Voice: "Stygian Consulting" names the studio and "I" does the work. Never "we", because
 there is one person. The site is for "businesses that make and move physical
 things", worded the same way everywhere, and the line names no company size.
+Write the way William would say it to a client: full sentences, contractions, a
+person as the subject. No slogans, no line that sums up the paragraph before it.
+The `no-ai-slop` skill is the standard.
 Headings, the hero and capability names describe the symptom in words the
 reader would use on a bad day: retyping, one person remembering, numbers that
 don't agree. Technical terms (canonical model, lineage, telemetry, perimeter,

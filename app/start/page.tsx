@@ -6,7 +6,7 @@ export const metadata = { title: 'Start | Stygian Consulting' };
 export default function Start() {
   return (
     <Page active="Contact">
-      <PageHead heading="Three questions." lede="They are about what you can see day to day. You don’t need to know what is causing it underneath. That part is my job." />
+      <PageHead heading="Three questions." lede="They’re about what you see day to day. You don’t need to know what’s causing it, because that’s my job." />
       <Band>
         <Quiz />
       </Band>

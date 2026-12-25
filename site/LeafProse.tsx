@@ -7,16 +7,16 @@ function personalise(search: string, trigger: string): React.ReactNode[] {
   const p = new URLSearchParams(search);
   const lines: React.ReactNode[] = [];
   if (p.get('notices') === 'auditor') {
-    lines.push('You said an auditor or a regulator would find out. That puts a date on this, and it changes the order of the work: the thing you can show them comes before the thing that is convenient for you.');
+    lines.push('You said an auditor or a regulator would find out. So I’d start with whatever you need to show them, and leave the rest until after that.');
   } else if (p.get('notices') === 'customer' && trigger !== 'it-broke') {
-    lines.push('You said a customer would find out first. That is the expensive way to learn about it, and it is the case worth pricing against.');
+    lines.push('You said a customer would find out first. Work out what that would cost you before you decide whether this is worth fixing.');
   }
   if (p.get('catches') === 'nobody') {
-    lines.push('You said nobody catches it. Then there is no check to replace, and the first job is finding out what is already wrong rather than stopping it happening again.');
+    lines.push('You said nobody catches it. So before I built a check, I’d have to find out what’s already wrong.');
   } else if (p.get('catches') === 'me' && trigger !== 'its-you') {
     lines.push(
       <>
-        You said you catch it yourself. <a href="/start/its-you/">That has its own page</a>, and it is probably the one you want.
+        You said you catch it yourself. <a href="/start/its-you/">There’s a page for that</a>, and it’s probably the one you want.
       </>
     );
   }

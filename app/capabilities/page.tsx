@@ -10,7 +10,7 @@ export const metadata = {
 export default function Capabilities() {
   return (
     <Page active="Capabilities">
-      <PageHead picture="capabilities" heading="What I build." lede="Five capabilities, each named for the problem it removes. The tools are listed last because they are the cheapest part." />
+      <PageHead picture="capabilities" heading="What I build." lede="Five problems, and what I build to fix each one. The tools I use are at the bottom of the page." />
 
       <Band>
         <div className="rows">
@@ -46,10 +46,10 @@ export default function Capabilities() {
         </div>
       </Band>
 
-      <Band label="Where AI stops">
+      <Band label="Limits of AI">
         <div className="stack">
-          <h2 className="headline">Six problems a model does not solve for you.</h2>
-          <p className="lede">Each was there before the agents arrived. An agent makes it show sooner, to more people.</p>
+          <h2 className="headline">Six problems that AI won’t fix for you.</h2>
+          <p className="lede">Most of these were there before AI agents came along, but more people run into them once an agent is answering questions.</p>
           <div className="cells">
             {UNSOLVED.map(([title, body]) => (
               <div key={title} className="cell">
@@ -61,9 +61,9 @@ export default function Capabilities() {
         </div>
       </Band>
 
-      <Band label="Where the care goes">
+      <Band label="Priorities">
         <div className="stack">
-          <h2 className="headline">Care in proportion to the damage a mistake can do.</h2>
+          <h2 className="headline">I’m most careful where a mistake would do the most damage.</h2>
           <ol className="steps">
             {RINGS.map(([title, body]) => (
               <li key={title}>
@@ -80,25 +80,25 @@ export default function Capabilities() {
           <div className="row">
             <h2 className="title">A first look</h2>
             <div className="prose">
-              <p>For a small operation, twenty minutes with read-only access, and I say what I found whether or not there is a job in it. For a large or regulated one, a paid discovery against a named system, fixed price and fixed length, ending in a written finding.</p>
+              <p>If you run a small operation, give me read-only access for twenty minutes and I’ll tell you what I found, whether or not there’s a job in it. If it’s large or regulated, I do a paid discovery on one named system, for a fixed price and a fixed length of time, and you get a written finding at the end.</p>
             </div>
           </div>
           <div className="row">
             <h2 className="title">A fixed-price build</h2>
             <div className="prose">
-              <p>Scoped from what I found and quoted before anything starts. If it runs harder than I estimated, that is mine to wear. Anything I find outside the scope I stop and quote separately.</p>
+              <p>I scope the build from what I found and quote it before I start. If it turns out to be harder than I thought, I wear the cost. If I find something outside the scope, I stop and quote that separately.</p>
             </div>
           </div>
           <div className="row">
             <h2 className="title">No retainer</h2>
             <div className="prose">
-              <p>Work priced by the month has to stay manual to stay billable, and the point is to delete the manual work. Further builds on the same systems cost less than the first, because the code already touches them.</p>
+              <p>If you paid me by the month I’d have a reason to keep the work manual, and I’m there to get rid of it. If you want something else built on the same systems, it costs less than the first job, because the code already connects to them.</p>
             </div>
           </div>
           <div className="row">
             <h2 className="title">Work I turn down</h2>
             <div className="prose">
-              <p>Work where the only check is somebody’s taste, because if pass and fail cannot be written down there is nothing for software to catch. And work where a model acts on your systems with no code between its judgement and the act.</p>
+              <p>I turn down work where the only check is somebody’s taste, because I can’t write a test for it. I also turn down work where an AI model would change things in your systems with no code checking it first.</p>
             </div>
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function Capabilities() {
 
       <Close heading="Not sure which of these is yours?">
         <p className="lede">
-          <a href="/start/">Three questions</a> will place it, or describe the problem directly.
+          Answer <a href="/start/">three questions</a> and I’ll point you to the right page, or write and tell me about it.
         </p>
       </Close>
     </Page>
