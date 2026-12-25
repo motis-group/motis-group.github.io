@@ -15,7 +15,7 @@ export interface Symptom {
   unseen: { sub: Sub; paragraphs: string[] };
   check?: string[];
   fix?: string[];
-  proof?: string;
+  proof?: Problem['proof'];
 }
 
 export const PROBLEMS = {
@@ -31,13 +31,13 @@ export const PROBLEMS = {
     proof: { slug: 'fixture-builds', text: 'I did this for a data team that had to wait for one engineer every time they wanted to test a change.' },
   },
   copies: {
-    name: 'You keep the same thing in two places.',
+    name: 'You get two answers to the same question.',
     check: [
       'Take two lists that should be the same, such as last month’s orders and last month’s invoices. Count how many don’t match.',
-      'Then ask three people which list is the right one. If you get different answers, that’s the first thing to fix.',
+      'Then ask sales and finance what counts as an order, and when. If they tell you different things, sort that out first, because connecting the systems won’t settle it.',
     ],
     fix: [
-      'We’d agree on one place where each thing gets entered. I’d connect your other systems so that they copy it from there, and you’d get a list of anything that still doesn’t match.',
+      'I’d get the people who disagree into one room, and we’d write down what each number means. Then we’d pick one place where each thing gets entered. I’d connect your other systems so that they copy it from there, and you’d get a list of anything that still doesn’t match.',
     ],
     proof: { slug: 'quote-to-order', text: 'At Alfab, somebody used to type each quote again as an order. Now the app makes the order from the quote.' },
   },
@@ -50,7 +50,7 @@ export const PROBLEMS = {
     fix: [
       'I’d pick the few numbers that would hurt you most if they were wrong. For each one, I’d build a check that compares it with a figure you already trust, and tells one of your people when the two are different.',
     ],
-    proof: { slug: 'downstream-tests', text: 'At a mining company, a test like this caught a mistake in a weekly report before the report went out.' },
+    proof: { slug: 'regulatory-test-suite', text: 'A car distributor had to report a figure to the regulator, and the only check on it was one analyst’s spreadsheet. I turned each of the analyst’s rules into a test that the support team can run.' },
   },
   unowned: {
     name: 'It’s nobody’s job to look after it.',
@@ -62,6 +62,17 @@ export const PROBLEMS = {
       'I’d go through the usage history and show you what each thing costs. You’d turn off whatever nobody uses, and put one person’s name next to everything you keep. I’d also set up a warning, so that person hears about it when the cost starts to climb.',
     ],
     proof: { slug: 'compute-attribution', text: 'A national car distributor was working out how much more computing power to buy. When I looked, 81% of the extra use came from scheduled jobs running into each other, so they changed the schedules and didn’t have to upgrade.' },
+  },
+  outgrown: {
+    name: 'The business changed and the system didn’t.',
+    check: [
+      'Ask people to show you the spreadsheets that they keep for themselves. For each one, ask what it does that the main system can’t.',
+      'Then ask when that started. It’s often around the time that you added a product, a site or a new way of charging.',
+    ],
+    fix: [
+      'I’d sit with the people who keep those spreadsheets and list what the system is missing. Some of it may only need a setting changed. For the rest, I’d build the missing part, so that nobody has to keep a copy on the side.',
+    ],
+    proof: { slug: 'downstream-tests', text: 'A mining company was adding quarterly figures to its accounts, and its weekly report was only built for monthly ones. A test caught it, so we updated the report before anything went out wrong.' },
   },
 } satisfies Record<string, Problem>;
 
@@ -113,15 +124,15 @@ export const SYMPTOMS: Symptom[] = [
     seen: {
       sub: 'exposed',
       paragraphs: [
-        'Somebody types an order into one system and then types it again into another. Or sales and finance each keep their own count of the same thing.',
-        'Sooner or later somebody changes one and forgets the other. Then a customer gets the wrong invoice, or an auditor asks you which figure is right.',
+        'Somebody types an order into one system and then types it again into another. Then somebody changes one and forgets the other.',
+        'Or sales and finance both report last month’s orders and get different totals, because sales counts an order when it’s placed and finance counts it when it’s paid. Either way, a customer gets the wrong invoice, or an auditor asks you which figure is right.',
       ],
     },
     unseen: {
       sub: 'quiet',
       paragraphs: [
-        'Somebody types an order into one system and then types it again into another. Or sales and finance each keep their own count of the same thing.',
-        'Sooner or later somebody changes one and forgets the other. Then one of your people has to work out which is right before the meeting, and do it again next month.',
+        'Somebody types an order into one system and then types it again into another. Then somebody changes one and forgets the other.',
+        'Or sales and finance both report last month’s orders and get different totals, because sales counts an order when it’s placed and finance counts it when it’s paid. Either way, one of your people has to work out which is right before the meeting, and do it again next month.',
       ],
     },
   },
@@ -169,7 +180,7 @@ export const SYMPTOMS: Symptom[] = [
     fix: [
       'I’d write down what each of your main numbers means, somewhere the agent can read it. Then I’d put together a set of questions that you already know the answers to, and test the agent on them every time something changes. You’d be able to say how many it gets right.',
     ],
-    proof: 'I haven’t tested an AI agent for a client yet. I have built this kind of test for reports, and at a mining company one caught a mistake before the weekly report went out.',
+    proof: { slug: 'downstream-tests', text: 'I haven’t tested an AI agent for a client yet. I have built this kind of test for reports, and at a mining company one caught a problem before the weekly report went out.' },
   },
   {
     trigger: 'costs',
@@ -191,19 +202,38 @@ export const SYMPTOMS: Symptom[] = [
     },
   },
   {
+    trigger: 'side-spreadsheets',
+    option: 'People keep their own spreadsheets on the side',
+    problem: 'outgrown',
+    seen: {
+      sub: 'exposed',
+      paragraphs: [
+        'The system was set up for the way you used to work. Since then you’ve added products, sites or prices that it has no place for, so people track those in spreadsheets of their own.',
+        'Nobody else can see what’s in those spreadsheets. If one of them has a mistake in it, a customer or an auditor could find it before you do.',
+      ],
+    },
+    unseen: {
+      sub: 'quiet',
+      paragraphs: [
+        'The system was set up for the way you used to work. Since then you’ve added products, sites or prices that it has no place for, so people track those in spreadsheets of their own.',
+        'It works while those people are around to keep them up to date. But nobody else can see what’s in them, and the main system is missing part of the picture.',
+      ],
+    },
+  },
+  {
     trigger: 'not-sure',
     option: 'Nothing yet, I’m just having a look',
     seen: {
       sub: 'exposed',
       paragraphs: [
-        'These are the four problems I look for. You can check for all of them without me.',
+        'These are the five problems I look for. You can check for all of them without me.',
         'A customer or an auditor would notice a mistake before you did, so it’s worth doing before one of them finds something.',
       ],
     },
     unseen: {
       sub: 'quiet',
       paragraphs: [
-        'These are the four problems I look for. You can check for all of them without me.',
+        'These are the five problems I look for. You can check for all of them without me.',
         'If no customer or auditor would notice a mistake, I don’t think you should pay me for this yet. Write to me if the person who knows all the rules hands in their notice, or a customer finds a mistake before you do.',
       ],
     },

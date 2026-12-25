@@ -39,7 +39,7 @@ function Prose({ paragraphs, children }: { paragraphs: string[]; children?: Reac
   );
 }
 
-function Answer({ problem, check = problem.check, fix = problem.fix, proof = problem.proof.text, id }: { problem: Problem; check?: string[]; fix?: string[]; proof?: string; id: string }) {
+function Answer({ problem, check = problem.check, fix = problem.fix, proof = problem.proof, id }: { problem: Problem; check?: string[]; fix?: string[]; proof?: Problem['proof']; id: string }) {
   return (
     <>
       <Row name="Check it yourself">
@@ -49,9 +49,9 @@ function Answer({ problem, check = problem.check, fix = problem.fix, proof = pro
         <LeafProse problem={id} paragraphs={fix} />
       </Row>
       <Row name="From my own work">
-        <Prose paragraphs={[proof]}>
+        <Prose paragraphs={[proof.text]}>
           <p>
-            <a href={`/work/${problem.proof.slug}/`}>Read the case</a>
+            <a href={`/work/${proof.slug}/`}>Read the case</a>
           </p>
         </Prose>
       </Row>
@@ -67,7 +67,7 @@ export default async function Leaf({ params }: { params: Params }) {
       <section className="band head">
         <div className="wrap stack">
           <Label>{option}</Label>
-          <h1 className="headline">{problem ? PROBLEMS[problem].name : 'Check for these four problems.'}</h1>
+          <h1 className="headline">{problem ? PROBLEMS[problem].name : 'Check for these five problems.'}</h1>
         </div>
       </section>
       <Band>

@@ -32,9 +32,9 @@ a model does not solve, delivery terms, stack), `/work/` and `/work/<slug>/`
 (the business, the problem, what I designed, a before-and-after flow, what I
 built, what changed, technical details), `/industries/`, `/studio/` (principal, philosophy,
 the ten-stage method, the eight-step diagram, principles), and `/contact/`. `/start/` is a
-three-question quiz. Each symptom a visitor can pick leads to one of four
-problems (one person knows, two copies, nobody checks, nobody looks after it),
-and "just having a look" lists all four. Symptoms and problems live in
+three-question quiz. Each symptom a visitor can pick leads to one of five
+problems (one person knows, two answers, nobody checks, nobody looks after it,
+the business outgrew the system), and "just having a look" lists all five. Symptoms and problems live in
 `site/leaves.ts`; a new symptom joins an existing problem. `site/LeafProse.tsx`
 adds lines that depend on the visitor's answers. `/about/`,
 `/projects/` and each `/start/<trigger>/` are redirect stubs.
