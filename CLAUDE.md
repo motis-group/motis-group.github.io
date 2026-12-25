@@ -149,7 +149,8 @@ renders nothing when it does not. Slots: `hero`, `capabilities`, `industries`,
 `studio`, `contact` and `work-<slug>`. Each is a detail of a painting whose
 painter is long dead, from a Wikimedia Commons file marked public domain. A new
 one needs its title, painter and date in `CREDITS`, which prints as its caption.
-Crop to a hand, a face or a tool. Never present a picture as a client's site.
+The painting has to show what the page or the case is about, such as a scale for
+weighted grades, and it is cropped to a hand, a face or a tool. Never present a picture as a client's site.
 
 `tests/design_check.py` runs against `out/` after a build and enforces the
 route count, the no-remote-assets rule, that every image is a file in
