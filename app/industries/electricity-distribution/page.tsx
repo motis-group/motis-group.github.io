@@ -2,7 +2,7 @@ import { Band, Close, Page } from '@root/site/ui';
 
 export const metadata = {
   title: 'Electricity distribution | Stygian Consulting',
-  description: 'Operational data for electricity networks, verified from SCADA historian to regulatory submission. This is where I am concentrating, and I have no delivered engagement in it yet.',
+  description: 'I want to work on operational data for electricity networks, from the SCADA historian to the regulatory submission. I haven’t delivered a job in it yet.',
 };
 
 export default function ElectricityDistribution() {
@@ -12,9 +12,9 @@ export default function ElectricityDistribution() {
         <div className="wrap">
           <h1 className="headline">Electricity distribution is where I’m concentrating.</h1>
           <div className="prose">
-            <p>The assets outlive the systems that describe them, often by decades. The engineer who knows which feeder trips in summer knows it because he was there in summer, and none of that reached the asset register. When a regulator asks a network to justify its spend, the register is what it has to answer with.</p>
-            <p>The work the method is built for: operational data verified from SCADA historian to regulatory submission, availability the historian will back, and capital justification the regulator will fund.</p>
-            <p className="dim">I have no delivered engagement in electricity distribution yet. The delivered work is in <a href="/industries/">four other sectors</a>.</p>
+            <p>The assets often last decades longer than the systems that describe them. An engineer knows which feeder trips in summer because they were there in summer, and nobody ever put that in the asset register. Then a regulator asks the network to justify its spending, and the register is what it has to answer with.</p>
+            <p>I want to check that data the whole way from the SCADA historian to the regulatory submission, so that the availability figures match what the historian recorded and the regulator can see why the money is needed.</p>
+            <p className="dim">I haven’t delivered a job in electricity distribution yet. The jobs I have delivered are in <a href="/industries/">other sectors</a>.</p>
           </div>
         </div>
       </section>
