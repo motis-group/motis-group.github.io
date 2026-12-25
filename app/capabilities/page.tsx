@@ -1,25 +1,25 @@
 import { CAPABILITIES, RINGS, STACK, UNSOLVED } from '@root/site/capabilities';
-import Plate from '@root/site/Plate';
-import { Band, Close, Label, Page, PageHead } from '@root/site/ui';
+import { Band, Close, Page, PageHead } from '@root/site/ui';
 import { casesFor } from '@root/site/work';
 
 export const metadata = {
-  title: 'Capabilities | Motis',
-  description: 'Systems architecture, workflow automation, applied AI, data engineering, API integration and technical advisory, each with the problem it removes and the work that shows it.',
+  title: 'Capabilities | Stygian Consulting',
+  description: 'Jobs that rely on one person, orders typed into three systems, reports that don’t agree, work that waits on an expert, and software you are about to buy: what I build for each.',
 };
 
 export default function Capabilities() {
   return (
     <Page active="Capabilities">
-      <PageHead label="Capabilities" heading="What I build, and what each one fixes." lede="Six capabilities, each stated as the problem it removes. The tools are listed last because they are the cheapest part." />
+      <PageHead picture="capabilities" heading="What I build." lede="Five capabilities, each named for the problem it removes. The tools are listed last because they are the cheapest part." />
 
-      <Band label="Six capabilities">
+      <Band>
         <div className="rows">
           {CAPABILITIES.map((c) => (
             <div key={c.id} id={c.id} className="row">
               <div>
+                {c.id === 'integration' ? <span id="architecture" /> : null}
                 <h2 className="title">{c.name}</h2>
-                <Plate name={`capability-${c.id}`} shape="tile" />
+                <p className="dim">{c.label}</p>
               </div>
               <div className="stack">
                 <p className="lede">{c.solves}</p>
@@ -29,12 +29,12 @@ export default function Capabilities() {
                   ))}
                 </ul>
                 {c.proof ? <p className="dim">{c.proof}</p> : null}
-                {casesFor(c.name).length ? (
+                {casesFor(c.label).length ? (
                   <p className="dim">
                     Shown in:{' '}
-                    {casesFor(c.name).map((k, j) => (
+                    {casesFor(c.label).map((k, j) => (
                       <span key={k.slug}>
-                        {j ? ' · ' : ''}
+                        {j ? ', ' : ''}
                         <a href={`/work/${k.slug}/`}>{k.title}</a>
                       </span>
                     ))}
@@ -78,7 +78,7 @@ export default function Capabilities() {
       <Band label="Delivery">
         <div className="rows">
           <div className="row">
-            <h2 className="title">A read</h2>
+            <h2 className="title">A first look</h2>
             <div className="prose">
               <p>For a small operation, twenty minutes with read-only access, and I say what I found whether or not there is a job in it. For a large or regulated one, a paid discovery against a named system, fixed price and fixed length, ending in a written finding.</p>
             </div>
@@ -86,7 +86,7 @@ export default function Capabilities() {
           <div className="row">
             <h2 className="title">A fixed-price build</h2>
             <div className="prose">
-              <p>Scoped from what the read turned up and quoted before anything starts. If it runs harder than I estimated, that is mine to wear. Anything I find outside the scope I stop and quote separately.</p>
+              <p>Scoped from what I found and quoted before anything starts. If it runs harder than I estimated, that is mine to wear. Anything I find outside the scope I stop and quote separately.</p>
             </div>
           </div>
           <div className="row">

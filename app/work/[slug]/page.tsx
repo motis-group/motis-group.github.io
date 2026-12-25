@@ -1,6 +1,7 @@
 import Flow from '@root/site/Flow';
 import Plate from '@root/site/Plate';
 import { Band, Close, Label, Page } from '@root/site/ui';
+import { CAPABILITIES } from '@root/site/capabilities';
 import { CASES } from '@root/site/work';
 
 type Params = Promise<{ slug: string }>;
@@ -19,7 +20,7 @@ async function find(params: Params) {
 
 export async function generateMetadata({ params }: { params: Params }) {
   const { item } = await find(params);
-  return { title: `${item.title} | Motis`, description: item.summary };
+  return { title: `${item.title} | Stygian Consulting`, description: item.summary };
 }
 
 function Part({ name, paragraphs }: { name: string; paragraphs: string[] }) {
@@ -40,16 +41,13 @@ export default async function CaseStudy({ params }: { params: Params }) {
   const next = CASES[(index + 1) % CASES.length];
   return (
     <Page active="Work">
-      <section className="band">
-        <div className="wrap stack">
-          <Label>
-            <a href="/work/">Work</a> · {item.sector}
-          </Label>
-          <h1 className="headline" style={{ maxWidth: '18ch', fontSize: 'clamp(2.2rem, 5.6vw, 4.6rem)' }}>
+      <section className="band head">
+        <div className="wrap">
+          <h1 className="headline">
             {item.title}
           </h1>
-          <p className="lede">{item.summary}</p>
           <Plate name={`work-${item.slug}`} eager />
+          <p className="lede">{item.summary}</p>
           <dl className="meta">
             <div>
               <dt className="label">Client</dt>
@@ -57,7 +55,13 @@ export default async function CaseStudy({ params }: { params: Params }) {
             </div>
             <div>
               <dt className="label">Capabilities</dt>
-              <dd>{item.capabilities.join(' · ')}</dd>
+              <dd>
+                {CAPABILITIES.filter((c) => item.capabilities.includes(c.label)).map((c) => (
+                  <a key={c.id} className="line" href={`/capabilities/#${c.id}`}>
+                    {c.name}
+                  </a>
+                ))}
+              </dd>
             </div>
             <div>
               <dt className="label">Status</dt>
@@ -82,16 +86,16 @@ export default async function CaseStudy({ params }: { params: Params }) {
 
       <Band>
         <div className="rows">
-          <Part name="Context" paragraphs={item.context} />
-          <Part name="Problem" paragraphs={item.problem} />
-          <Part name="Architecture" paragraphs={item.architecture} />
+          <Part name="The business" paragraphs={item.context} />
+          <Part name="The problem" paragraphs={item.problem} />
+          <Part name="What I designed" paragraphs={item.architecture} />
         </div>
-        <div style={{ margin: 'clamp(28px, 4vw, 56px) 0' }}>
+        <div className="between">
           <Flow item={item} />
         </div>
         <div className="rows">
-          <Part name="Implementation" paragraphs={item.implementation} />
-          <Part name="Outcome" paragraphs={item.outcome} />
+          <Part name="What I built" paragraphs={item.implementation} />
+          <Part name="What changed" paragraphs={item.outcome} />
           <div className="row">
             <Label>Technical details</Label>
             <dl className="spec">
@@ -109,16 +113,14 @@ export default async function CaseStudy({ params }: { params: Params }) {
       <Band label="Next case">
         <div className="cells">
           <a className="cell" href={`/work/${next.slug}/`}>
-            <Label>
-              {next.sector} · {next.client}
-            </Label>
+            <Plate name={`work-${next.slug}`} />
             <h2 className="title">{next.title}</h2>
             <p>{next.summary}</p>
           </a>
         </div>
       </Band>
 
-      <Close heading="Is this the shape of your problem?" />
+      <Close heading="Does this sound like yours?" />
     </Page>
   );
 }

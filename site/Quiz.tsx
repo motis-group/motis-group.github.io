@@ -2,40 +2,37 @@
 
 import * as React from 'react';
 
-const QUESTIONS: { q: string; num: string; text: string; options: [string, string][] }[] = [
+const QUESTIONS: { q: string; text: string; options: [string, string][] }[] = [
   {
     q: 'q1',
-    num: '01',
     text: 'When something is wrong in your numbers, who catches it?',
     options: [
-      ['person', 'a specific person'],
-      ['system', 'a system'],
-      ['nobody', 'honestly, nobody'],
-      ['me', 'me'],
+      ['person', 'A specific person'],
+      ['system', 'A system'],
+      ['nobody', 'Nobody'],
+      ['me', 'Me'],
     ],
   },
   {
     q: 'q2',
-    num: '02',
     text: 'What made you look into this now?',
     options: [
-      ['someone-left', 'someone left, or is leaving'],
-      ['it-broke', 'we got caught out'],
-      ['its-you', 'it is slowing us down'],
-      ['costs', 'the bills keep growing'],
-      ['agent', 'an AI agent is answering our questions now'],
-      ['not-sure', 'just having a look'],
+      ['someone-left', 'Someone left, or is leaving'],
+      ['it-broke', 'We got caught out'],
+      ['its-you', 'It is slowing us down'],
+      ['costs', 'The bills keep growing'],
+      ['agent', 'An AI agent is answering our questions now'],
+      ['not-sure', 'Just having a look'],
     ],
   },
   {
     q: 'q3',
-    num: '03',
     text: 'If your numbers were wrong for a week, who would find out?',
     options: [
-      ['customer', 'a customer'],
-      ['auditor', 'an auditor or a regulator'],
-      ['us', 'just us'],
-      ['nobody', 'nobody'],
+      ['customer', 'A customer'],
+      ['auditor', 'An auditor or a regulator'],
+      ['us', 'Just us'],
+      ['nobody', 'Nobody'],
     ],
   },
 ];
@@ -58,12 +55,9 @@ export default function Quiz() {
 
   return (
     <form className="quiz" onSubmit={(e) => e.preventDefault()}>
-      {QUESTIONS.map(({ q, num, text, options }) => (
+      {QUESTIONS.map(({ q, text, options }) => (
         <fieldset key={q}>
           <legend>
-            <span className="label">
-              <b>{num}</b>
-            </span>
             <span className="title">{text}</span>
           </legend>
           {options.map(([v, label]) => (
@@ -77,7 +71,7 @@ export default function Quiz() {
       <div className="actions">
         {href ? (
           <a className="btn" href={href}>
-            Continue <span className="arr">↗</span>
+            Continue
           </a>
         ) : (
           <span className="btn" aria-disabled="true">

@@ -16,19 +16,17 @@ async function leaf(params: Params) {
 }
 
 export async function generateMetadata({ params }: { params: Params }) {
-  return { title: `${(await leaf(params)).title} | Motis` };
+  return { title: `${(await leaf(params)).title} | Stygian Consulting` };
 }
 
 export default async function Leaf({ params }: { params: Params }) {
   const { trigger, kicker, headline, paragraphs } = await leaf(params);
   return (
     <Page active="Contact">
-      <section className="band">
+      <section className="band head">
         <div className="wrap stack">
-          <Label>
-            <a href="/start/">Start</a> · {kicker}
-          </Label>
-          <h1 className="headline" style={{ maxWidth: '24ch' }}>
+          <Label>{kicker}</Label>
+          <h1 className="headline">
             {headline}
           </h1>
         </div>

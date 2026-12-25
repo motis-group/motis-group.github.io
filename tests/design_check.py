@@ -4,9 +4,52 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'out'
-ROUTES = 33
+ROUTES = 34
 REMOTE_ASSET = re.compile(r'''<(?:script|link|img|source|video|iframe)[^>]*(?:src|href)=["']https?://|url\(["']?https?://|@import\s+["']?https?://''')
 MOVED = {'about': '/studio/', 'projects': '/work/'}
+POSITION = 'businesses that make and move physical things'
+TECHNICAL = re.compile(r'canonical|lineage|telemetry|perimeter|deterministic|scada', re.I)
+SYMPTOMS = ['automation', 'integration', 'data', 'ai', 'advisory']
+SECTOR_ORDER = ['manufacturing', 'retail', 'automotive', 'mining']
+ELECTRICITY = '/industries/electricity-distribution/'
+
+
+def built(route):
+    page = OUT / route.strip('/') / 'index.html'
+    return re.sub(r'<script.*?</script>', '', page.read_text(), flags=re.S) if page.exists() else ''
+
+
+def positioning():
+    found = []
+    home, studio, industries, capabilities = (built(r) for r in ('/', '/studio/', '/industries/', '/capabilities/'))
+    title = re.search(r'<title>(.*?)</title>', home).group(1)
+    for place, text in {'home title': title, 'home hero': home.split('class="band')[0].split('</title>')[-1].split('<main')[-1], 'studio': studio.split('<main')[-1], 'industries': industries.split('<main')[-1]}.items():
+        if POSITION not in text:
+            found.append(f'{place} does not say "{POSITION}"')
+    for heading in re.findall(r'<h[1-6][^>]*>(.*?)</h[1-6]>', home, re.S):
+        if TECHNICAL.search(heading):
+            found.append(f'home heading uses a technical term: {heading}')
+    if 'electricity distribution' in home.lower() or ELECTRICITY in home:
+        found.append('home mentions electricity distribution')
+    if next(iter(re.findall(r'href="/work/([a-z-]+)/"', home)), '') != 'quote-to-order':
+        found.append('the first case on home is not quote-to-order')
+    if next(iter(re.findall(r'class="cell" href="/work/([a-z-]+)/"', built('/work/'))), '') != 'quote-to-order':
+        found.append('the first case on work is not quote-to-order')
+    if re.findall(r'href="/capabilities/#([a-z]+)"><h3', home) != SYMPTOMS:
+        found.append(f'home does not list the capabilities {SYMPTOMS}')
+    rows = re.findall(r'<div id="([a-z]+)" class="row">', capabilities)
+    if rows != SYMPTOMS:
+        found.append(f'capabilities lists {rows}, want {SYMPTOMS}')
+    if 'id="architecture"' not in capabilities.split('id="integration"')[-1].split('id="data"')[0]:
+        found.append('#architecture does not land on #integration')
+    if re.findall(r'<div id="([a-z]+)" class="row">', industries) != SECTOR_ORDER:
+        found.append(f'industries does not list {SECTOR_ORDER} in order')
+    for page in (industries, studio):
+        if ELECTRICITY in page.split('</header>')[0] or ELECTRICITY not in page.split('<footer')[-1]:
+            found.append('electricity distribution belongs in the footer and not in the menu')
+    if ELECTRICITY not in industries.split('<main')[-1].split('</main>')[0]:
+        found.append('industries does not link to electricity distribution')
+    return found
 
 
 def failures():
@@ -17,11 +60,26 @@ def failures():
     for page in pages:
         html = page.read_text()
         name = page.relative_to(OUT)
+        if re.search('[—⊹]', re.sub(r'<script.*?</script>', '', html, flags=re.S)):
+            found.append(f'{name} prints an em dash or a stray mark')
+        if name.parts[0] == 'work' and len(name.parts) == 3 and not re.search(r'<dt class="label">Capabilities</dt><dd>(?:(?!</dd>).)*href="/capabilities/#', html):
+            found.append(f'{name} does not link its capabilities')
+        shown = re.sub(r'<script.*?</script>|(?:href|content)="(?:https?://|mailto:)[^"]*"', '', html, flags=re.S)
+        if re.search(r'motis(?![.-]group)', shown, re.I):
+            found.append(f'{name} still says Motis')
+        if html.count('src="/images/logo.png"') != 2 or 'Stygian Consulting</title>' not in html and 'Stygian Consulting: ' not in html:
+            found.append(f'{name} lacks the name in its title or the logo in its header and footer')
         if REMOTE_ASSET.search(html):
             found.append(f'{name} loads a remote asset')
         for src in re.findall(r'<img[^>]*src="([^"]*)"', html):
             if not src.startswith('/images/') or not (OUT / src.lstrip('/')).exists():
                 found.append(f'{name} shows {src}: images are files in public/images/')
+        for figure in re.findall(r'<figure class="plate.*?</figure>', html, re.S):
+            if not re.search(r'<figcaption>[^<]*, (?:about )?\d{4}</figcaption>|<figcaption>[^<]*century</figcaption>', figure):
+                found.append(f'{name} shows a painting without its title, painter and date')
+        for route, anchor in re.findall(r'href="(/[a-z/-]*)#([a-z-]+)"', html):
+            if f'id="{anchor}"' not in built(route):
+                found.append(f'{name} links to {route}#{anchor}, which does not exist')
         if len(re.findall(r'<h1', html)) > 1:
             found.append(f'{name} has more than one h1')
         if re.search(r'class="label"><b>\d+(?:<!-- -->)? / |<b>Fig\. ', html):
@@ -41,7 +99,7 @@ def failures():
     declared = set(re.findall(r"'([A-Za-z]+)'", re.search(r'SECTORS = \[([^\]]*)\]', work).group(1)))
     if listed != declared:
         found.append(f'sectors listed {sorted(declared)} do not match sectors with a case {sorted(listed)}')
-    return found
+    return found + positioning()
 
 
 if __name__ == '__main__':
