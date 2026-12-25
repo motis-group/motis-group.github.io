@@ -1,6 +1,7 @@
 export interface Capability {
   id: string;
   name: string;
+  label: string;
   short: string;
   solves: string;
   builds: string[];
@@ -9,43 +10,36 @@ export interface Capability {
 
 export const CAPABILITIES: Capability[] = [
   {
-    id: 'architecture',
-    name: 'Systems architecture',
-    short: 'One coherent shape for systems that grew apart.',
-    solves: 'Several systems describe the same asset, customer or order, and they disagree. Nobody can say which one is the record, so people reconcile them by hand before every meeting.',
-    builds: [
-      'A map of what exists: systems of record, sources of truth, the flows and hand-offs between them, and who owns each',
-      'The boundaries, interfaces and canonical model that let the systems agree',
-      'Failure handling and ownership decided before anything is built',
-    ],
-  },
-  {
     id: 'automation',
-    name: 'Workflow automation',
+    name: 'Jobs that rely on one person remembering',
+    label: 'Workflow automation',
     short: 'The manual step, written as code that checks itself.',
     solves: 'A person remembers a step, runs it by hand, and catches the errors by noticing. It works until that person is on leave, has left, or is wrong.',
     builds: [
+      'A map of what exists: systems of record, sources of truth, the flows and hand-offs between them, and who owns each',
       'The rule written down in a form software enforces',
       'Deterministic jobs on a schedule or a trigger, with nothing left to memory',
       'Checks that fail loudly, so the exception reaches somebody without them going looking',
     ],
   },
   {
-    id: 'ai',
-    name: 'Applied AI',
-    short: 'A model inside a workflow, with code on both sides of it.',
-    solves: 'Knowledge-heavy work waits on the few people who can do it, or an AI agent is already answering questions and nobody can say how often it is right.',
+    id: 'integration',
+    name: 'The same order typed into three systems',
+    label: 'API integration',
+    short: 'Your systems pass the order along, and nobody types it again.',
+    solves: 'The same record is typed into two or three applications. Each copy drifts, and the differences surface as a wrong invoice or a missed order.',
     builds: [
-      'A model placed between deterministic steps: code gathers, the model judges or drafts, code acts, and a person approves anything material',
-      'Definitions written where the agent reads them, so it answers from what the business agreed',
-      'A set of questions with known answers, run on every change, so the agent has a pass rate',
+      'One shared, canonical model of the order, the customer or the asset, so the systems agree on which record is right',
+      'Integrations with a stated contract on each side',
+      'Syncs that can be run twice safely',
+      'A reconciliation that counts both sides and reports what does not match',
     ],
-    proof: 'Motis runs its own back office on this pattern. Testing an agent against signed figures is offered and has no client case study yet, so none is shown.',
   },
   {
     id: 'data',
-    name: 'Data engineering',
-    short: 'Platforms and pipelines whose numbers can be defended.',
+    name: 'Reports that don’t agree with each other',
+    label: 'Data engineering',
+    short: 'Each number defined once, and traced back to its source.',
     solves: 'Reports disagree, pipelines fail overnight, and nobody can trace a figure from the dashboard back to the system it came from.',
     builds: [
       'Pipelines, models and infrastructure on the platform you already run',
@@ -54,25 +48,27 @@ export const CAPABILITIES: Capability[] = [
     ],
   },
   {
-    id: 'integration',
-    name: 'API integration',
-    short: 'Applications that pass work to each other without retyping.',
-    solves: 'The same record is typed into two or three applications. Each copy drifts, and the differences surface as a wrong invoice or a missed order.',
+    id: 'ai',
+    name: 'Work that waits on your one expert',
+    label: 'Applied AI',
+    short: 'A model drafts the work, and your expert approves it.',
+    solves: 'At a glass and window manufacturer, every price depended on rules the estimator held. Knowledge-heavy work waits on the few people who can do it, or an AI agent is already answering questions and nobody can say how often it is right.',
     builds: [
-      'Integrations with a stated contract on each side',
-      'Syncs that can be run twice safely',
-      'A reconciliation that counts both sides and reports what does not match',
+      'A model placed between deterministic steps: code gathers, the model judges or drafts, code acts, and a person approves anything material',
+      'Definitions written where the agent reads them, so it answers from what the business agreed',
+      'A set of questions with known answers, run on every change, so the agent has a pass rate',
     ],
+    proof: 'The manufacturer’s rules could be written down, so that fix is plain code with no model in it. Motis runs its own back office on the pattern above. Testing an agent against signed figures is offered and has no client case study yet, so none is shown.',
   },
   {
     id: 'advisory',
-    name: 'Technical advisory',
-    short: 'A written answer to an architecture or platform question.',
-    solves: 'A decision is due on a platform, a capacity purchase or a build, and the evidence for it is a vendor’s slide.',
+    name: 'A second opinion before you buy software',
+    label: 'Technical advisory',
+    short: 'A written answer, with the cheaper options first.',
+    solves: 'You get a recommendation with the cheaper options first. A decision is due on a platform, a capacity purchase or a build, and the evidence for it is a vendor’s slide.',
     builds: [
       'A read of the system as it runs, from its own logs and history',
       'A written finding you can put in front of somebody else',
-      'A recommendation with the cheaper options listed first',
     ],
   },
 ];

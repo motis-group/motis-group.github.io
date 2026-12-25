@@ -5,22 +5,30 @@ builds, the case studies that show it, and how to start. Personal writing and
 worldview belong on a separate personal site.
 
 Voice: "Motis" names the studio and "I" does the work. Never "we", because
-there is one person. The headline claim is that a wrong number costs
-something. The offer underneath: a read, then a fixed-price
-build handed over, no retainer.
+there is one person. The site is for "businesses that make and move physical
+things", worded the same way everywhere, and the line names no company size.
+Headings, the hero and capability names describe the symptom in words the
+reader would use on a bad day: retyping, one person remembering, numbers that
+don't agree. Technical terms (canonical model, lineage, telemetry, perimeter,
+deterministic) belong in body copy, case studies and `/studio/`. The offer
+underneath: a read, then a fixed-price build handed over, no retainer.
 
 Claims need proof. `site/work.ts` holds the case studies, all anonymised, and a
 figure appears only where it was measured. `SECTORS` lists a sector only when a
 case carries it, and the design check enforces that. Electricity distribution
-is the focus with no delivered engagement, and `/industries/` says so. Agent
+is the focus with no delivered engagement, and
+`/industries/electricity-distribution/` says so. That page is linked from
+`/industries/` and from the footer of every page except home, and home never
+mentions it. Agent
 evaluation is offered with no client case, and `/capabilities/` says so.
 
-Pages: `/` (hero, one case's figures, capabilities, three cases, the approach,
-why now), `/capabilities/` (six capabilities from `site/capabilities.ts`, what
+Pages: `/` (hero, the glass manufacturer's case, capabilities, three cases, the
+approach, why now, three promises), `/capabilities/` (five capabilities, each
+named for its symptom with the technical name beneath, from `site/capabilities.ts`, what
 a model does not solve, delivery terms, stack), `/work/` and `/work/<slug>/`
 (context, problem, architecture, a before-and-after flow, implementation,
 outcome, technical details), `/industries/`, `/studio/` (principal, philosophy,
-the ten-stage method, principles), and `/contact/`. `/start/` is a
+the ten-stage method, the eight-step diagram, principles), and `/contact/`. `/start/` is a
 three-question quiz that routes to twelve destination pages; the leaf copy
 lives in `site/leaves.ts`, and `site/LeafProse.tsx` inserts personalised
 paragraphs before the paragraph containing "read-only access". `/about/`,
@@ -35,7 +43,8 @@ Mono font file, and the hero scene models in `public/models/`.
 Design: the `document-style` skill's print pages, carried to the web. White
 ground, black type, greys, and one red (`--point`) for step numbers, focus and
 hover. Headlines are huge, tight and bold, in sentence case, flush left. A page
-heading is two to five blunt words, and the copy under it stays small. Each page
+heading is two to five blunt words, and the copy under it stays small. The home
+hero and the case pages carry a full sentence at the smaller `.headline` size. Each page
 opens with one close, unframed crop of a public domain painting, and the full
 claim follows in the first line of copy. No boxes, icons, arrows, letter-spaced
 labels or motion. Helvetica Neue sets everything where the system has it, and
@@ -133,7 +142,9 @@ Crop to a hand, a face or a tool. Never present a picture as a client's site.
 `tests/design_check.py` runs against `out/` after a build and enforces the
 route count, the no-remote-assets rule, that every image is a file in
 `public/images/`, that every painting carries its title, painter and date, the
-quiz, the redirect stubs, and that every listed sector has a case. `node tests/mesh_check.mjs` also runs against
+quiz, the redirect stubs, that every listed sector has a case, that every link to
+an anchor lands on one, and where the positioning line, the capabilities, the
+sectors and electricity distribution appear. `node tests/mesh_check.mjs` also runs against
 `out/`, in Chrome through `playwright-core`: it captures both hero scenes at
 eight times into `tests/out/mesh/`, and checks that they draw, that olive appears
 only after the fault, that a frame at t=41 still draws and one at t=44.9 has

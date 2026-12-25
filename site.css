@@ -211,7 +211,7 @@ ol {
   margin-top: clamp(18px, 2vw, 28px);
 }
 
-.stack > .headline + :is(.cells, .steps) {
+.stack > .headline + :is(.cells, .steps, .split) {
   margin-top: clamp(32px, 4vw, 60px);
 }
 
@@ -301,7 +301,7 @@ ol {
   object-position: 50% 84%;
 }
 
-.head .headline {
+:is(.head, .hero) .headline {
   max-width: 20ch;
   margin-bottom: clamp(20px, 2.4vw, 36px);
   font-size: clamp(2.6rem, 7.6vw, 7.6rem);
@@ -351,10 +351,6 @@ a.cell:hover .title {
 
 .figure .label {
   margin-top: 14px;
-}
-
-.split .figures {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 .row {
@@ -415,6 +411,10 @@ a.cell:hover .title {
   letter-spacing: -0.035em;
 }
 
+.steps + .fig {
+  padding-top: clamp(24px, 3vw, 48px);
+}
+
 .lane {
   margin-top: 24px;
 }
@@ -447,6 +447,10 @@ a.cell:hover .title {
   width: var(--join);
   height: 3px;
   background: var(--ink);
+}
+
+.apart .node::before {
+  display: none;
 }
 
 .node .kind,
@@ -540,6 +544,7 @@ a.cell:hover .title {
 }
 
 .close .headline {
+  padding-bottom: 0.12em;
   font-size: clamp(2.9rem, 9vw, 9.4rem);
   line-height: 0.9;
 }

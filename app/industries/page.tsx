@@ -3,7 +3,7 @@ import { CASES, SECTORS } from '@root/site/work';
 
 export const metadata = {
   title: 'Industries | Motis',
-  description: 'Mining, automotive, retail and manufacturing, each with the problem the sector keeps producing and the case that shows the work. Electricity distribution is the focus.',
+  description: 'Manufacturing, retail, automotive and mining, each with the problem the sector keeps producing and the case that shows the work.',
 };
 
 const PROBLEM: Record<(typeof SECTORS)[number], string[]> = {
@@ -28,7 +28,7 @@ const PROBLEM: Record<(typeof SECTORS)[number], string[]> = {
 export default function Industries() {
   return (
     <Page active="Industries">
-      <PageHead picture="industries" heading="Physical consequences." lede="I trained as a mechanical engineer before data, so the work starts from the asset and the operation. I list a sector here only when there is a case to show for it." />
+      <PageHead picture="industries" heading="Physical consequences." lede="I trained as a mechanical engineer before data, so the work starts from the asset and the operation. I work with businesses that make and move physical things, from a made-to-order workshop to a national distributor. I list a sector here only when there is a case to show for it." />
 
       <Band label="Sectors with delivered work">
         <div className="rows">
@@ -54,20 +54,12 @@ export default function Industries() {
         </div>
       </Band>
 
-      <Band label="Focus">
-        <div className="split">
-          <h2 className="headline">Electricity distribution is where I’m concentrating.</h2>
-          <div className="prose">
-            <p>The assets outlive the systems that describe them, often by decades. The engineer who knows which feeder trips in summer knows it because he was there in summer, and none of that reached the asset register. When a regulator asks a network to justify its spend, the register is what it has to answer with.</p>
-            <p>The work the method is built for: operational data verified from SCADA historian to regulatory submission, availability the historian will back, and capital justification the regulator will fund.</p>
-            <p className="dim">I have no delivered engagement in electricity distribution yet. The delivered work is in the four sectors above.</p>
-          </div>
-        </div>
-      </Band>
-
       <Band label="Other sectors">
         <div className="prose">
-          <p>The method carries to any operation with legacy systems, manual checks and an expensive mistake: construction, logistics, agriculture, financial operations. If yours is one of those, the first conversation is a read of your system, and I will say plainly if it is outside what I have done before.</p>
+          <p>The method carries to any operation with legacy systems, manual checks and an expensive mistake: trades, wholesale, construction, logistics, agriculture, financial operations. If yours is one of those, the first conversation is a read of your system, and I will say plainly if it is outside what I have done before.</p>
+          <p>
+            <a href="/industries/electricity-distribution/">Electricity distribution</a> has its own page.
+          </p>
         </div>
       </Band>
 

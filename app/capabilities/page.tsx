@@ -4,19 +4,23 @@ import { casesFor } from '@root/site/work';
 
 export const metadata = {
   title: 'Capabilities | Motis',
-  description: 'Systems architecture, workflow automation, applied AI, data engineering, API integration and technical advisory, each with the problem it removes and the work that shows it.',
+  description: 'Jobs that rely on one person, orders typed into three systems, reports that don’t agree, work that waits on an expert, and software you are about to buy: what I build for each.',
 };
 
 export default function Capabilities() {
   return (
     <Page active="Capabilities">
-      <PageHead picture="capabilities" heading="What I build." lede="Six capabilities, each stated as the problem it removes. The tools are listed last because they are the cheapest part." />
+      <PageHead picture="capabilities" heading="What I build." lede="Five capabilities, each named for the problem it removes. The tools are listed last because they are the cheapest part." />
 
       <Band>
         <div className="rows">
           {CAPABILITIES.map((c) => (
             <div key={c.id} id={c.id} className="row">
-              <h2 className="title">{c.name}</h2>
+              <div>
+                {c.id === 'integration' ? <span id="architecture" /> : null}
+                <h2 className="title">{c.name}</h2>
+                <p className="dim">{c.label}</p>
+              </div>
               <div className="stack">
                 <p className="lede">{c.solves}</p>
                 <ul className="bullets">
@@ -25,10 +29,10 @@ export default function Capabilities() {
                   ))}
                 </ul>
                 {c.proof ? <p className="dim">{c.proof}</p> : null}
-                {casesFor(c.name).length ? (
+                {casesFor(c.label).length ? (
                   <p className="dim">
                     Shown in:{' '}
-                    {casesFor(c.name).map((k, j) => (
+                    {casesFor(c.label).map((k, j) => (
                       <span key={k.slug}>
                         {j ? ', ' : ''}
                         <a href={`/work/${k.slug}/`}>{k.title}</a>

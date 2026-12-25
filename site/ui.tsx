@@ -62,7 +62,7 @@ export function Close({ heading, children }: { heading: string; children?: React
   );
 }
 
-export function Page({ active, children }: { active?: string; children: React.ReactNode }) {
+export function Page({ active, home, children }: { active?: string; home?: boolean; children: React.ReactNode }) {
   return (
     <>
       <header className="top">
@@ -93,6 +93,7 @@ export function Page({ active, children }: { active?: string; children: React.Re
                   {label}
                 </a>
               ))}
+              {home ? null : <a href="/industries/electricity-distribution/">Electricity distribution</a>}
             </nav>
             <nav className="sys" aria-label="Elsewhere">
               <a href={MAIL}>hello@motis.group</a>

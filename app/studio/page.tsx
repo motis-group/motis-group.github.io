@@ -1,4 +1,6 @@
+import { Lane } from '@root/site/Flow';
 import { Band, Close, Page, PageHead } from '@root/site/ui';
+import type { FlowNode } from '@root/site/work';
 
 export const metadata = {
   title: 'Studio | Motis',
@@ -18,11 +20,32 @@ const LOOP = [
   ['Exit', 'It runs without me.'],
 ];
 
+const INPUTS: FlowNode[] = [
+  { kind: 'system', label: 'Machine telemetry' },
+  { kind: 'system', label: 'Events and transactions' },
+  { kind: 'person', label: 'Records people enter' },
+  { kind: 'system', label: 'AI agent', note: 'reads all three' },
+];
+
+const FIND: FlowNode[] = [
+  { kind: 'system', label: 'Detect', note: 'a figure looks wrong' },
+  { kind: 'check', label: 'Correlate', note: 'two independent sources compared' },
+  { kind: 'system', label: 'Trace', note: 'back to where it went wrong' },
+  { kind: 'output', label: 'Explain', note: 'the finding in plain words' },
+];
+
+const FIX: FlowNode[] = [
+  { kind: 'output', label: 'Recommend', note: 'one proposed action' },
+  { kind: 'person', label: 'Sign', note: 'a named person approves it' },
+  { kind: 'system', label: 'Act', note: 'only once it is signed' },
+  { kind: 'output', label: 'Audit', note: 'who signed, and the result' },
+];
+
 const PRINCIPLES = [
   ['Deterministic at the edges', 'Code watches and code acts. A model judges or drafts in between. Nothing material merges without a person’s sign-off.'],
   ['A known answer first', 'Every build starts from a figure somebody has already signed. That figure tests the build, and later it tests the agent.'],
-  ['Inside your perimeter', 'The work runs in your accounts, under roles you create. I ship code and hold none of your data.'],
-  ['Built to be left', 'What stays behind is the system, its checks and a runbook. There is no retainer to keep a problem alive.'],
+  ['Runs in your accounts', 'The work runs in your accounts, under roles you create. I ship code and hold none of your data.'],
+  ['No retainer. You own it.', 'What stays behind is the system, its checks and a runbook. There is no retainer to keep a problem alive.'],
 ];
 
 const QUESTIONS = [
@@ -39,14 +62,14 @@ export default function Studio() {
       <PageHead
         picture="studio"
         heading="One principal engineer."
-        lede="Motis is an independent systems engineering studio in Melbourne. I’m William Marzella, its founder and principal engineer. The person who diagnoses your system is the person who designs and builds the fix."
+        lede="A studio of one principal engineer, working with businesses that make and move physical things. I’m William Marzella, its founder. The person who diagnoses your system is the person who designs and builds the fix."
       />
 
       <Band label="Principal">
         <div className="split">
           <h2 className="headline">Mechanical engineer first, then seven years in data.</h2>
           <div className="prose">
-            <p>I trained as a mechanical engineer and moved into data in 2019, partly through sales engineering. I’ve spent the years since building and running data platforms, three of them in the United States. Recent work includes regulatory compliance reporting for an automotive distributor and operational data in mining.</p>
+            <p>I trained as a mechanical engineer and moved into data in 2019, partly through sales engineering. I’ve spent the years since building and running data platforms, three of them in the United States. Recent work includes quoting and ordering software for a made-to-order glass and window manufacturer, regulatory compliance reporting for an automotive distributor and operational data in mining.</p>
             <p>The sales engineering counts for more each year. The job there was to hear what somebody needed before they could specify it, then build the thing that matched. That is most of what is left of engineering work once a model writes the code.</p>
           </div>
         </div>
@@ -66,6 +89,7 @@ export default function Studio() {
       <Band label="Method">
         <div className="stack">
           <h2 className="headline">Ten stages. Code is the seventh.</h2>
+          <p className="lede">I look for the person who catches the mistakes, then build the check so it doesn’t depend on them.</p>
           <ol className="steps">
             {LOOP.map(([name, body]) => (
               <li key={name}>
@@ -74,6 +98,12 @@ export default function Studio() {
               </li>
             ))}
           </ol>
+          <figure className="fig">
+            <figcaption>What the finished system does when a number goes wrong</figcaption>
+            <Lane name="What it reads" nodes={INPUTS} apart />
+            <Lane name="Finding the fault" nodes={FIND} />
+            <Lane name="Fixing it" nodes={FIX} />
+          </figure>
         </div>
       </Band>
 

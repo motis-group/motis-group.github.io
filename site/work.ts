@@ -34,7 +34,7 @@ export const CASES: Case[] = [
     title: '842 hours of new compute, and no capacity bought',
     summary: 'An ERP go-live sent an analytics platform running hot. The question on the table was how much capacity to buy. The answer was a schedule.',
     tags: ['Technical advisory', 'Microsoft Fabric', 'Cost'],
-    capabilities: ['Technical advisory', 'Systems architecture'],
+    capabilities: ['Technical advisory'],
     status: 'Delivered',
     context: [
       'A national distributor runs its reporting on Microsoft Fabric. A new ERP went live, and the analytics platform behind it started running hot the same week.',
@@ -122,7 +122,7 @@ export const CASES: Case[] = [
     title: 'The release failed in test, where it was supposed to',
     summary: 'A production accounting model gained quarterly figures. A test on a board that reads the same tables caught the change before production did.',
     tags: ['Data engineering', 'dbt', 'Snowflake'],
-    capabilities: ['Data engineering', 'Systems architecture'],
+    capabilities: ['Data engineering'],
     status: 'Ongoing',
     context: ['A miner runs production accounting on dbt and Snowflake. A weekly performance board reads the same tables as the accounting models.'],
     problem: [
@@ -237,7 +237,7 @@ export const CASES: Case[] = [
     title: 'One product template, and a check that notices drift',
     summary: 'An online store had grown its product data one product at a time. A fixed-price engagement gave it one data model, one template, and a weekly check.',
     tags: ['Systems architecture', 'Workflow automation', 'E-commerce'],
-    capabilities: ['Systems architecture', 'Workflow automation'],
+    capabilities: ['Workflow automation'],
     status: 'Fixed price',
     context: ['An online retailer of specialist sports gear runs its own store. The engagement began with a cold read of the store, done before any conversation about price.'],
     problem: [
@@ -270,7 +270,7 @@ export const CASES: Case[] = [
   },
 ];
 
-export const SECTORS = ['Mining', 'Automotive', 'Retail', 'Manufacturing'] as const;
+export const SECTORS = ['Manufacturing', 'Retail', 'Automotive', 'Mining'] as const;
 
 export function casesFor(capability: string): Case[] {
   return CASES.filter((c) => c.capabilities.includes(capability));
