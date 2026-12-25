@@ -4,7 +4,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'out'
-ROUTES = 34
+ROUTES = 39
 REMOTE_ASSET = re.compile(r'''<(?:script|link|img|source|video|iframe)[^>]*(?:src|href)=["']https?://|url\(["']?https?://|@import\s+["']?https?://''')
 MOVED = {'about': '/studio/', 'projects': '/work/'}
 POSITION = 'businesses that make and move physical things'
@@ -97,8 +97,18 @@ def failures():
     work = (ROOT / 'site/work.ts').read_text()
     listed = set(re.findall(r"sector: '([A-Za-z]+)'", work))
     declared = set(re.findall(r"'([A-Za-z]+)'", re.search(r'SECTORS = \[([^\]]*)\]', work).group(1)))
-    if listed != declared:
-        found.append(f'sectors listed {sorted(declared)} do not match sectors with a case {sorted(listed)}')
+    credited = set(re.findall(r"^  '?([a-z-]+)'?: '", (ROOT / 'site/Plate.tsx').read_text(), re.M))
+    pictures = {p.stem for p in (ROOT / 'public/images').glob('*.webp')}
+    if credited != pictures:
+        found.append(f'paintings and credits do not match: {sorted(credited ^ pictures)}')
+    if declared - listed:
+        found.append(f'sectors listed without a case: {sorted(declared - listed)}')
+    industries = built('/industries/').split('<main')[-1].split('</main>')[0]
+    for slug in re.findall(r"slug: '([a-z-]+)'", work):
+        if f'href="/work/{slug}/"' not in industries:
+            found.append(f'industries does not link to the {slug} case')
+        if not re.search(rf'class="plate work-{slug}"', built(f'/work/{slug}/')):
+            found.append(f'work/{slug}/ has no painting')
     return found + positioning()
 
 

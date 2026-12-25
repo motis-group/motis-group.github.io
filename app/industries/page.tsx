@@ -17,7 +17,7 @@ const PROBLEM: Record<(typeof SECTORS)[number], string[]> = {
   ],
   Retail: [
     'Lots of people enter product, price and stock data over the years, and each of them does it a bit differently. The team that has to use it ends up waiting for whoever has the access, or whoever remembers.',
-    'For one retailer I put every product on the same template, with a weekly check for the ones that no longer fit. For another I set up tests that anyone on the team can run.',
+    'For one retailer I put every product on the same template, with a weekly check for the ones that no longer fit. For another I set up tests that anyone on the team can run, and automated a refund job that somebody was doing by hand.',
   ],
   Manufacturing: [
     'If you make things to order, every job has a different price, and the estimator knows the pricing rules. Then somebody types the quote again as an order, and again as an invoice.',
@@ -57,6 +57,14 @@ export default function Industries() {
       <Band label="Other sectors">
         <div className="prose">
           <p>The same problems turn up in trades, wholesale, construction, logistics, agriculture and financial operations. If that’s you, tell me how your system runs, and I’ll say so if it’s outside what I’ve done before.</p>
+          <p>I’ve also done some work that has nothing to do with making or moving things:</p>
+          <ul className="bullets">
+            {CASES.filter((c) => !SECTORS.some((s) => s === c.sector)).map((c) => (
+              <li key={c.slug}>
+                {c.sector}: <a href={`/work/${c.slug}/`}>{c.title}</a>
+              </li>
+            ))}
+          </ul>
           <p>
             <a href="/industries/electricity-distribution/">Electricity distribution</a> has its own page.
           </p>
