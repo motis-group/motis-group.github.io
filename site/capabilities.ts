@@ -43,7 +43,7 @@ export const CAPABILITIES: Capability[] = [
     solves: 'Two reports give you two different answers. Or a pipeline fails overnight, and nobody can trace the figure on the dashboard back to the system it came from.',
     builds: [
       'Pipelines, models and infrastructure on the platform you already run',
-      'Tests and lineage from the first model, including tests on the reports that read from it',
+      'Tests from the start, including on the reports, and a record of where each number came from',
       'One definition for each metric, covering what a row stands for, its unit, how it adds up and who owns it',
     ],
   },
@@ -51,14 +51,14 @@ export const CAPABILITIES: Capability[] = [
     id: 'ai',
     name: 'Work that waits on your one expert',
     label: 'Applied AI',
-    short: 'A model drafts the work, and your expert approves it.',
-    solves: 'At an automotive and marine window manufacturer, every quote and costing depended on back-of-the-napkin maths done on paper. Work like that waits for the one or two people who can do it. Or you already have an AI agent answering the questions, and nobody can say how often it’s right.',
+    short: 'An AI model drafts the work, and your expert approves it.',
+    solves: 'At Alfab, every quote and costing depended on back-of-the-napkin maths done on paper. Work like that waits for the one or two people who can do it. Or you already have an AI agent answering the questions, and nobody can say how often it’s right.',
     builds: [
       'An AI model with ordinary code on either side of it. The code gathers the information, the model drafts something, and a person approves anything that matters before the code acts on it',
       'Definitions written where the agent can read them, so that it uses the meanings your business has agreed on',
       'A set of questions that you already know the answers to, run on every change, so that you know how often the agent is right',
     ],
-    proof: 'The manufacturer’s rules could be written down, so I used plain code for that one and no AI. I run my own back office the way I’ve described here. I don’t have a client case study yet for testing an agent against signed figures.',
+    proof: 'Alfab’s rules could be written down, so I used plain code for that one and no AI. I run my own back office the way I’ve described here. I don’t have a client case study yet for testing an agent against signed figures.',
   },
   {
     id: 'advisory',

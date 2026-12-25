@@ -10,7 +10,7 @@ REMOTE_ASSET = re.compile(r'''<(?:script|link|img|source|video|iframe)[^>]*(?:sr
 MOVED = {'about': '/studio/', 'projects': '/work/'}
 POSITION = 'businesses that make and move physical things'
 TOLD_ONCE = {'trained as a mechanical engineer': '/studio/', 'read-only access for twenty minutes': '/contact/', 'retainer': '/capabilities/'}
-TECHNICAL = re.compile(r'canonical|lineage|telemetry|perimeter|deterministic|scada', re.I)
+TECHNICAL = re.compile(r'canonical|lineage|telemetry|perimeter|deterministic|scada|test suite|compute', re.I)
 SYMPTOMS = ['automation', 'integration', 'data', 'ai', 'advisory']
 SECTOR_ORDER = ['manufacturing', 'retail', 'automotive', 'mining']
 ELECTRICITY = '/industries/electricity-distribution/'
@@ -88,6 +88,8 @@ def failures():
         shown = re.sub(r'<script.*?</script>|(?:href|content)="(?:https?://|mailto:)[^"]*"', '', html, flags=re.S)
         if re.search(r'motis(?![.-]group)', shown, re.I):
             found.append(f'{name} still says Motis')
+        if 'twenty minutes' in shown and not re.search(r'small business[^<]*(?:<[^>]*>)*[^<]*free', shown):
+            found.append(f'{name} offers the first look without saying that it is free for a small business')
         if html.count('src="/images/logo.png"') != 2 or 'Stygian Consulting</title>' not in html and 'Stygian Consulting: ' not in html:
             found.append(f'{name} lacks the name in its title or the logo in its header and footer')
         if REMOTE_ASSET.search(html):
