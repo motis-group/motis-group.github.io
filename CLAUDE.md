@@ -16,9 +16,12 @@ don't agree. Technical terms (canonical model, lineage, telemetry, perimeter,
 deterministic) belong in body copy, case studies and `/studio/`. The offer
 underneath: a read, then a fixed-price build handed over, no retainer.
 
-Claims need proof. `site/work.ts` holds the case studies, all anonymised, and a
-figure appears only where it was measured. `SECTORS` lists a sector only when a
-case carries it, and the design check enforces that. Electricity distribution
+Claims need proof. `site/work.ts` holds the case studies, anonymised except for Alfab, and a
+figure appears only where a source gives it, and an estimate says "about". `SECTORS` lists the sectors that make
+or move things, each with a case behind it. Cases from any other sector are linked
+under "Other sectors" on `/industries/`. The design check enforces both. A case
+where somebody else set the design leaves out `architecture`, and its page then
+has no "What I designed" section. Work done as an employee says so. Electricity distribution
 is the focus with no delivered engagement, and
 `/industries/electricity-distribution/` says so. That page is linked from
 `/industries/` and from the footer of every page except home, and home never
@@ -151,7 +154,8 @@ Crop to a hand, a face or a tool. Never present a picture as a client's site.
 `tests/design_check.py` runs against `out/` after a build and enforces the
 route count, the no-remote-assets rule, that every image is a file in
 `public/images/`, that every painting carries its title, painter and date, the
-quiz, the redirect stubs, that every listed sector has a case, that every link to
+quiz, the redirect stubs, that every listed sector has a case, that every case
+has a painting and is linked from `/industries/`, that every link to
 an anchor lands on one, and where the positioning line, the capabilities, the
 sectors and electricity distribution appear. `node tests/mesh_check.mjs` also runs against
 `out/`, in Chrome through `playwright-core`: it captures both hero scenes at

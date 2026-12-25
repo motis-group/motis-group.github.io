@@ -10,7 +10,7 @@ export const metadata = {
 export default function Work() {
   return (
     <Page active="Work">
-      <PageHead heading="Work I’ve done." lede="I’ve left the clients’ names out. Each case says what was wrong, what I built and what changed. Where a figure is an estimate, I say “about”." />
+      <PageHead heading="Work I’ve done." lede="I’ve left most of the clients’ names out. Each case says what was wrong, what I built and what changed. Where a figure is an estimate, I say “about”." />
       <Band>
         <div className="cells">
           {CASES.map((c) => (

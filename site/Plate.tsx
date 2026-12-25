@@ -15,6 +15,11 @@ const CREDITS: Record<string, string> = {
   'work-fixture-builds': 'An Iron Forge, Joseph Wright of Derby, 1772',
   'work-quote-to-order': 'The Moneylender and his Wife, Quentin Massys, 1514',
   'work-store-data-model': 'The Tower of Babel, Pieter Bruegel the Elder, 1563',
+  'work-refund-feed': 'Bacchus, Caravaggio, about 1598',
+  'work-grade-rollup': 'The Moneylender and his Wife, Quentin Massys, 1514',
+  'work-shift-invoicing': 'The Accolade, Edmund Blair Leighton, 1901',
+  'work-compliance-history': 'The Astronomer, Johannes Vermeer, 1668',
+  'work-live-proof-of-concept': 'The Meeting on the Turret Stairs, Frederic William Burton, 1864',
 };
 
 export function plate(name: string): string | null {
