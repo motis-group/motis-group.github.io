@@ -65,6 +65,9 @@ def repeats():
         if told != [owner]:
             found.append(f'"{phrase}" is told on {told}, want only {owner}')
     cases = re.findall(r'href="/work/([a-z-]+)/"', built('/').split('<main')[-1].split('</main>')[0])
+    kept = pages['/studio/'].split('not around?')[-1].split('<h2')[0].count('<h3')
+    if kept != 3:
+        found.append(f'studio gives {kept} answers to "What if you’re not around?", want 3')
     if len(cases) != len(set(cases)):
         found.append(f'home shows a case twice: {cases}')
     return found

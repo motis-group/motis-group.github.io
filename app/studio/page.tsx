@@ -8,13 +8,14 @@ export const metadata = {
 const STAGES = [
   ['Look', 'I follow one order or one number through the business, from the person who types it in to the person who relies on it. I write down who does what, and which system people actually trust.'],
   ['Find the cause', 'I keep asking why until I get to the decision or the habit behind the problem. The fix might be one manual step that somebody does five hundred times a year.'],
-  ['Build', 'I make the smallest change that works, in the tools you already use. I check it against a figure that somebody has already signed, and I add alerts so that you hear about it when something breaks.'],
+  ['Build', 'I make the smallest change that works, in the tools you already use. Then I check it against a figure that somebody has already signed.'],
   ['Hand over', 'I write the instructions and record the walkthroughs for whoever runs it next. Your team runs it from there.'],
 ];
 
 const KEEP = [
   ['It runs in your accounts', 'Everything runs in accounts that you own, with access that you give me and can take away. I send you code, and I don’t hold any of your data.'],
   ['You get everything I made', 'You keep the system, the checks and the instructions for running it. Another engineer could pick it up from those.'],
+  ['It tells you when it breaks', 'The checks keep running after I’ve gone. If a number looks wrong or a job doesn’t run, your team gets an alert.'],
 ];
 
 const QUESTIONS = [
@@ -48,7 +49,7 @@ export default function Studio() {
         <div className="stack">
           <h2 className="headline">What if you’re not around?</h2>
           <p className="lede">It’s a fair question, because most of my work is fixing businesses that depend on one person. I build every job so that you don’t end up depending on me.</p>
-          <div className="split">
+          <div className="cells">
             {KEEP.map(([name, body]) => (
               <div key={name} className="cell">
                 <h3 className="title">{name}</h3>
