@@ -16,7 +16,7 @@ async function leaf(params: Params) {
 }
 
 export async function generateMetadata({ params }: { params: Params }) {
-  return { title: `${(await leaf(params)).title} | Motis` };
+  return { title: `${(await leaf(params)).title} | Stygian Consulting` };
 }
 
 export default async function Leaf({ params }: { params: Params }) {

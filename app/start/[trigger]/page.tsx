@@ -1,7 +1,7 @@
 import Moved from '@root/site/Moved';
 import { LEAVES } from '@root/site/leaves';
 
-export const metadata = { title: 'Start | Motis' };
+export const metadata = { title: 'Start | Stygian Consulting' };
 
 export const dynamicParams = false;
 

@@ -1,10 +1,10 @@
-motis.group: the commercial site of Motis, an independent systems engineering
+motis.group: the commercial site of Stygian Consulting, an independent systems engineering
 studio in Melbourne. William Marzella is its founder and principal engineer,
-and the only person in it. The site sells competence and delivery: what Motis
+and the only person in it. The site sells competence and delivery: what Stygian
 builds, the case studies that show it, and how to start. Personal writing and
 worldview belong on a separate personal site.
 
-Voice: "Motis" names the studio and "I" does the work. Never "we", because
+Voice: "Stygian Consulting" names the studio and "I" does the work. Never "we", because
 there is one person. The site is for "businesses that make and move physical
 things", worded the same way everywhere, and the line names no company size.
 Headings, the hero and capability names describe the symptom in words the
@@ -130,6 +130,10 @@ seen from higher up. On a stage too narrow for the labels to read, the
 renderer enlarges every label and staggers the zone labels.
 Reduced motion gets one still frame, and no WebGL gets nothing. The built output requests nothing
 from another host: no remote fonts, scripts, images or analytics.
+
+The name and mark sit together in the header and footer (`Wordmark` in
+`site/ui.tsx`). `public/images/logo.png` is the same file the printed documents use.
+The web address, the email and the GitHub organisation keep the name motis.group.
 
 Images are optional and live in `public/images/`. `site/Plate.tsx` shows a file
 when one with the slot's name exists (`.avif`, `.webp`, `.jpg` or `.png`) and

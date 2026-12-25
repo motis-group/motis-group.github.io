@@ -1,7 +1,7 @@
 import { Band, Close, Page } from '@root/site/ui';
 
 export const metadata = {
-  title: 'Electricity distribution | Motis',
+  title: 'Electricity distribution | Stygian Consulting',
   description: 'Operational data for electricity networks, verified from SCADA historian to regulatory submission. This is where I am concentrating, and I have no delivered engagement in it yet.',
 };
 

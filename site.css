@@ -148,7 +148,7 @@ ol {
 .top .wrap {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 2px 24px;
   padding-top: 14px;
@@ -156,9 +156,18 @@ ol {
 }
 
 .mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 26px;
   line-height: 1;
   text-decoration: none;
+}
+
+.mark img {
+  width: auto;
+  margin: 0 -0.2em 0 -0.24em;
+  height: 1.4em;
 }
 
 .menu {

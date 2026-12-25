@@ -58,7 +58,7 @@ export const CAPABILITIES: Capability[] = [
       'Definitions written where the agent reads them, so it answers from what the business agreed',
       'A set of questions with known answers, run on every change, so the agent has a pass rate',
     ],
-    proof: 'The manufacturer’s rules could be written down, so that fix is plain code with no model in it. Motis runs its own back office on the pattern above. Testing an agent against signed figures is offered and has no client case study yet, so none is shown.',
+    proof: 'The manufacturer’s rules could be written down, so that fix is plain code with no model in it. Stygian runs its own back office on the pattern above. Testing an agent against signed figures is offered and has no client case study yet, so none is shown.',
   },
   {
     id: 'advisory',

@@ -3,7 +3,7 @@ import { Band, Close, Page, PageHead } from '@root/site/ui';
 import { casesFor } from '@root/site/work';
 
 export const metadata = {
-  title: 'Capabilities | Motis',
+  title: 'Capabilities | Stygian Consulting',
   description: 'Jobs that rely on one person, orders typed into three systems, reports that don’t agree, work that waits on an expert, and software you are about to buy: what I build for each.',
 };
 

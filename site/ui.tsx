@@ -3,7 +3,7 @@ import * as React from 'react';
 import Plate from '@root/site/Plate';
 
 export const MAIL = 'mailto:hello@motis.group';
-export const ENTITY = 'Motis trades as Stygian Consulting, a business name of Tenebrae Holdings Pty Ltd, ABN 44 690 270 645.';
+export const ENTITY = 'Stygian Consulting is a business name of Tenebrae Holdings Pty Ltd, ABN 44 690 270 645.';
 
 const MENU = [
   { href: '/capabilities/', label: 'Capabilities' },
@@ -12,6 +12,15 @@ const MENU = [
   { href: '/studio/', label: 'Studio' },
   { href: '/contact/', label: 'Contact' },
 ];
+
+function Wordmark() {
+  return (
+    <>
+      <img src="/images/logo.png" alt="" width={215} height={215} />
+      Stygian Consulting
+    </>
+  );
+}
 
 export function Label({ children }: { children: React.ReactNode }) {
   return <p className="label">{children}</p>;
@@ -68,7 +77,7 @@ export function Page({ active, home, children }: { active?: string; home?: boole
       <header className="top">
         <div className="wrap">
           <a className="mark" href="/">
-            Motis
+            <Wordmark />
           </a>
           <nav className="menu" aria-label="Main">
             {MENU.map(({ href, label }) => (
@@ -84,7 +93,9 @@ export function Page({ active, home, children }: { active?: string; home?: boole
         <div className="wrap">
           <div className="cols">
             <div className="stack">
-              <p className="mark">Motis</p>
+              <p className="mark">
+                <Wordmark />
+              </p>
               <p>Independent systems studio, Melbourne, Australia</p>
             </div>
             <nav className="sys" aria-label="Footer">

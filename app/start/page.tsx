@@ -1,7 +1,7 @@
 import Quiz from '@root/site/Quiz';
 import { Band, Page, PageHead } from '@root/site/ui';
 
-export const metadata = { title: 'Start | Motis' };
+export const metadata = { title: 'Start | Stygian Consulting' };
 
 export default function Start() {
   return (

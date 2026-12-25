@@ -2,7 +2,7 @@ import { Band, Close, Page, PageHead } from '@root/site/ui';
 import { CASES, SECTORS } from '@root/site/work';
 
 export const metadata = {
-  title: 'Industries | Motis',
+  title: 'Industries | Stygian Consulting',
   description: 'Manufacturing, retail, automotive and mining, each with the problem the sector keeps producing and the case that shows the work.',
 };
 

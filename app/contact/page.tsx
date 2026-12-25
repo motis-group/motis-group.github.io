@@ -1,7 +1,7 @@
 import { Band, Go, Label, MAIL, Page, PageHead } from '@root/site/ui';
 
 export const metadata = {
-  title: 'Contact | Motis',
+  title: 'Contact | Stygian Consulting',
   description: 'Tell me the job that gets typed twice, or the number nobody trusts. I reply myself, and I will tell you whether I can help.',
 };
 

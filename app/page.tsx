@@ -4,9 +4,9 @@ import { CAPABILITIES } from '@root/site/capabilities';
 import { Band, Close, Go, Label, Page } from '@root/site/ui';
 import { CASES } from '@root/site/work';
 
-const TITLE = 'Motis: systems for businesses that make and move physical things';
+const TITLE = 'Stygian Consulting: systems for businesses that make and move physical things';
 const DESCRIPTION =
-  'Motis is a one-engineer studio in Melbourne. I find where work gets carried by hand between your quotes, orders, stock and accounts, then build the system that carries it for you.';
+  'Stygian Consulting is a one-engineer studio in Melbourne. I find where work gets carried by hand between your quotes, orders, stock and accounts, then build the system that carries it for you.';
 
 export const metadata = {
   title: TITLE,
@@ -36,7 +36,7 @@ export default function Home() {
           {plate('hero') ? <Plate name="hero" eager /> : <Mesh />}
           <div className="hero-copy">
             <p className="lede">
-              Motis is a one-engineer studio in Melbourne for businesses that make and move physical things. I find where work gets carried by hand between your quotes, orders, stock and accounts, then build the system that carries it for you.
+              Stygian Consulting is a one-engineer studio in Melbourne for businesses that make and move physical things. I find where work gets carried by hand between your quotes, orders, stock and accounts, then build the system that carries it for you.
             </p>
             <div className="actions">
               <Go href="/work/">Explore the work</Go>
@@ -129,7 +129,7 @@ export default function Home() {
           <div className="prose">
             <p>Knowing what it should do, and proving it does it, is the work.</p>
             <p>A model can produce a pipeline, a query or an integration in minutes. It cannot tell you which number the board relies on, which of two systems is right, or what your people mean by a word.</p>
-            <p>So the engineering that still costs something happens before the code and after it: finding what the operation needs the system to do, and proving that what was built is right. That is the work Motis does, and it uses the models for the part in between.</p>
+            <p>So the engineering that still costs something happens before the code and after it: finding what the operation needs the system to do, and proving that what was built is right. That is the work I do, and I use the models for the part in between.</p>
             <p>
               <a href="/capabilities/#ai">What a model does not solve</a>
             </p>

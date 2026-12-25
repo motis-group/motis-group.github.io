@@ -64,6 +64,11 @@ def failures():
             found.append(f'{name} prints an em dash or a stray mark')
         if name.parts[0] == 'work' and len(name.parts) == 3 and not re.search(r'<dt class="label">Capabilities</dt><dd>(?:(?!</dd>).)*href="/capabilities/#', html):
             found.append(f'{name} does not link its capabilities')
+        shown = re.sub(r'<script.*?</script>|(?:href|content)="(?:https?://|mailto:)[^"]*"', '', html, flags=re.S)
+        if re.search(r'motis(?![.-]group)', shown, re.I):
+            found.append(f'{name} still says Motis')
+        if html.count('src="/images/logo.png"') != 2 or 'Stygian Consulting</title>' not in html and 'Stygian Consulting: ' not in html:
+            found.append(f'{name} lacks the name in its title or the logo in its header and footer')
         if REMOTE_ASSET.search(html):
             found.append(f'{name} loads a remote asset')
         for src in re.findall(r'<img[^>]*src="([^"]*)"', html):

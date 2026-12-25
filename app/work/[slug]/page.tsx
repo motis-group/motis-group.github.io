@@ -20,7 +20,7 @@ async function find(params: Params) {
 
 export async function generateMetadata({ params }: { params: Params }) {
   const { item } = await find(params);
-  return { title: `${item.title} | Motis`, description: item.summary };
+  return { title: `${item.title} | Stygian Consulting`, description: item.summary };
 }
 
 function Part({ name, paragraphs }: { name: string; paragraphs: string[] }) {

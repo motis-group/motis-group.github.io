@@ -3,7 +3,7 @@ import { Band, Close, Label, Page, PageHead } from '@root/site/ui';
 import { CASES } from '@root/site/work';
 
 export const metadata = {
-  title: 'Work | Motis',
+  title: 'Work | Stygian Consulting',
   description: 'Six anonymised case studies in mining, automotive, retail and manufacturing: what was wrong, what I built, and what stayed behind.',
 };
 

@@ -3,7 +3,7 @@ import { Band, Close, Page, PageHead } from '@root/site/ui';
 import type { FlowNode } from '@root/site/work';
 
 export const metadata = {
-  title: 'Studio | Motis',
+  title: 'Studio | Stygian Consulting',
   description: 'A studio of one principal engineer in Melbourne, working with businesses that make and move physical things. Run by William Marzella. How the studio works, and what it will not do.',
 };
 
@@ -81,7 +81,7 @@ export default function Studio() {
           <div className="prose">
             <p>In most operations a person, and no system, is the last check before a number goes out. They remember which contractor reports late, which reading looks wrong in March, which of four spreadsheets is the real one. Nobody planned it. It grew around a gap.</p>
             <p>That person is why things mostly work. They are also why nothing can be handed over, why nobody can take a month off, and why numbers drift for years before anybody notices.</p>
-            <p>Motis finds that gap and engineers the system that closes it. One question usually locates it: what does someone check by hand every week, and what happens the week they don’t?</p>
+            <p>I find that gap and engineer the system that closes it. One question usually locates it: what does someone check by hand every week, and what happens the week they don’t?</p>
           </div>
         </div>
       </Band>
