@@ -40,16 +40,13 @@ export default async function CaseStudy({ params }: { params: Params }) {
   const next = CASES[(index + 1) % CASES.length];
   return (
     <Page active="Work">
-      <section className="band">
-        <div className="wrap stack">
-          <Label>
-            <a href="/work/">Work</a> · {item.sector}
-          </Label>
-          <h1 className="headline" style={{ maxWidth: '18ch', fontSize: 'clamp(2.2rem, 5.6vw, 4.6rem)' }}>
+      <section className="band head">
+        <div className="wrap">
+          <h1 className="headline">
             {item.title}
           </h1>
-          <p className="lede">{item.summary}</p>
           <Plate name={`work-${item.slug}`} eager />
+          <p className="lede">{item.summary}</p>
           <dl className="meta">
             <div>
               <dt className="label">Client</dt>
@@ -57,7 +54,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
             </div>
             <div>
               <dt className="label">Capabilities</dt>
-              <dd>{item.capabilities.join(' · ')}</dd>
+              <dd>{item.capabilities.join(', ')}</dd>
             </div>
             <div>
               <dt className="label">Status</dt>
@@ -86,7 +83,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
           <Part name="Problem" paragraphs={item.problem} />
           <Part name="Architecture" paragraphs={item.architecture} />
         </div>
-        <div style={{ margin: 'clamp(28px, 4vw, 56px) 0' }}>
+        <div className="between">
           <Flow item={item} />
         </div>
         <div className="rows">
@@ -109,9 +106,7 @@ export default async function CaseStudy({ params }: { params: Params }) {
       <Band label="Next case">
         <div className="cells">
           <a className="cell" href={`/work/${next.slug}/`}>
-            <Label>
-              {next.sector} · {next.client}
-            </Label>
+            <Plate name={`work-${next.slug}`} />
             <h2 className="title">{next.title}</h2>
             <p>{next.summary}</p>
           </a>

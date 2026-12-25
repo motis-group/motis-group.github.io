@@ -22,6 +22,9 @@ def failures():
         for src in re.findall(r'<img[^>]*src="([^"]*)"', html):
             if not src.startswith('/images/') or not (OUT / src.lstrip('/')).exists():
                 found.append(f'{name} shows {src}: images are files in public/images/')
+        for figure in re.findall(r'<figure class="plate.*?</figure>', html, re.S):
+            if not re.search(r'<figcaption>[^<]*, (?:about )?\d{4}</figcaption>|<figcaption>[^<]*century</figcaption>', figure):
+                found.append(f'{name} shows a painting without its title, painter and date')
         if len(re.findall(r'<h1', html)) > 1:
             found.append(f'{name} has more than one h1')
         if re.search(r'class="label"><b>\d+(?:<!-- -->)? / |<b>Fig\. ', html):

@@ -23,10 +23,7 @@ export default function Flow({ item }: { item: Case }) {
   return (
     <figure className="fig">
       <figcaption>
-        <span className="label">
-          Process, before and after
-        </span>
-        <span className="label">{item.sector}</span>
+        Process, before and after
       </figcaption>
       <Lane name="Before" nodes={item.before} />
       <Lane name="After" nodes={item.after} />

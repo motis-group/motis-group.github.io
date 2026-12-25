@@ -1,4 +1,4 @@
-import { Band, ENTITY, Go, Label, MAIL, Page, PageHead } from '@root/site/ui';
+import { Band, Go, Label, MAIL, Page, PageHead } from '@root/site/ui';
 
 export const metadata = {
   title: 'Contact | Motis',
@@ -15,16 +15,16 @@ const SEND = [
 export default function Contact() {
   return (
     <Page active="Contact">
-      <PageHead label="Contact" heading="Let’s get to the actual problem." lede="Write to me directly. I read and answer every enquiry myself, and I will tell you whether I can help." />
+      <PageHead picture="contact" heading="The actual problem." lede="Write to me directly. I read and answer every enquiry myself, and I will tell you whether I can help." />
 
-      <Band label="Write">
+      <Band>
         <div className="split">
           <div className="stack">
             <h2 className="headline">hello@motis.group</h2>
             <div className="actions">
               <Go href={MAIL}>Start a conversation</Go>
             </div>
-            <p className="dim">William Marzella · Melbourne, Australia</p>
+            <p className="dim">William Marzella, Melbourne, Australia</p>
           </div>
           <div className="stack">
             <Label>Useful in a first message</Label>
@@ -54,9 +54,6 @@ export default function Contact() {
         </div>
       </Band>
 
-      <Band>
-        <p className="label">{ENTITY}</p>
-      </Band>
     </Page>
   );
 }

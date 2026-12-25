@@ -2,10 +2,9 @@
 
 import * as React from 'react';
 
-const QUESTIONS: { q: string; num: string; text: string; options: [string, string][] }[] = [
+const QUESTIONS: { q: string; text: string; options: [string, string][] }[] = [
   {
     q: 'q1',
-    num: '01',
     text: 'When something is wrong in your numbers, who catches it?',
     options: [
       ['person', 'a specific person'],
@@ -16,7 +15,6 @@ const QUESTIONS: { q: string; num: string; text: string; options: [string, strin
   },
   {
     q: 'q2',
-    num: '02',
     text: 'What made you look into this now?',
     options: [
       ['someone-left', 'someone left, or is leaving'],
@@ -29,7 +27,6 @@ const QUESTIONS: { q: string; num: string; text: string; options: [string, strin
   },
   {
     q: 'q3',
-    num: '03',
     text: 'If your numbers were wrong for a week, who would find out?',
     options: [
       ['customer', 'a customer'],
@@ -58,12 +55,9 @@ export default function Quiz() {
 
   return (
     <form className="quiz" onSubmit={(e) => e.preventDefault()}>
-      {QUESTIONS.map(({ q, num, text, options }) => (
+      {QUESTIONS.map(({ q, text, options }) => (
         <fieldset key={q}>
           <legend>
-            <span className="label">
-              <b>{num}</b>
-            </span>
             <span className="title">{text}</span>
           </legend>
           {options.map(([v, label]) => (
@@ -77,7 +71,7 @@ export default function Quiz() {
       <div className="actions">
         {href ? (
           <a className="btn" href={href}>
-            Continue <span className="arr">↗</span>
+            Continue
           </a>
         ) : (
           <span className="btn" aria-disabled="true">

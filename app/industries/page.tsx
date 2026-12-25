@@ -1,5 +1,4 @@
-import Plate from '@root/site/Plate';
-import { Band, Close, Label, Page, PageHead } from '@root/site/ui';
+import { Band, Close, Page, PageHead } from '@root/site/ui';
 import { CASES, SECTORS } from '@root/site/work';
 
 export const metadata = {
@@ -29,16 +28,13 @@ const PROBLEM: Record<(typeof SECTORS)[number], string[]> = {
 export default function Industries() {
   return (
     <Page active="Industries">
-      <PageHead label="Industries" heading="Operations with physical consequences." lede="I trained as a mechanical engineer before data, so the work starts from the asset and the operation. I list a sector here only when there is a case to show for it." />
+      <PageHead picture="industries" heading="Physical consequences." lede="I trained as a mechanical engineer before data, so the work starts from the asset and the operation. I list a sector here only when there is a case to show for it." />
 
       <Band label="Sectors with delivered work">
         <div className="rows">
           {SECTORS.map((sector) => (
             <div key={sector} id={sector.toLowerCase()} className="row">
-              <div>
-                <h2 className="title">{sector}</h2>
-                <Plate name={`sector-${sector.toLowerCase()}`} shape="tile" />
-              </div>
+              <h2 className="title">{sector}</h2>
               <div className="stack">
                 <div className="prose">
                   {PROBLEM[sector].map((p) => (
@@ -60,10 +56,7 @@ export default function Industries() {
 
       <Band label="Focus">
         <div className="split">
-          <div className="stack">
-            <h2 className="headline">Electricity distribution is where I’m concentrating.</h2>
-            <Plate name="sector-electricity" shape="tile" />
-          </div>
+          <h2 className="headline">Electricity distribution is where I’m concentrating.</h2>
           <div className="prose">
             <p>The assets outlive the systems that describe them, often by decades. The engineer who knows which feeder trips in summer knows it because he was there in summer, and none of that reached the asset register. When a regulator asks a network to justify its spend, the register is what it has to answer with.</p>
             <p>The work the method is built for: operational data verified from SCADA historian to regulatory submission, availability the historian will back, and capital justification the regulator will fund.</p>

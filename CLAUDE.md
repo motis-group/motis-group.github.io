@@ -5,8 +5,8 @@ builds, the case studies that show it, and how to start. Personal writing and
 worldview belong on a separate personal site.
 
 Voice: "Motis" names the studio and "I" does the work. Never "we", because
-there is one person. The headline claim is systems for operations where a
-wrong number costs something. The offer underneath: a read, then a fixed-price
+there is one person. The headline claim is that a wrong number costs
+something. The offer underneath: a read, then a fixed-price
 build handed over, no retainer.
 
 Claims need proof. `site/work.ts` holds the case studies, all anonymised, and a
@@ -32,20 +32,28 @@ Next.js static export: `npm ci && npm run build` writes `out/`, and
 holds what is served as-is: favicon, `CNAME`, `.nojekyll`, the Berkeley
 Mono font file, and the hero scene models in `public/models/`.
 
-Design: one dark theme in `site.css`. Charcoal ground, bone text, olive as the
-only accent, hairline rules. The hero scene colours each signal by its class,
-and the legend under the stage names them: bone for machine telemetry (PLC,
-SCADA, RTU and historian tags), steel blue `--steel` for events and
-transactions (fleet payloads and haul cycles, meter interval reads, last gasp,
-switch status), sand `--sand` for human-entered records (assay grades, shift
-reports, survey, as-built), and pale teal `--teal` for the AI agent's reads,
-trace pulse and card accent. Power lines carry no data and stay bone. Olive
-appears in the scene only at the fault, and no colour is red. Archivo (self-hosted through `@fontsource-variable`)
-sets headings and body; Berkeley Mono sets labels, tags and navigation. `site/Flow.tsx`
-is the case-study process diagram, drawn in markup, which stacks vertically on
-a phone. The early-2000s console interface influence stays in the details: the
-glowing diamond on the selected menu item and quiz option, the notched button,
-and the page transition.
+Design: the `document-style` skill's print pages, carried to the web. White
+ground, black type, greys, and one red (`--point`) for step numbers, focus and
+hover. Headlines are huge, tight and bold, in sentence case, flush left. A page
+heading is two to five blunt words, and the copy under it stays small. Each page
+opens with one close, unframed crop of a public domain painting, and the full
+claim follows in the first line of copy. No boxes, icons, arrows, letter-spaced
+labels or motion. Helvetica Neue sets everything where the system has it, and
+self-hosted Archivo (`@fontsource-variable`) sets it elsewhere, so check a
+headline change in both. `site/Flow.tsx` is the case-study process diagram,
+drawn in markup: grey blocks, with the check in black. It stacks vertically on a
+phone.
+
+The hero scene is off while `public/images/hero.*` exists. With that file
+removed, the scene returns in a dark box of its own, and the rest of this
+section and `tests/mesh_check.mjs` apply to it. That check was written for the
+scene's earlier full-width dark page and has not been fitted to this layout.
+Berkeley Mono and the scene's colours are used only inside `.mesh`. The scene
+colours each signal by its class, and the legend under the stage names them:
+bone for machine telemetry (PLC, SCADA, RTU and historian tags), steel blue
+`--steel` for events and transactions, sand `--sand` for human-entered records,
+and pale teal `--teal` for the AI agent. Power lines carry no data and stay bone.
+Olive appears only at the fault, and no colour in the scene is red.
 
 The hero figure is a looping three.js scene of how operational data is
 collected in one industry, on a stage of its own under the hero text that
@@ -116,16 +124,16 @@ from another host: no remote fonts, scripts, images or analytics.
 
 Images are optional and live in `public/images/`. `site/Plate.tsx` shows a file
 when one with the slot's name exists (`.avif`, `.webp`, `.jpg` or `.png`) and
-renders nothing when it does not, so a slot is filled by adding a file and
-needs no code change. Slots: `hero` (replaces the hero scene),
-`work-<slug>`, `capability-<id>`, `sector-<name>` (including
-`sector-electricity`), and `studio`. Images are illustration: charcoal, bone
-and olive, no text, and never presented as a photograph of a client's site.
+renders nothing when it does not. Slots: `hero`, `capabilities`, `industries`,
+`studio`, `contact` and `work-<slug>`. Each is a detail of a painting whose
+painter is long dead, from a Wikimedia Commons file marked public domain. A new
+one needs its title, painter and date in `CREDITS`, which prints as its caption.
+Crop to a hand, a face or a tool. Never present a picture as a client's site.
 
 `tests/design_check.py` runs against `out/` after a build and enforces the
 route count, the no-remote-assets rule, that every image is a file in
-`public/images/`, the quiz, the redirect stubs, and that
-every listed sector has a case. `node tests/mesh_check.mjs` also runs against
+`public/images/`, that every painting carries its title, painter and date, the
+quiz, the redirect stubs, and that every listed sector has a case. `node tests/mesh_check.mjs` also runs against
 `out/`, in Chrome through `playwright-core`: it captures both hero scenes at
 eight times into `tests/out/mesh/`, and checks that they draw, that olive appears
 only after the fault, that a frame at t=41 still draws and one at t=44.9 has

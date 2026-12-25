@@ -24,10 +24,9 @@ export default function Home() {
   return (
     <Page>
       <section className="hero">
-        {plate('hero') ? <Plate name="hero" shape="hero" eager /> : <Mesh />}
         <div className="wrap">
-          <Label>Independent systems studio · Melbourne, Australia</Label>
-          <h1 className="display">Systems for operations where a wrong number costs something.</h1>
+          <h1 className="display">A wrong number costs something.</h1>
+          {plate('hero') ? <Plate name="hero" eager /> : <Mesh />}
           <div className="hero-copy">
             <p className="lede">
               Motis designs, builds and integrates the data platforms, automations and AI workflows that complex operations run on. Each one is proved against a figure somebody has signed before it is handed over.
@@ -45,10 +44,10 @@ export default function Home() {
       <Band>
         <div className="split">
           <div className="stack">
-            <Label>From the work · {lead.client}</Label>
+            <Label>{lead.client}</Label>
             <p className="title">{lead.summary}</p>
             <p>
-              <a href={`/work/${lead.slug}/`}>Read the case ↗</a>
+              <a href={`/work/${lead.slug}/`}>Read the case</a>
             </p>
           </div>
           <div className="figures">
@@ -83,18 +82,9 @@ export default function Home() {
             {FEATURED.map((slug) => CASES.find((c) => c.slug === slug)!).map((c) => (
               <a key={c.slug} className="cell" href={`/work/${c.slug}/`}>
                 <Plate name={`work-${c.slug}`} />
-                <Label>
-                  {c.sector} · {c.client}
-                </Label>
                 <h3 className="title">{c.title}</h3>
                 <p>{c.summary}</p>
-                <div className="tags">
-                  {c.tags.map((t) => (
-                    <span key={t} className="tag">
-                      {t}
-                    </span>
-                  ))}
-                </div>
+                <Label>{c.client}</Label>
               </a>
             ))}
           </div>
@@ -118,7 +108,7 @@ export default function Home() {
             ))}
           </ol>
           <p className="dim">
-            Code is the third step of four. <a href="/studio/">How the studio works ↗</a>
+            Code is the third step of four. <a href="/studio/">How the studio works</a>
           </p>
         </div>
       </Band>
@@ -130,7 +120,7 @@ export default function Home() {
             <p>A model can produce a pipeline, a query or an integration in minutes. It cannot tell you which number the board relies on, which of two systems is right, or what your people mean by a word.</p>
             <p>So the engineering that still costs something happens before the code and after it: finding what the operation needs the system to do, and proving that what was built is right. That is the work Motis does, and it uses the models for the part in between.</p>
             <p>
-              <a href="/capabilities/#ai">What a model does not solve ↗</a>
+              <a href="/capabilities/#ai">What a model does not solve</a>
             </p>
           </div>
         </div>

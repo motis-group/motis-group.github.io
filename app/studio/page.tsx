@@ -1,5 +1,4 @@
-import Plate from '@root/site/Plate';
-import { Band, Close, Label, Page, PageHead } from '@root/site/ui';
+import { Band, Close, Page, PageHead } from '@root/site/ui';
 
 export const metadata = {
   title: 'Studio | Motis',
@@ -38,12 +37,10 @@ export default function Studio() {
   return (
     <Page active="Studio">
       <PageHead
-        label="Studio"
-        heading="A studio of one principal engineer."
+        picture="studio"
+        heading="One principal engineer."
         lede="Motis is an independent systems engineering studio in Melbourne. I’m William Marzella, its founder and principal engineer. The person who diagnoses your system is the person who designs and builds the fix."
       />
-
-      <Plate name="studio" />
 
       <Band label="Principal">
         <div className="split">

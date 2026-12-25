@@ -1,6 +1,5 @@
 import { CAPABILITIES, RINGS, STACK, UNSOLVED } from '@root/site/capabilities';
-import Plate from '@root/site/Plate';
-import { Band, Close, Label, Page, PageHead } from '@root/site/ui';
+import { Band, Close, Page, PageHead } from '@root/site/ui';
 import { casesFor } from '@root/site/work';
 
 export const metadata = {
@@ -11,16 +10,13 @@ export const metadata = {
 export default function Capabilities() {
   return (
     <Page active="Capabilities">
-      <PageHead label="Capabilities" heading="What I build, and what each one fixes." lede="Six capabilities, each stated as the problem it removes. The tools are listed last because they are the cheapest part." />
+      <PageHead picture="capabilities" heading="What I build." lede="Six capabilities, each stated as the problem it removes. The tools are listed last because they are the cheapest part." />
 
-      <Band label="Six capabilities">
+      <Band>
         <div className="rows">
           {CAPABILITIES.map((c) => (
             <div key={c.id} id={c.id} className="row">
-              <div>
-                <h2 className="title">{c.name}</h2>
-                <Plate name={`capability-${c.id}`} shape="tile" />
-              </div>
+              <h2 className="title">{c.name}</h2>
               <div className="stack">
                 <p className="lede">{c.solves}</p>
                 <ul className="bullets">
@@ -34,7 +30,7 @@ export default function Capabilities() {
                     Shown in:{' '}
                     {casesFor(c.name).map((k, j) => (
                       <span key={k.slug}>
-                        {j ? ' · ' : ''}
+                        {j ? ', ' : ''}
                         <a href={`/work/${k.slug}/`}>{k.title}</a>
                       </span>
                     ))}
