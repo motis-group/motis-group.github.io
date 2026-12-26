@@ -21,6 +21,9 @@ export default function Contact() {
         <div className="split">
           <div className="stack">
             <h2 className="headline">hello@motis.group</h2>
+            <p className="title">
+              Or ring me on <a href="tel:+61413414869">0413 414 869</a>
+            </p>
             <div className="actions">
               <Go href={MAIL}>Start a conversation</Go>
             </div>

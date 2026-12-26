@@ -57,6 +57,7 @@ def positioning():
     return found
 
 
+MINER_QUOTE = 'We’ve had others in similar positions, but the combination of capability, ownership and reliability you’ve brought has made you someone we genuinely want to retain.'
 PRICE = 'A first job for a small business costs between $1,500 and $5,000 plus GST, and you get the exact price before I start.'
 PROMISE = 'If something I built turns out to be wrong in the 30 days after I finish, I fix it for free.'
 ALFAB_QUOTE = 'We have an aging out workforce that has a lot of processes in their heads, now I can be sure the costing and business continues even after they leave'
@@ -93,6 +94,9 @@ def repeats():
     for r in ('/contact/', '/capabilities/'):
         if PRICE not in built(r):
             found.append(f'{r} does not say "{PRICE}"')
+    for r, words in {'/contact/': 'href="tel:+61413414869"', '/studio/': 'href="https://www.linkedin.com/in/williammarzella/"', '/': MINER_QUOTE}.items():
+        if words not in built(r):
+            found.append(f'{r} lacks {words}')
     if len(cases) != len(set(cases)):
         found.append(f'home shows a case twice: {cases}')
     return found
