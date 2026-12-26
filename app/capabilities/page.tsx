@@ -3,7 +3,7 @@ import { Band, Close, Page, PageHead } from '@root/site/ui';
 import { casesFor } from '@root/site/work';
 
 export const metadata = {
-  title: 'Capabilities | Stygian Consulting',
+  title: 'Workflow automation, integration and data engineering | Stygian Consulting',
   description: 'Jobs that rely on one person, orders typed into three systems, reports that don’t agree, work that waits on an expert, and software you are about to buy: what I build for each.',
 };
 
@@ -103,7 +103,7 @@ export default function Capabilities() {
           <div className="row">
             <h2 className="title">A fixed-price build</h2>
             <div className="prose">
-              <p>I scope the build from what I found and quote it before I start. If it turns out to be harder than I thought, I wear the cost. If I find something outside the scope, I stop and quote that separately. If something I built turns out to be wrong in the 30 days after I finish, I fix it for free.</p>
+              <p>I scope the build from what I found. A first job for a small business costs between $1,500 and $5,000 plus GST, and you get the exact price before I start. If it turns out to be harder than I thought, I wear the cost. If I find something outside the scope, I stop and quote that separately. If something I built turns out to be wrong in the 30 days after I finish, I fix it for free.</p>
             </div>
           </div>
           <div className="row">

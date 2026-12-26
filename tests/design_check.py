@@ -57,6 +57,8 @@ def positioning():
     return found
 
 
+MINER_QUOTE = 'We’ve had others in similar positions, but the combination of capability, ownership and reliability you’ve brought has made you someone we genuinely want to retain.'
+PRICE = 'A first job for a small business costs between $1,500 and $5,000 plus GST, and you get the exact price before I start.'
 PROMISE = 'If something I built turns out to be wrong in the 30 days after I finish, I fix it for free.'
 ALFAB_QUOTE = 'We have an aging out workforce that has a lot of processes in their heads, now I can be sure the costing and business continues even after they leave'
 
@@ -89,8 +91,31 @@ def repeats():
     asked = built('/capabilities/').split('any good at this?')[-1].split('<h2')[0].count('<h3')
     if asked != 4:
         found.append(f'capabilities gives a buyer {asked} questions to ask, want 4')
+    for r in ('/contact/', '/capabilities/'):
+        if PRICE not in built(r):
+            found.append(f'{r} does not say "{PRICE}"')
+    for r, words in {'/contact/': 'href="tel:+61413414869"', '/studio/': 'href="https://www.linkedin.com/in/williammarzella/"', '/': MINER_QUOTE}.items():
+        if words not in built(r):
+            found.append(f'{r} lacks {words}')
     if len(cases) != len(set(cases)):
         found.append(f'home shows a case twice: {cases}')
+    return found
+
+
+def findable():
+    found = []
+    sitemap = (OUT / 'sitemap.xml').read_text() if (OUT / 'sitemap.xml').exists() else ''
+    listed = set(re.findall(r'<loc>https://motis\.group(/[^<]*)</loc>', sitemap))
+    linked = {r for page in OUT.rglob('index.html') for r in re.findall(r'href="(/(?:[a-z-]+/)*)"', page.read_text())}
+    if not listed or listed != linked:
+        found.append(f'the sitemap and the links between pages differ on {sorted(listed ^ linked)}')
+    robots = (OUT / 'robots.txt').read_text() if (OUT / 'robots.txt').exists() else ''
+    if 'Sitemap: https://motis.group/sitemap.xml' not in robots:
+        found.append('robots.txt does not point to the sitemap')
+    for r in sorted(linked):
+        image = re.search(r'property="og:image" content="https://motis\.group/([^"?]+)', built(r))
+        if not image or not (OUT / image[1]).exists():
+            found.append(f'{r} has no picture for a shared link')
     return found
 
 
@@ -160,7 +185,7 @@ def failures():
             found.append(f'industries does not link to the {slug} case')
         if not re.search(rf'class="plate work-{slug}"', built(f'/work/{slug}/')):
             found.append(f'work/{slug}/ has no painting')
-    return found + positioning() + repeats()
+    return found + positioning() + repeats() + findable()
 
 
 if __name__ == '__main__':

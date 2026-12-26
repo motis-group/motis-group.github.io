@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import Plate from '@root/site/Plate';
 
+export const SITE = 'https://motis.group';
 export const MAIL = 'mailto:hello@motis.group';
 export const ENTITY = 'Stygian Consulting is a business name of Tenebrae Holdings Pty Ltd, ABN 44 690 270 645.';
 

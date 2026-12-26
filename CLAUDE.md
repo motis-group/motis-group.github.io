@@ -44,7 +44,8 @@ adds lines that depend on the visitor's answers. `/about/`,
 
 Next.js static export: `npm ci && npm run build` writes `out/`, and
 `.github/workflows/pages.yml` deploys `out/` to GitHub Pages on a push to
-`main`. `trailingSlash` keeps every route at `/work/`-style paths. `public/`
+`main`. A new route joins `app/sitemap.ts`, and
+`app/opengraph-image.jpg` is the picture for every shared link. `trailingSlash` keeps every route at `/work/`-style paths. `public/`
 holds what is served as-is: favicon, `CNAME`, `.nojekyll`, the Berkeley
 Mono font file, and the hero scene models in `public/models/`.
 

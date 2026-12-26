@@ -3,7 +3,10 @@ import '@root/site.css';
 
 import type { Metadata, Viewport } from 'next';
 
+import { SITE } from '@root/site/ui';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   icons: [
     { rel: 'icon', type: 'image/x-icon', url: '/favicon.ico' },
     { rel: 'icon', type: 'image/png', url: '/favicon.png' },
