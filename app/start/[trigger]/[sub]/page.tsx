@@ -73,7 +73,7 @@ export default async function Leaf({ params }: { params: Params }) {
       <Band>
         <div className="rows">
           <Row name={problem ? 'What’s going on' : 'Before you start'}>
-            <Prose paragraphs={paragraphs} />
+            {problem ? <Prose paragraphs={paragraphs} /> : <LeafProse paragraphs={paragraphs} />}
           </Row>
           {problem ? (
             <Answer id={problem} problem={PROBLEMS[problem]} check={check} fix={fix} proof={proof} />

@@ -28,7 +28,7 @@ export const PROBLEMS = {
     fix: [
       'I’d go through that list with you and turn the rules into code, starting with the ones that affect your customers. Then the job gets done the same way, whoever is in that day.',
     ],
-    proof: { slug: 'fixture-builds', text: 'I did this for a data team that had to wait for one engineer every time they wanted to test a change.' },
+    proof: { slug: 'quote-to-order', text: 'At Alfab, every quote used to be worked out on paper by people who knew how. I put the pricing rules into an app, so the costing carries on after they leave.' },
   },
   copies: {
     name: 'You get two answers to the same question.',
@@ -50,7 +50,7 @@ export const PROBLEMS = {
     fix: [
       'I’d pick the few numbers that would hurt you most if they were wrong. For each one, I’d build a check that compares it with a figure you already trust, and tells one of your people when the two are different.',
     ],
-    proof: { slug: 'regulatory-test-suite', text: 'A car distributor had to report a figure to the regulator, and the only check on it was one analyst’s spreadsheet. I turned each of the analyst’s rules into a test that the support team can run.' },
+    proof: { slug: 'downstream-tests', text: 'A mining company was adding quarterly figures to its accounts, and its weekly report was only built for monthly ones. A test caught it, so we updated the report before anything went out wrong.' },
   },
   unowned: {
     name: 'It’s nobody’s job to look after it.',
@@ -72,7 +72,7 @@ export const PROBLEMS = {
     fix: [
       'I’d sit with the people who keep those spreadsheets and list what the system is missing. Some of it may only need a setting changed. For the rest, I’d build the missing part, so that nobody has to keep a copy on the side.',
     ],
-    proof: { slug: 'downstream-tests', text: 'A mining company was adding quarterly figures to its accounts, and its weekly report was only built for monthly ones. A test caught it, so we updated the report before anything went out wrong.' },
+    proof: { slug: 'regulatory-test-suite', text: 'At a car distributor, one analyst kept a spreadsheet of their own to check a figure that goes to the regulator. I turned the rules in it into tests that the support team can run.' },
   },
 } satisfies Record<string, Problem>;
 
@@ -102,6 +102,10 @@ export const SYMPTOMS: Symptom[] = [
     trigger: 'its-you',
     option: 'Everything has to go past me',
     problem: 'person',
+    check: [
+      'For a week, write down every question that people ask you, and everything you change before it goes out.',
+      'Those are the rules that only you know.',
+    ],
     seen: {
       sub: 'exposed',
       paragraphs: [
@@ -151,7 +155,7 @@ export const SYMPTOMS: Symptom[] = [
       sub: 'caught',
       paragraphs: [
         'One of your own people spotted it this time, because they happened to be looking. Next time they might be on leave.',
-        'It’s easy to put off, because no customer saw it. But you already know where the problem is, so this is a cheap time to fix it.',
+        'It’s easy to put off once the mistake has been corrected. But you already know where the problem is, so this is a cheap time to fix it.',
       ],
     },
   },
@@ -227,14 +231,14 @@ export const SYMPTOMS: Symptom[] = [
       sub: 'exposed',
       paragraphs: [
         'These are the five problems I look for. You can check for all of them without me.',
-        'A customer or an auditor would notice a mistake before you did, so it’s worth doing before one of them finds something.',
+        'Your own people wouldn’t be the first to notice a mistake, so it’s worth doing before a customer or an auditor finds one.',
       ],
     },
     unseen: {
       sub: 'quiet',
       paragraphs: [
         'These are the five problems I look for. You can check for all of them without me.',
-        'If no customer or auditor would notice a mistake, I don’t think you should pay me for this yet. Write to me if the person who knows all the rules hands in their notice, or a customer finds a mistake before you do.',
+        'If one of your own people would notice a mistake first, I don’t think you should pay me for this yet. Write to me if the person who knows all the rules hands in their notice, or a customer finds a mistake before you do.',
       ],
     },
   },
