@@ -2,7 +2,7 @@ import { Band, Close, Page, PageHead } from '@root/site/ui';
 import { CASES, SECTORS } from '@root/site/work';
 
 export const metadata = {
-  title: 'Industries | Stygian Consulting',
+  title: 'Manufacturing, retail, automotive and mining | Stygian Consulting',
   description: 'The manufacturing, retail, automotive and mining work I’ve done, and the problems that keep coming up in each.',
 };
 

@@ -1,7 +1,7 @@
 import { Band, Go, Label, MAIL, Page, PageHead } from '@root/site/ui';
 
 export const metadata = {
-  title: 'Contact | Stygian Consulting',
+  title: 'Contact William Marzella | Stygian Consulting',
   description: 'Tell me the job that only one person can do, or the number nobody trusts. I reply myself, and I’ll tell you whether I can help.',
 };
 
@@ -41,7 +41,7 @@ export default function Contact() {
         <div className="cells">
           <div className="cell">
             <h3 className="title">You run a small business</h3>
-            <p>For a small business, the first look is free. Give me read-only access for twenty minutes and I’ll tell you what I found, whether or not there’s a job in it.</p>
+            <p>For a small business, the first look is free. Give me read-only access for twenty minutes and I’ll tell you what I found, whether or not there’s a job in it. A first job for a small business costs between $1,500 and $5,000 plus GST, and you get the exact price before I start.</p>
           </div>
           <div className="cell">
             <h3 className="title">You’re larger, or regulated</h3>
