@@ -111,6 +111,12 @@ def findable():
     robots = (OUT / 'robots.txt').read_text() if (OUT / 'robots.txt').exists() else ''
     if 'Sitemap: https://motis.group/sitemap.xml' not in robots:
         found.append('robots.txt does not point to the sitemap')
+    lost = (OUT / '404.html').read_text()
+    for link in ('/', '/work/', '/contact/', '/start/'):
+        if f'href="{link}"' not in lost:
+            found.append(f'the "page not found" screen has no link to {link}')
+    if '<title>Page not found | Stygian Consulting</title>' not in lost:
+        found.append('the "page not found" screen has the wrong title')
     for r in sorted(linked):
         image = re.search(r'property="og:image" content="https://motis\.group/([^"?]+)', built(r))
         if not image or not (OUT / image[1]).exists():
