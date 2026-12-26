@@ -119,10 +119,6 @@ export default function Home() {
               </a>
             ))}
           </div>
-          <blockquote>
-            <p className="title">“We’ve had others in similar positions, but the combination of capability, ownership and reliability you’ve brought has made you someone we genuinely want to retain.”</p>
-            <Label>A client at an Australian miner</Label>
-          </blockquote>
           <div className="actions">
             <Go href="/work/" ghost>
               All the case studies

@@ -3,7 +3,7 @@ import * as React from 'react';
 import Plate from '@root/site/Plate';
 
 export const SITE = 'https://motis.group';
-export const MAIL = 'mailto:hello@motis.group';
+export const MAIL = 'mailto:automation@motis.group';
 export const ENTITY = 'Stygian Consulting is a business name of Tenebrae Holdings Pty Ltd, ABN 44 690 270 645.';
 
 const MENU = [
@@ -108,7 +108,7 @@ export function Page({ active, home, children }: { active?: string; home?: boole
               {home ? null : <a href="/industries/electricity-distribution/">Electricity distribution</a>}
             </nav>
             <nav className="sys" aria-label="Elsewhere">
-              <a href={MAIL}>hello@motis.group</a>
+              <a href={MAIL}>automation@motis.group</a>
               <a href="https://github.com/motis-group">GitHub</a>
             </nav>
           </div>
