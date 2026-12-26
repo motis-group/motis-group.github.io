@@ -57,6 +57,7 @@ def positioning():
     return found
 
 
+PROMISE = 'If something I built turns out to be wrong in the 30 days after I finish, I fix it for free.'
 ALFAB_QUOTE = 'We have an aging out workforce that has a lot of processes in their heads, now I can be sure the costing and business continues even after they leave'
 
 
@@ -82,6 +83,12 @@ def repeats():
         for words in (ALFAB_QUOTE, 'Nick Maddison, Managing Director', 'about two weeks'):
             if words not in text:
                 found.append(f'{r} does not say "{words}"')
+    for r in ('/', '/capabilities/'):
+        if PROMISE not in built(r):
+            found.append(f'{r} does not say "{PROMISE}"')
+    asked = built('/capabilities/').split('any good at this?')[-1].split('<h2')[0].count('<h3')
+    if asked != 4:
+        found.append(f'capabilities gives a buyer {asked} questions to ask, want 4')
     if len(cases) != len(set(cases)):
         found.append(f'home shows a case twice: {cases}')
     return found

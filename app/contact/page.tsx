@@ -2,7 +2,7 @@ import { Band, Go, Label, MAIL, Page, PageHead } from '@root/site/ui';
 
 export const metadata = {
   title: 'Contact | Stygian Consulting',
-  description: 'Tell me the job that gets typed twice, or the number nobody trusts. I reply myself, and I’ll tell you whether I can help.',
+  description: 'Tell me the job that only one person can do, or the number nobody trusts. I reply myself, and I’ll tell you whether I can help.',
 };
 
 const SEND = [
