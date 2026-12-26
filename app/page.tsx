@@ -16,7 +16,7 @@ export const metadata = {
 
 const STEPS = [
   'I watch how a job moves through your business.',
-  'We pick the one hand‑off costing you the most.',
+  'We pick the one hand‑off costing you the most, and agree on what right looks like.',
   'I build the fix and check it against a figure you already trust.',
   'You get the system and the instructions to run it without me.',
 ];

@@ -22,7 +22,7 @@ const QUESTIONS = [
   'What do you do differently when this number moves?',
   'Which figure do you check it against?',
   'When two reports disagree, which one do you believe?',
-  'When was it last wrong, and how did you find out?',
+  'When was it last wrong, and what did it cost you?',
   'Who has to agree before this definition changes?',
 ];
 
