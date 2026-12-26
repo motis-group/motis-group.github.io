@@ -25,7 +25,7 @@ const PROOF = ['Runs in your accounts. I hold none of your data.', 'Checked aga
 
 const find = (slug: string) => CASES.find((c) => c.slug === slug)!;
 const SMALL = find('store-data-model');
-const NATIONAL = ['regulatory-test-suite', 'compute-attribution'].map(find);
+const NATIONAL = ['regulatory-test-suite', 'grade-rollup'].map(find);
 
 export default function Home() {
   const lead = find('quote-to-order');
@@ -61,6 +61,19 @@ export default function Home() {
               <a href={`/work/${lead.slug}/`}>Read the case</a>
             </p>
           </div>
+        </div>
+      </Band>
+
+      <Band label="Results">
+        <div className="figures">
+          {CASES.map((c) =>
+            c.result ? (
+              <a key={c.slug} className="cell" href={`/work/${c.slug}/`}>
+                <p className="num">{c.result[0]}</p>
+                <p>{c.result[1]}</p>
+              </a>
+            ) : null
+          )}
         </div>
       </Band>
 

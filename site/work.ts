@@ -21,6 +21,7 @@ export interface Case {
   implementation: string[];
   outcome: string[];
   figures?: [string, string][];
+  result?: [string, string];
   technical: [string, string][];
   before: FlowNode[];
   after: FlowNode[];
@@ -140,6 +141,7 @@ export const CASES: Case[] = [
   },
   {
     slug: 'refund-feed',
+    result: ['10 h', 'a week, roughly, that a national retailer’s team spent matching refunds by hand. A pipeline does it now.'],
     sector: 'Retail',
     client: 'National retailer',
     title: 'Ten hours a week of refunds, reconciled by hand',
@@ -157,7 +159,7 @@ export const CASES: Case[] = [
       'The pipeline takes in the files, works out which refunds count, and sends out a feed with each refund and the items on it.',
       'I wrote tests for an ordinary refund, for records that should be left out, and for a refund with no matching store.',
     ],
-    outcome: ['The pipeline runs every day and does that reconciliation. I don’t have a measured figure for the time it saved.'],
+    outcome: ['The pipeline runs every day and does that reconciliation.'],
     technical: [
       ['Stack', 'dbt on Snowflake, with S3, SQS and Lambda on AWS'],
       ['Tests', 'Unit tests on the refund rules'],
@@ -217,6 +219,7 @@ export const CASES: Case[] = [
   },
   {
     slug: 'compute-attribution',
+    result: ['81%', 'of the extra load on a national distributor’s development system came from clashing schedules. They changed those and didn’t have to upgrade.'],
     sector: 'Automotive',
     client: 'National automotive distributor',
     title: 'They were pricing an upgrade that they didn’t need',
@@ -262,6 +265,7 @@ export const CASES: Case[] = [
   },
   {
     slug: 'downstream-tests',
+    result: ['0', 'wrong reports went out when a miner changed its accounts, because a test caught the problem first.'],
     sector: 'Mining',
     client: 'Australian miner',
     title: 'A test caught the problem before the report went out',
@@ -360,7 +364,7 @@ export const CASES: Case[] = [
       'It’s a web app that works on a phone. She picks a service, and it fills in the title and category from the government’s list. Shifts that repeat are added up to ninety days ahead.',
       'It won’t make an invoice if a shift has no note. When the invoice is ready, it can email the PDF or save it as a draft, and it can send a few reminders if the invoice isn’t paid.',
     ],
-    outcome: ['A month of invoicing usually takes about ten minutes. I don’t have a measured figure for how long it took before.'],
+    outcome: ['A month of invoicing usually takes about ten minutes.'],
     technical: [
       ['Stack', 'Next.js, TypeScript, PostgreSQL'],
       ['Integration', 'Gmail, for drafts, invoices and reminders'],

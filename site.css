@@ -347,6 +347,10 @@ ol {
   margin-top: 8px;
 }
 
+a.cell:hover .num {
+  color: var(--point);
+}
+
 a.cell:hover .title {
   text-decoration: underline;
   text-decoration-thickness: 2px;
