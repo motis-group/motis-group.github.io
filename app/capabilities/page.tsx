@@ -7,6 +7,13 @@ export const metadata = {
   description: 'Jobs that rely on one person, orders typed into three systems, reports that don’t agree, work that waits on an expert, and software you are about to buy: what I build for each.',
 };
 
+const ASK = [
+  ['What figure will you check it against?', 'It should be one that somebody in your business has already signed. If you don’t have one, agreeing on it is the first job.'],
+  ['Who can run it once you’ve gone?', 'You want to hear the name of somebody on your team, and to see the instructions that they’ll use.'],
+  ['Who pays if it’s harder than you thought?', 'If the answer is you, get a limit in writing before they start.'],
+  ['What would you tell me not to build?', 'Somebody who has looked at how you work will have an answer. One distributor was pricing an upgrade, and changing the schedules was enough.'],
+];
+
 export default function Capabilities() {
   return (
     <Page active="Capabilities">
@@ -70,6 +77,21 @@ export default function Capabilities() {
         </div>
       </Band>
 
+      <Band>
+        <div className="stack">
+          <h2 className="headline">How do you tell if somebody’s any good at this?</h2>
+          <p className="lede">Ask these four questions of anyone you might hire, including me.</p>
+          <div className="split">
+            {ASK.map(([question, answer]) => (
+              <div key={question} className="cell">
+                <h3 className="title">{question}</h3>
+                <p>{answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Band>
+
       <Band label="Delivery">
         <div className="rows">
           <div className="row">
@@ -81,7 +103,7 @@ export default function Capabilities() {
           <div className="row">
             <h2 className="title">A fixed-price build</h2>
             <div className="prose">
-              <p>I scope the build from what I found and quote it before I start. If it turns out to be harder than I thought, I wear the cost. If I find something outside the scope, I stop and quote that separately.</p>
+              <p>I scope the build from what I found and quote it before I start. If it turns out to be harder than I thought, I wear the cost. If I find something outside the scope, I stop and quote that separately. If something I built turns out to be wrong in the 30 days after I finish, I fix it for free.</p>
             </div>
           </div>
           <div className="row">

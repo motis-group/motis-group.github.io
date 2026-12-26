@@ -11,7 +11,7 @@ Write the way William would say it to a client: full sentences, contractions, a
 person as the subject. No slogans, no line that sums up the paragraph before it.
 The `no-ai-slop` skill is the standard.
 Headings, the hero and capability names describe the symptom in words the
-reader would use on a bad day: retyping, one person remembering, numbers that
+reader would use on a bad day: one person remembering, retyping, numbers that
 don't agree. Technical terms (canonical model, lineage, telemetry, perimeter,
 deterministic) belong in body copy and case studies. The offer
 underneath: a read, then a fixed-price build handed over, no retainer.
@@ -31,7 +31,7 @@ evaluation is offered with no client case, and `/capabilities/` says so.
 Pages: `/` (hero, the glass manufacturer's case, three results (each case's `result` in `site/work.ts`), capabilities, three cases, the
 approach, why now, three promises), `/capabilities/` (five capabilities, each
 named for its symptom with the technical name beneath, from `site/capabilities.ts`, whether
-AI could do the job instead, where a job starts, delivery terms, stack), `/work/` and `/work/<slug>/`
+AI could do the job instead, where a job starts, four questions for judging any supplier, delivery terms, stack), `/work/` and `/work/<slug>/`
 (the business, the problem, what I designed, a before-and-after flow, what I
 built, what changed, technical details), `/industries/`, `/studio/` (who I am, what a client
 keeps if I'm not around, the four stages of a job, the five questions), and `/contact/`. `/start/` is a

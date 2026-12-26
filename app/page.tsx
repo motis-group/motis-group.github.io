@@ -6,7 +6,7 @@ import { CASES } from '@root/site/work';
 
 const TITLE = 'Stygian Consulting: systems for businesses that make and move physical things';
 const DESCRIPTION =
-  'Stygian Consulting is a one-engineer studio in Melbourne. I find the work that your people retype between quotes, orders, stock and accounts, then build the system that does it for them.';
+  'Stygian Consulting is a one-engineer studio in Melbourne. I find the work that only one person knows how to do, or that your people retype between quotes, orders, stock and accounts. Then I build the system that does it for them.';
 
 export const metadata = {
   title: TITLE,
@@ -33,11 +33,11 @@ export default function Home() {
     <Page home>
       <section className="hero">
         <div className="wrap">
-          <h1 className="headline">Your business shouldn’t depend on someone retyping the same job.</h1>
+          <h1 className="headline">Your business shouldn’t depend on what one person remembers.</h1>
           {plate('hero') ? <Plate name="hero" eager /> : <Mesh />}
           <div className="hero-copy">
             <p className="lede">
-              Stygian Consulting is a one-engineer studio in Melbourne for businesses that make and move physical things. I find the work that your people retype between quotes, orders, stock and accounts, then build the system that does it for them.
+              Stygian Consulting is a one-engineer studio in Melbourne for businesses that make and move physical things. I find the work that only one person knows how to do, or that your people retype between quotes, orders, stock and accounts. Then I build the system that does it for them.
             </p>
             <div className="actions">
               <Go href="/work/">Explore the work</Go>
@@ -150,6 +150,7 @@ export default function Home() {
             <p>Knowing what it should do, and proving it does it, is the work.</p>
             <p>I can get an AI model to write a query or an integration in a few minutes. It has no way of knowing which of your two systems is right, or which number your board goes by.</p>
             <p>So I spend most of a job talking to the people who do the work, and then checking what I built. I use the models for the code in between.</p>
+            <p>An AI model won’t wear the cost if the job goes wrong. I quote a fixed price, and if it’s harder than I thought, I pay for that. If something I built turns out to be wrong in the 30 days after I finish, I fix it for free.</p>
             <p>
               <a href="/capabilities/#use-ai">Can’t you just use AI for this?</a>
             </p>
@@ -167,7 +168,7 @@ export default function Home() {
         </ul>
       </Band>
 
-      <Close heading="Tell me the job that gets typed twice." />
+      <Close heading="Tell me the job that only one person can do." />
     </Page>
   );
 }
