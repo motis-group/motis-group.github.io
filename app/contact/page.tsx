@@ -20,7 +20,7 @@ export default function Contact() {
       <Band>
         <div className="split">
           <div className="stack">
-            <h2 className="headline">hello@motis.group</h2>
+            <h2 className="headline address">automation@motis.group</h2>
             <p className="title">
               Or ring me on <a href="tel:+61413414869">0413 414 869</a>
             </p>

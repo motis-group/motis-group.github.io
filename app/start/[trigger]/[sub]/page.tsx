@@ -91,7 +91,7 @@ export default async function Leaf({ params }: { params: Params }) {
           <h2 className="headline">If this sounds like you, write to me.</h2>
           <p className="lede">{ask}</p>
           <div className="actions">
-            <Go href={MAIL}>hello@motis.group</Go>
+            <Go href={MAIL}>automation@motis.group</Go>
           </div>
         </div>
       </section>
