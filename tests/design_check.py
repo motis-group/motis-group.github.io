@@ -77,8 +77,8 @@ def repeats():
     if len(results) != 3:
         found.append(f'home shows {len(results)} results above the selected work, want 3 that link to their cases')
     background = pages['/studio/'].split('mechanical engineer first')[-1].split('<h2')[0]
-    if not all(sector in background for sector in ('alfab', 'distributor', 'miner')):
-        found.append('studio does not say what was delivered for alfab, a distributor and a miner')
+    if not all(company in background for company in ('alfab', 'bhp', 'toyota', 'wesfarmers', 'rest', 'tray.io')):
+        found.append('studio does not name the companies in the background')
     for r in ('/', '/work/quote-to-order/'):
         text = re.sub(r'<!-- -->', '', built(r).split('<main')[-1].split('</main>')[0])
         for words in (ALFAB_QUOTE, 'Nick Maddison, Managing Director', 'about two weeks'):
@@ -137,6 +137,8 @@ def failures():
             found.append(f'{name} offers the first look without saying that it is free for a small business')
         if html.count('src="/images/logo.png"') != 2 or 'Stygian Consulting</title>' not in html and 'Stygian Consulting: ' not in html:
             found.append(f'{name} lacks the name in its title or the logo in its header and footer')
+        if str(name) != 'studio/index.html' and re.search(r'BHP|Toyota|Wesfarmers', html):
+            found.append(f'{name} names a company that only Studio lists')
         if set(re.findall(r'[\w.]+@motis\.group', html)) - {'automation@motis.group'}:
             found.append(f'{name} gives an address other than automation@motis.group')
         if REMOTE_ASSET.search(html):
