@@ -57,6 +57,9 @@ def positioning():
     return found
 
 
+ALFAB_QUOTE = 'We have an aging out workforce that has a lot of processes in their heads, now I can be sure the costing and business continues even after they leave'
+
+
 def repeats():
     found = []
     pages = {r: built(r).split('<main')[-1].split('</main>')[0].lower() for r in ('/studio/', '/contact/', '/capabilities/', '/industries/')}
@@ -68,6 +71,17 @@ def repeats():
     kept = pages['/studio/'].split('not around?')[-1].split('<h2')[0].count('<h3')
     if kept != 3:
         found.append(f'studio gives {kept} answers to "What if you’re not around?", want 3')
+    results = re.findall(r'<a class="cell" href="/work/[a-z-]+/"><p class="num">', built('/').split('What I’ve built')[0])
+    if len(results) != 3:
+        found.append(f'home shows {len(results)} results above the selected work, want 3 that link to their cases')
+    background = pages['/studio/'].split('mechanical engineer first')[-1].split('<h2')[0]
+    if not all(sector in background for sector in ('alfab', 'distributor', 'miner')):
+        found.append('studio does not say what was delivered for alfab, a distributor and a miner')
+    for r in ('/', '/work/quote-to-order/'):
+        text = re.sub(r'<!-- -->', '', built(r).split('<main')[-1].split('</main>')[0])
+        for words in (ALFAB_QUOTE, 'Nick Maddison, Managing Director', 'about two weeks'):
+            if words not in text:
+                found.append(f'{r} does not say "{words}"')
     if len(cases) != len(set(cases)):
         found.append(f'home shows a case twice: {cases}')
     return found

@@ -28,7 +28,7 @@ is the focus with no delivered engagement, and
 mentions it. Agent
 evaluation is offered with no client case, and `/capabilities/` says so.
 
-Pages: `/` (hero, the glass manufacturer's case, capabilities, three cases, the
+Pages: `/` (hero, the glass manufacturer's case, three results (each case's `result` in `site/work.ts`), capabilities, three cases, the
 approach, why now, three promises), `/capabilities/` (five capabilities, each
 named for its symptom with the technical name beneath, from `site/capabilities.ts`, whether
 AI could do the job instead, where a job starts, delivery terms, stack), `/work/` and `/work/<slug>/`

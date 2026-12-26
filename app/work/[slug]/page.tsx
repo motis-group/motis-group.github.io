@@ -71,6 +71,15 @@ export default async function CaseStudy({ params }: { params: Params }) {
         </div>
       </section>
 
+      {item.quote ? (
+        <Band>
+          <blockquote>
+            <p className="title">“{item.quote.words}”</p>
+            <Label>{item.quote.by}</Label>
+          </blockquote>
+        </Band>
+      ) : null}
+
       {item.figures ? (
         <Band>
           <div className="figures">

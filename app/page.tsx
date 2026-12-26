@@ -25,7 +25,7 @@ const PROOF = ['Runs in your accounts. I hold none of your data.', 'Checked aga
 
 const find = (slug: string) => CASES.find((c) => c.slug === slug)!;
 const SMALL = find('store-data-model');
-const NATIONAL = ['regulatory-test-suite', 'compute-attribution'].map(find);
+const NATIONAL = ['regulatory-test-suite', 'grade-rollup'].map(find);
 
 export default function Home() {
   const lead = find('quote-to-order');
@@ -56,11 +56,30 @@ export default function Home() {
             <h2 className="headline">{lead.title}</h2>
           </div>
           <div className="stack">
-            <p className="lede">I built them an app. They draw the piece of glass on screen, the app works out the price from the drawing, and it prints the quote and raises the order.</p>
+            <p className="lede">I built them an app. They draw the piece of glass on screen, the app works out the price from the drawing, and it prints the quote and raises the order. It took about two weeks to get from the first call to the first real quote.</p>
+            {lead.quote ? (
+              <blockquote>
+                <p className="title">“{lead.quote.words}”</p>
+                <Label>{lead.quote.by}</Label>
+              </blockquote>
+            ) : null}
             <p>
               <a href={`/work/${lead.slug}/`}>Read the case</a>
             </p>
           </div>
+        </div>
+      </Band>
+
+      <Band label="Results">
+        <div className="figures">
+          {CASES.map((c) =>
+            c.result ? (
+              <a key={c.slug} className="cell" href={`/work/${c.slug}/`}>
+                <p className="num">{c.result[0]}</p>
+                <p>{c.result[1]}</p>
+              </a>
+            ) : null
+          )}
         </div>
       </Band>
 
