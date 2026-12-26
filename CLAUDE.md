@@ -39,7 +39,9 @@ three-question quiz. Each symptom a visitor can pick leads to one of five
 problems (one person knows, two answers, nobody checks, nobody looks after it,
 the business outgrew the system), and "just having a look" lists all five. Symptoms and problems live in
 `site/leaves.ts`; a new symptom joins an existing problem. `site/LeafProse.tsx`
-adds lines that depend on the visitor's answers. `/about/`,
+adds lines that depend on the visitor's answers, and `node tests/quiz_check.mjs`
+clicks through all 128 combinations of the built quiz and wants a different page
+for each. `/about/`,
 `/projects/` and each `/start/<trigger>/` are redirect stubs.
 
 Next.js static export: `npm ci && npm run build` writes `out/`, and

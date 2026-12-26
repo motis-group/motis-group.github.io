@@ -37,9 +37,8 @@ function destination(picked: Record<string, string>): string | null {
   const params = new URLSearchParams();
   params.set('catches', picked.q1);
   params.set('notices', picked.q3);
-  const outside = picked.q3 === 'customer' || picked.q3 === 'auditor';
   const { trigger, seen, unseen } = SYMPTOMS.find((s) => s.trigger === picked.q2)!;
-  return `/start/${trigger}/${(outside ? seen : unseen).sub}/?${params}`;
+  return `/start/${trigger}/${(picked.q3 === 'us' ? unseen : seen).sub}/?${params}`;
 }
 
 export default function Quiz() {
