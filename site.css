@@ -118,6 +118,15 @@ ol {
   text-wrap: pretty;
 }
 
+blockquote {
+  max-width: 640px;
+  margin: 0;
+}
+
+blockquote .label {
+  margin-top: 14px;
+}
+
 .prose > * + * {
   margin-top: 0.9em;
 }

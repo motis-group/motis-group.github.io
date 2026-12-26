@@ -22,6 +22,7 @@ export interface Case {
   outcome: string[];
   figures?: [string, string][];
   result?: [string, string];
+  quote?: { words: string; by: string };
   technical: [string, string][];
   before: FlowNode[];
   after: FlowNode[];
@@ -49,7 +50,11 @@ export const CASES: Case[] = [
       'It runs in the browser. You draw the piece as a polygon, and it measures the height, width and perimeter. Then you choose the thickness, the colour and the finishing, and it gives you the price.',
       'It prints the quote for the customer, and when they accept, it turns the quote into an order.',
     ],
-    outcome: ['The pricing rules are in one place now, and every quote uses them. Alfab still asks me to add to it, a few hours at a time.'],
+    quote: {
+      words: 'We have an aging out workforce that has a lot of processes in their heads, now I can be sure the costing and business continues even after they leave',
+      by: 'Nick Maddison, Managing Director',
+    },
+    outcome: ['It took about two weeks to get from the first call to the first real quote. The pricing rules are in one place now, and every quote uses them. Alfab still asks me to add to it, a few hours at a time.'],
     technical: [
       ['Stack', 'React, TypeScript, Tailwind CSS'],
       ['Integration', 'Customer import from the accounting system'],

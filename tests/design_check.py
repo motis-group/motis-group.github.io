@@ -57,6 +57,9 @@ def positioning():
     return found
 
 
+ALFAB_QUOTE = 'We have an aging out workforce that has a lot of processes in their heads, now I can be sure the costing and business continues even after they leave'
+
+
 def repeats():
     found = []
     pages = {r: built(r).split('<main')[-1].split('</main>')[0].lower() for r in ('/studio/', '/contact/', '/capabilities/', '/industries/')}
@@ -74,6 +77,11 @@ def repeats():
     background = pages['/studio/'].split('mechanical engineer first')[-1].split('<h2')[0]
     if not all(sector in background for sector in ('alfab', 'distributor', 'miner')):
         found.append('studio does not say what was delivered for alfab, a distributor and a miner')
+    for r in ('/', '/work/quote-to-order/'):
+        text = re.sub(r'<!-- -->', '', built(r).split('<main')[-1].split('</main>')[0])
+        for words in (ALFAB_QUOTE, 'Nick Maddison, Managing Director', 'about two weeks'):
+            if words not in text:
+                found.append(f'{r} does not say "{words}"')
     if len(cases) != len(set(cases)):
         found.append(f'home shows a case twice: {cases}')
     return found
